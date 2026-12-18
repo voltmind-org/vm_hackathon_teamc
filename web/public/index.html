@@ -19,11 +19,11 @@
 <div class="head"><span class="en">MEMBERS</span><h2>一度、気になる先輩とお話ししてみませんか？</h2></div>
 </div>
 <div class="flow"><div class="flow-in" id="flow"></div></div>
-<div class="wrap"><div class="chase" id="chase" aria-label="先輩たちが追いかけっこをしています。押すとその先輩のページに移ります"></div></div>
-<div class="wrap" style="margin-top:16px;text-align:center"><a class="pick" href="members.html">
+<div class="wrap" style="margin-top:40px;text-align:center"><a class="pick" href="members.html">
 <span class="faces" id="faces" aria-hidden="true"></span>
 <span class="t"><small>FIND YOUR SENIOR</small><b>話してみる先輩を選ぶ</b></span>
 <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
+<div class="wrap"><div class="chase" id="chase" aria-label="先輩たちが歩いています。押すとその先輩のページに移ります"></div></div>
 </section>
 
 <section><div class="wrap">
@@ -57,55 +57,45 @@
 <script>
 (async () => {
   const { api, esc, avatar } = TB;
-  /* 先輩たちの追いかけっこ：オニ（帽子）がいちばん近い人を追い、ほかは逃げる。タッチしたらオニが交代 */
+  /* 先輩たちのお散歩：それぞれの速さで歩き、ときどき立ち止まったり向きを変えたりする */
   function chase(box, ms) {
     if (!box || !ms.length) return;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const W = () => box.clientWidth, R = 34;
+    let hover = null;
     const ps = ms.map((m, i) => {
       const a = document.createElement('a');
       a.className = 'kid'; a.href = `timeline.html?code=${encodeURIComponent(m.code)}`;
-      a.innerHTML = `<span class="say"></span><span class="cap"></span><span class="hd">${avatar(m.code, 'hdi')}</span><span class="bd"><i class="arm l"></i><i class="arm r"></i></span><span class="lg l"></span><span class="lg r"></span><span class="nm">${esc(m.name)}</span>`;
+      a.innerHTML = `<span class="hd">${avatar(m.code, 'hdi')}</span><span class="bd"><i class="arm l"></i><i class="arm r"></i></span><span class="lg l"></span><span class="lg r"></span><span class="nm">${esc(m.name)}</span>`;
       a.setAttribute('aria-label', `${m.name}のページへ`);
       box.appendChild(a);
-      return { el: a, x: (i + .5) * (W() / ms.length), y: 0, vy: 0, dir: Math.random() < .5 ? -1 : 1, sp: 0, base: 1.3 + Math.random() * .8, rest: 0, wander: 0 };
+      const p = { el: a, x: (i + .5) * (W() / ms.length), dir: Math.random() < .5 ? -1 : 1, sp: .45 + Math.random() * .35, walk: true, next: 120 + Math.random() * 240 };
+      ['mouseenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => { hover = p; }));
+      ['mouseleave', 'blur'].forEach((ev) => a.addEventListener(ev, () => { hover = null; }));
+      return p;
     });
-    let oni = Math.floor(Math.random() * ps.length), last = 0, hover = null;
-    ps.forEach((p, i) => { p.el.addEventListener('mouseenter', () => { hover = p; }); p.el.addEventListener('mouseleave', () => { hover = null; }); p.el.addEventListener('focus', () => { hover = p; }); p.el.addEventListener('blur', () => { hover = null; }); });
-    const say = (p, t) => { const s = p.el.querySelector('.say'); s.textContent = t; s.classList.add('on'); setTimeout(() => s.classList.remove('on'), 1100); };
-    const draw = () => ps.forEach((p, i) => {
-      p.el.style.transform = `translate(${p.x - R}px, ${-p.y}px)`;
-      p.el.classList.toggle('oni', i === oni); p.el.classList.toggle('run', p.sp > .2 && p.y === 0);
-      p.el.classList.toggle('left', p.dir < 0);
-      p.el.style.setProperty('--step', `${Math.max(.18, .5 - p.sp * .1)}s`);
+    const draw = () => ps.forEach((p) => {
+      const moving = p.walk && p !== hover && !calm;
+      p.el.style.transform = `translateX(${p.x - R}px)`;
+      p.el.classList.toggle('run', moving); p.el.classList.toggle('left', p.dir < 0);
+      p.el.style.setProperty('--step', `${(.62 - p.sp * .3).toFixed(2)}s`);
     });
-    if (calm) { ps.forEach((p) => { p.sp = 0; }); draw(); return; }
+    if (calm) { draw(); return; }
+    let last = 0, on = false, raf = 0;
     const tick = (t) => {
-      const dt = Math.min(2, (t - (last || t)) / 16.7); last = t;
-      const w = W(), o = ps[oni];
-      ps.forEach((p, i) => {
-        if (p === hover) { p.sp = 0; return; }
-        if (p.rest > 0) { p.rest -= dt; p.sp = 0; }
-        else if (i === oni) {
-          let tgt = null, dmin = 1e9;
-          ps.forEach((q, j) => { if (j !== i && q.rest <= 0) { const d = Math.abs(q.x - p.x); if (d < dmin) { dmin = d; tgt = q; } } });
-          if (tgt) { p.dir = tgt.x > p.x ? 1 : -1; p.sp = p.base * 1.35; }
-          if (tgt && dmin < R * 1.1 && Math.abs(tgt.y - p.y) < 20) {
-            say(tgt, 'タッチ！'); tgt.vy = 7; tgt.rest = 50; p.rest = 25; oni = ps.indexOf(tgt);
-          }
-        } else {
-          const d = p.x - o.x;
-          if (Math.abs(d) < 220 && o.rest <= 0) { p.dir = d >= 0 ? 1 : -1; p.sp = p.base * 1.2; if (Math.random() < .004 && p.y === 0) p.vy = 6; }
-          else { p.wander -= dt; if (p.wander <= 0) { p.wander = 60 + Math.random() * 120; p.dir = Math.random() < .5 ? -1 : 1; p.sp = Math.random() < .3 ? 0 : p.base * .55; } }
+      const dt = Math.min(2, (t - (last || t)) / 16.7); last = t; const w = W();
+      ps.forEach((p) => {
+        if (p === hover) return;
+        p.next -= dt;
+        if (p.next <= 0) {
+          if (p.walk && Math.random() < .35) { p.walk = false; p.next = 60 + Math.random() * 90; }
+          else { p.walk = true; if (Math.random() < .4) p.dir *= -1; p.next = 160 + Math.random() * 260; }
         }
-        p.x += p.dir * p.sp * dt;
-        if (p.x < R) { p.x = R; p.dir = 1; if (i !== oni && p.y === 0) p.vy = 6; }
-        if (p.x > w - R) { p.x = w - R; p.dir = -1; if (i !== oni && p.y === 0) p.vy = 6; }
-        if (p.y > 0 || p.vy > 0) { p.y += p.vy * dt; p.vy -= .45 * dt; if (p.y <= 0) { p.y = 0; p.vy = 0; } }
+        if (p.walk) p.x += p.dir * p.sp * dt;
+        if (p.x < R) { p.x = R; p.dir = 1; } if (p.x > w - R) { p.x = w - R; p.dir = -1; }
       });
       draw(); if (on) raf = requestAnimationFrame(tick);
     };
-    let on = false, raf = 0;
     new IntersectionObserver(([e]) => { on = e.isIntersecting; last = 0; if (on) raf = requestAnimationFrame(tick); else cancelAnimationFrame(raf); }).observe(box);
     draw();
   }
