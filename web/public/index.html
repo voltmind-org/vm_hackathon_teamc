@@ -64,8 +64,13 @@
     ].map(([en, v, u, d]) => `<div class="num"><span class="en">${en}</span><b>${esc(v)}<small>${u}</small></b><span class="note">${d}</span></div>`).join('');
     if (document.getElementById('numnote')) document.getElementById('numnote').textContent = site.note;
     const pick = [...members].sort(() => Math.random() - .5).slice(0, 10);
+    const AGE = { 3: '3か月', 6: '半年', 12: '1年', 18: '1年半' };
+    const grow = (m) => { const v = TB.view(m), ms = ((m.timeline || {}).milestones || []), last = ms[ms.length - 1];
+      const tags = v.top.slice(0, 2).map((t) => `<span class="tag">${esc(t.label)}</span>`).join('');
+      const story = ms.length > 1 ? `<span class="gstory"><b>入社時</b>${esc(ms[0].text)}<br><b>${AGE[last.m] || last.m + 'か月'}で</b>${esc(last.text)}</span>` : '';
+      return `<span class="gtags"><small>強み</small>${tags}</span>${story}`; };
     const card = (m) => `<a class="mcard" href="timeline.html?code=${m.code}">${avatar(m.code)}<p class="mname">${esc(m.name)}</p>
-<span class="note">${esc(m.join)} 入社 ／ ${esc(TB.view(m).team)}</span><span style="font-size:14px">${esc(m.intro)}</span></a>`;
+<span class="note">${esc(m.join)} 入社 ／ ${esc(TB.view(m).team)}</span>${grow(m)}</a>`;
     document.getElementById('flow').innerHTML = pick.concat(pick).map(card).join('');
     const jobs = Object.keys(ladder);
     const COLORS = [['#9AF7E0,#3EEBC2', '#0C235E'], ['#5FD3FF,#00B4FF', '#0C235E'], ['#1E5BFF,#2C57C8', '#fff'], ['#2C57C8,#6E5BE8', '#fff'], ['#B7B3FF,#5B4FD8', '#fff']];

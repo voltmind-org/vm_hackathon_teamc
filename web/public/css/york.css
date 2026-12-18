@@ -57,6 +57,10 @@ section{padding:96px 0}
 .flow-in .mcard{width:340px;background:transparent;box-shadow:none;padding:0}
 .flow-in .mcard .mname{font-size:30px}
 .flow:hover .flow-in{animation-play-state:paused}
+.flow-in .gtags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow-in .gtags small{font-size:12px;font-weight:700;color:var(--blue);margin-right:2px}
+.flow-in .gstory{font-size:14px;line-height:1.7}
+.flow-in .gstory b{display:inline-block;margin-right:6px;font-size:12px;color:var(--blue)}
 #groups > h2{display:flex;align-items:center;gap:14px;font-size:30px}
 #groups > h2::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--mint)}
 
