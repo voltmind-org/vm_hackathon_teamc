@@ -87,7 +87,7 @@ section{padding:64px 0}
 .rung .lv{font:900 13px var(--en);letter-spacing:.2em;opacity:.85}
 .rung h3{color:inherit;font-size:18px}
 .rung p{margin:0;font-size:13px;line-height:1.7}
-.rung .sk{display:flex;flex-wrap:wrap;gap:4px}.rung .sk span{font-size:11px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.25)}
+.rung .sk{display:flex;flex-wrap:wrap;gap:4px}.rung .sk > span{font-size:11px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.25)}
 @media(max-width:860px){.ladder{grid-template-columns:1fr;min-height:0}.rung{margin-bottom:0!important}}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
 

@@ -94,9 +94,10 @@
         return `<div class="rung" style="--lift:${i * 56}px;margin-bottom:var(--lift);background:linear-gradient(160deg,${COLORS[i][0]});color:${COLORS[i][1]}">
 <span class="lv">${esc(r.lv)} ${esc(TB.LV_NAMES[i] || '')} ／ ${esc(r.m)}</span><h3>${esc(r.title)}</h3><p>${esc(r.doing)}</p>
 <div class="sk">${r.skills.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
-<p><b>この段の先輩：</b>${who.length ? who.map((m) => `<a href="timeline.html?code=${encodeURIComponent(m.code)}" style="color:inherit;font-weight:700">${esc(m.name)}</a>`).join('・') : '募集中（あなたが最初の一人に）'}</p></div>`; }).join('')}</div>
+<p><b>この段の先輩：</b>${who.length ? who.map((m) => `<a href="timeline.html?code=${encodeURIComponent(m.code)}" style="color:inherit;font-weight:700;white-space:nowrap">${esc(m.name)}</a>`).join('・') : '募集中（あなたが最初の一人に）'}</p></div>`; }).join('')}</div>
 <p style="margin-top:20px"><a class="btn outline" href="members.html?team=${encodeURIComponent(job)}">${esc(job)}のメンバーを図鑑で見る</a></p>`
         : '<div class="card"><p>このチームのキャリアラダーは準備中です。</p></div>';
+      document.querySelectorAll('#ladder .lv, #ladder h3, #ladder .rung > p, #ladder .sk > span').forEach(TB.phrase);
     };
     document.getElementById('tabs').innerHTML = jobs.map((j) => `<button class="chip" role="tab" data-job="${esc(j)}">${esc(j)}</button>`).join('');
     document.getElementById('tabs').addEventListener('click', (e) => { if (e.target.dataset.job) show(e.target.dataset.job); });

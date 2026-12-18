@@ -90,6 +90,7 @@
       const words = [...seg.segment(n.textContent)].map((s) => s.segment);
       const chunks = []; let cur = '', endOpen = false;
       words.forEach((w) => {
+        if (/^\s+$/.test(w)) { if (cur) chunks.push(cur); chunks.push(w); cur = ''; endOpen = false; return; }
         const kanjiTail = /^[一-龯][ぁ-ゖ]*$/.test(w) && /[一-龯0-9０-９]$/.test(cur);
         const okuri = /^[ぁ-ゖ]/.test(w) && !/^[おご]/.test(w) && /[ぁ-ゖ]$/.test(cur) && (w.length <= 3 || cur.length + w.length <= 8);
         const compound = (/^[一-龯]+[ぁ-ゖ]*$/.test(w) && /[一-龯][きぎしじちりいみび]$/.test(cur)) || (/^[ぁ-ゖ]{1,3}$/.test(w) && /[一-龯]$/.test(cur));
@@ -100,7 +101,7 @@
       });
       if (cur) chunks.push(cur);
       const f = document.createElement('span');
-      chunks.forEach((c) => { const s = document.createElement('span'); s.className = 'ph'; s.textContent = c; f.appendChild(s); });
+      chunks.forEach((c) => { if (/^\s+$/.test(c)) { f.appendChild(document.createTextNode(c)); return; } const s = document.createElement('span'); s.className = 'ph'; s.textContent = c; f.appendChild(s); });
       el.replaceChild(f, n);
     });
     el.dataset.phrased = '1';
