@@ -22,8 +22,7 @@
 <div><p class="code" id="meta"></p><h1 id="name">読み込み中…</h1><p id="intro" style="margin:8px 0 0"></p></div></div>
 <div class="card" id="voice"></div>
 </div>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn" id="talk1" href="index.html#entry">この先輩と話したい</a><a class="btn outline" href="members.html">図鑑に戻る</a>
-<label class="sr" for="pick">メンバーを選ぶ</label><select class="fld" id="pick" style="width:auto"></select></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn" id="talk1" href="index.html#entry">この先輩と話したい</a><a class="btn outline" href="members.html">図鑑に戻る</a></div>
 </div></section>
 
 <section style="padding-top:0" id="tl"><div class="wrap">
@@ -39,11 +38,11 @@
 <div class="card"><span class="en">LEVEL</span><h3 id="lvh">主力：チームに求められる5つの力</h3>
 <p class="note" style="margin:6px 0 14px">Lv1 先輩の横で見る ／ Lv2 一部を任される ／ Lv3 小さな案件を1人で ／ Lv4 進行役として回す ／ Lv5 教える側に回る</p>
 <div id="bars" style="display:flex;flex-direction:column;gap:12px"></div></div>
-<div class="card"><span class="en">MULTIPLY</span><h3 id="exh">＋ 掛け算の力</h3>
-<p class="note" style="margin:6px 0 14px">入社後に身についた、チームの5つ以外のスキル</p>
-<div id="extras" style="display:flex;flex-direction:column;gap:10px"></div></div>
+<div class="card"><span class="en">PLUS</span><h3 id="exh">ほかに身についた力</h3>
+<p class="note" style="margin:6px 0 14px">主力の5つとは別に、入社してから身についた力</p>
+<div id="extras" style="display:flex;flex-direction:column;gap:12px"></div></div>
 </div>
-<div class="card" style="margin-top:20px"><span class="en">MILESTONES</span><h3 style="margin-bottom:12px">入社してからの出来事</h3><ul class="miles" id="miles"></ul></div>
+<div class="card" style="margin-top:20px"><span class="en">MILESTONES</span><h3 style="margin-bottom:12px">入社してからの出来事（3か月ごと）</h3><ul class="miles" id="miles"></ul></div>
 <p class="note">スコアは振り返り・同僚の声から算出（話す量や熱量では増えないよう補正）。デモ用のダミーデータです。</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" id="talk2" href="index.html#entry">この先輩と話したい（カジュアル面談）</a><a class="btn outline" href="members.html">ほかのメンバーを見る</a></div>
 </div></section>
@@ -55,12 +54,10 @@
   const $ = (id) => document.getElementById(id);
   const code = TB.q('code') || 'VM_A';
   try {
-    const [m, all] = await Promise.all([api('/members/' + encodeURIComponent(code)), api('/members')]);
-    $('pick').innerHTML = all.map((x) => `<option value="${x.code}"${x.code === m.code ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
-    $('pick').addEventListener('change', (e) => { location.search = '?code=' + e.target.value; });
+    const m = await api('/members/' + encodeURIComponent(code));
     document.title = `${m.name}の成長タイムライン | VOLTMIND タレント図鑑`;
     $('ava').innerHTML = avatar(m.code);
-    const V = TB.view(m); $('meta').textContent = `${m.code} ／ ${V.team} ／ ${m.join} 入社`;
+    const V = TB.view(m); $('meta').textContent = `${V.team} ／ ${m.join} 入社`;
     $('name').textContent = m.name;
     $('intro').textContent = m.intro;
     ['talk1', 'talk2'].forEach((id) => { $(id).href = `index.html?who=${encodeURIComponent(m.name)}#entry`; });
@@ -79,13 +76,15 @@
       const mm = (jm - 1 + t);
       $('yy').textContent = jy + Math.floor(mm / 12); $('mm').textContent = String(mm % 12 + 1).padStart(2, '0');
       const L = TB.mainLevels(m, now, base);
-      $('bars').innerHTML = L.map((x) => `<div><div class="sline"><span>${esc(x.label)}</span><b>Lv${x.now}${x.now > x.was ? ' <span class="tag ok">UP</span>' : ''}</b></div><div class="bar"><i style="width:${x.now * 20}%"></i></div></div>`).join('');
-      const used = new Set(L.map((x) => x.cat));
-      const ex = C.filter(([c]) => !used.has(c)).map(([c]) => ({ c, now: TB.lv(now[c]), was: TB.lv(base[c]) })).filter((x) => x.now >= 2 && x.now > x.was).sort((a, b) => b.now - a.now);
-      $('extras').innerHTML = ex.length ? ex.map((x) => `<div class="sline" style="padding:10px 14px;border-radius:16px;background:#E8FFF8"><span>${esc(x.c)}</span><b>Lv${x.now} <span class="tag ok">NEW</span></b></div>`).join('')
+      $('bars').innerHTML = L.map((x) => `<div><div class="lvrow"><span>${esc(x.label)}</span><b>Lv${x.now}</b><span class="up">${x.now > x.was ? '<span class="tag ok">UP</span>' : ''}</span></div><div class="bar"><i style="width:${x.now * 20}%"></i></div></div>`).join('');
+      const ex = TB.extras(m, now, base);
+      $('extras').innerHTML = ex.length ? ex.map((x) => `<div><div class="sline"><span>${esc(x.c)}</span><b>Lv${x.now}</b></div><div class="bar"><i style="width:${x.now * 20}%"></i></div></div>`).join('')
         : '<p class="note">まだありません。シークバーを進めると増えていきます</p>';
       let idx = 0; m.timeline.milestones.forEach((x, i) => { if (t >= x.m) idx = i; });
-      $('miles').innerHTML = m.timeline.milestones.map((x, i) => `<li class="${i === idx ? 'now' : i > idx ? 'future' : ''}"><b class="code">${esc(x.when)}</b><span>${esc(x.text)}</span><span class="tag${i === idx ? ' ok' : ''}">${i < idx ? '済' : i === idx ? 'いまここ' : 'このあと'}</span></li>`).join('');
+      const AGE = (n) => (n === 0 ? '入社' : n === 6 ? '半年' : n === 12 ? '1年' : n === 18 ? '1年半' : n % 12 === 0 ? `${n / 12}年` : `${n}か月`);
+      const ym = (n) => { const k = jm - 1 + n; return `${jy + Math.floor(k / 12)}.${String(k % 12 + 1).padStart(2, '0')}`; };
+      $('miles').innerHTML = m.timeline.milestones.map((x, i) => `<li class="${i === idx ? 'now' : i > idx ? 'future' : ''}"><span class="mw"><b>${ym(x.m)}</b><small>${AGE(x.m)}</small></span><span>${esc(x.text)}</span><span class="tag${i === idx ? ' ok' : ''}">${i < idx ? '済' : i === idx ? 'いまここ' : 'このあと'}</span></li>`).join('');
+      document.querySelectorAll('#miles li > span:nth-child(2)').forEach(TB.phrase);
     };
     $('seek').addEventListener('input', (e) => draw(Number(e.target.value)));
     $('seek').value = Math.min(T, Math.round(T * .7 / 3) * 3); draw(Number($('seek').value));

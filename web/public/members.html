@@ -17,7 +17,7 @@
 <main>
 <section style="padding-bottom:24px"><div class="wrap">
 <span class="en page-en">TALENT BOOK</span><h1>メンバー図鑑</h1>
-<p class="lead">営業・FDE・案件管理・広報・マーケティング・管理の5チーム。<br>チームごとに求められる主力の5つと、入社後に身についた掛け算の力を、振り返りの声と同僚からの「助けられた」をもとに5段階で表しています。<br>案件名・顧客名・氏名は伏せて載せています。</p>
+<p class="lead">FDE・営業・案件管理・広報・マーケティング・管理の5チーム。<br>チームごとに求められる主力の5つと、入社後にほかに身についた力を、振り返りの声と同僚からの「助けられた」をもとに5段階で表しています。<br>案件名・顧客名・氏名は伏せて載せています。</p>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
 <div role="group" aria-label="チームで絞り込む" id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
@@ -32,12 +32,12 @@
   const CATS = ['すべて'].concat(TEAMS);
   let cur = TB.q('team') || 'すべて', all = [];
   const card = (m) => { const v = view(m); return `<a class="mcard" href="timeline.html?code=${m.code}">
-<div class="row"><span class="code">${esc(m.code)}</span><span class="tag">${esc(v.team)}</span></div>
+<div class="row"><span class="tag">${esc(v.team)}</span></div>
 ${avatar(m.code)}
 <div><p class="mname">${esc(m.name)}</p><span class="note">${esc(m.join)} 入社</span></div>
 <div style="display:flex;flex-direction:column;gap:8px"><span class="en" style="font-size:12px">主力（上位3つ）</span>
 ${v.top.map((s) => `<div><div class="sline"><span>${esc(s.label)}</span><b>Lv${s.v}</b></div><div class="bar"><i style="width:${s.v * 20}%"></i></div></div>`).join('')}</div>
-${v.extra ? `<span class="tag" style="align-self:flex-start;background:#E8FFF8;color:#12825A;border-color:#BFE8D6">＋ 掛け算の力：${esc(v.extra)}</span>` : ''}
+${(() => { const ex = TB.extras(m).slice(0, 3); return ex.length ? `<div style="display:flex;flex-direction:column;gap:8px"><span class="en" style="font-size:12px">ほかに身についた力</span><div style="display:flex;flex-wrap:wrap;gap:6px">${ex.map((x) => `<span class="tag">${esc(x.c)} Lv${x.now}</span>`).join('')}</div></div>` : ''; })()}
 <span style="font-size:14px">${esc(m.intro)}</span><span class="go">このメンバーを見る →</span></a>`; };
   const render = () => {
     document.querySelectorAll('#cats .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === cur));

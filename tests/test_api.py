@@ -113,7 +113,7 @@ def test_public_voice_demo_without_aws(client):
 
 def test_ladder_matches_member_book_teams(client):
     ladder = client.get("/api/ladder").json()
-    assert list(ladder) == ["営業チーム", "FDEチーム", "案件管理チーム", "広報・マーケティングチーム", "管理チーム（総務など）"]
+    assert list(ladder) == ["FDEチーム", "営業チーム", "案件管理チーム", "広報・マーケティングチーム", "管理チーム（総務など）"]
     for rungs in ladder.values():
         assert [r["from"] for r in rungs] == [0, 3, 6, 12, 18]
         assert all(r["title"] and r["skills"] for r in rungs)

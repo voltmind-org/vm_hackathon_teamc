@@ -25,14 +25,14 @@
   function avatar(code, cls = 'avatar') {
     const id = String(code || '').slice(-1);
     if (/^[A-S]$/.test(id)) {
-      return `<img class="${cls}" src="${IMG_BASE}${id}.webp" alt="${esc(code)}のイラスト" width="360" height="360">`;
+      return `<img class="${cls}" src="${IMG_BASE}${id}.webp" alt="" width="360" height="360">`;
     }
-    return `<svg class="${cls}" viewBox="0 0 200 200" role="img" aria-label="${esc(code)}のイラスト"><rect width="200" height="200" rx="100" fill="#00B4FF"/><text x="100" y="124" text-anchor="middle" font-size="72" font-weight="900" fill="#fff" font-family="Roboto,sans-serif">${esc(id || '?')}</text></svg>`;
+    return `<svg class="${cls}" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="100" fill="#00B4FF"/><text x="100" y="124" text-anchor="middle" font-size="72" font-weight="900" fill="#fff" font-family="Roboto,sans-serif">${esc(id || '?')}</text></svg>`;
   }
 
 
-  /* モック（公開側 P2〜P4）と同じ見せ方：5チーム・チームごとの主力5つ・Lv1〜5・掛け算の力 */
-  const TEAMS = ['営業チーム', 'FDEチーム', '案件管理チーム', '広報・マーケティングチーム', '管理チーム（総務など）'];
+  /* モック（公開側 P2〜P4）と同じ見せ方：5チーム・チームごとの主力5つ・Lv1〜5・ほかに身についた力 */
+  const TEAMS = ['FDEチーム', '営業チーム', '案件管理チーム', '広報・マーケティングチーム', '管理チーム（総務など）'];
   const TEAM_OF = { A: '営業チーム', B: '案件管理チーム', C: 'FDEチーム', D: 'FDEチーム', E: '広報・マーケティングチーム', F: '営業チーム', G: 'FDEチーム', H: 'FDEチーム', I: '広報・マーケティングチーム', J: 'FDEチーム', K: '案件管理チーム', L: '管理チーム（総務など）', M: 'FDEチーム', N: 'FDEチーム', O: 'FDEチーム', P: '営業チーム', Q: '案件管理チーム', R: 'FDEチーム', S: '営業チーム' };
   const SKILLS = { '営業チーム': ['顧客の本音を引き出す', '提案を組み立てる', '案件を前に進める', 'AIを提案に活かす', '伝わる資料をつくる'], 'FDEチーム': ['ヒアリングから要件を固める', 'AIで仕組みをつくる', '動くものにして届ける', '顧客と直接やりとりする', '仲間を助ける・教える'], '案件管理チーム': ['案件全体を見渡す', 'リスクを先回りする', '人と予算を整える', '決める場をつくる', '数字で説明する'], '広報・マーケティングチーム': ['伝わる言葉にする', '数字から打ち手を出す', '社内の事例を掘り起こす', 'SNS・記事で届ける', 'AIで制作を速める'], '管理チーム（総務など）': ['社内の困りごとを拾う', '制度・ルールを整える', '数字と契約を正確に回す', '採用・入社を支える', 'AIで事務を効率化する'] };
   const EXTRA = { A: '要件定義力 Lv4・データ分析 Lv3', D: '発信・ライティング Lv2', E: 'データ分析 Lv3', G: 'フロント開発 Lv3', K: 'AI活用 Lv3', L: 'AI活用 Lv2', P: '要件定義力 Lv2', Q: 'AI活用 Lv3' };
@@ -54,6 +54,14 @@
     return v.skills.map((_, k) => ({ label: v.skills[(i + k) % 5], cat: order[k], now: lv(scores[order[k]]), was: lv(base[order[k]]) })).sort((a, b) => b.now - a.now);
   }
 
+  /* ほかに身についた力：主力5つ以外の分類で、入社時より Lv が上がり Lv2 以上になったもの */
+  function extras(m, scores, base) {
+    scores = scores || m.scores || {}; base = base || ((m.timeline || {}).start_scores) || {};
+    const used = new Set(mainLevels(m, scores, base).map((x) => x.cat));
+    return Object.keys(scores).filter((c) => !used.has(c)).map((c) => ({ c, now: lv(scores[c]), was: lv(base[c]) }))
+      .filter((x) => x.now >= 2 && x.now > x.was).sort((a, b) => b.now - a.now);
+  }
+
   function toast(msg) {
     const t = document.createElement('div');
     t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
@@ -70,6 +78,34 @@
 
   const q = (name) => new URLSearchParams(location.search).get(name);
 
-  window.TB = { api, esc, avatar, toast, mockBadge, q, view, mainLevels, lv, TEAMS, SKILLS, LV_NAMES };
-  document.addEventListener('DOMContentLoaded', mockBadge);
+  window.TB = { api, esc, avatar, toast, mockBadge, q, view, mainLevels, extras, phrase, phraseAll, lv, TEAMS, SKILLS, LV_NAMES };
+  /* 日本語の説明文を、言葉の途中で折り返さないよう文節ごとにまとめる（どのブラウザでも同じ見え方にする） */
+  const PARTICLE = /^(は|が|を|に|で|と|の|も|へ|や|か|から|まで|より|って|ので|けど|ね|よ|な|だけ|など|ごと|には|では|とは|との|への|からの|での|にも|でも|ても|して|した|します|です|ます|ません|でした|ました|しています|ています|ている|ない|たい|れる|られる)$/;
+  const CLOSE = /^[、。，．・！？!?）)」』】〕：:／/…ー〜]+$/;
+  function phrase(el) {
+    if (!el || el.dataset.phrased || !window.Intl || !Intl.Segmenter) return;
+    const seg = new Intl.Segmenter('ja', { granularity: 'word' });
+    [...el.childNodes].forEach((n) => {
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      const words = [...seg.segment(n.textContent)].map((s) => s.segment);
+      const chunks = []; let cur = '', endOpen = false;
+      words.forEach((w) => {
+        if (/^\s+$/.test(w)) { if (cur) chunks.push(cur); chunks.push(w); cur = ''; endOpen = false; return; }
+        const kanjiTail = /^[一-龯][ぁ-ゖ]*$/.test(w) && /[一-龯0-9０-９]$/.test(cur);
+        const okuri = /^[ぁ-ゖ]/.test(w) && !/^[おご]/.test(w) && /[ぁ-ゖ]$/.test(cur) && (w.length <= 3 || cur.length + w.length <= 8);
+        const compound = (/^[一-龯]+[ぁ-ゖ]*$/.test(w) && /[一-龯][きぎしじちりいみび]$/.test(cur)) || (/^[ぁ-ゖ]{1,3}$/.test(w) && /[一-龯]$/.test(cur));
+        const attach = cur && (compound || CLOSE.test(w) || PARTICLE.test(w) || endOpen || /^[ぁ-ゖ]$/.test(w) || kanjiTail || okuri || /^[0-9０-９]+$/.test(cur));
+        if (attach || !cur) cur += w;
+        else { chunks.push(cur); cur = w; }
+        endOpen = /[（(「『【〔]$/.test(w);
+      });
+      if (cur) chunks.push(cur);
+      const f = document.createElement('span');
+      chunks.forEach((c) => { if (/^\s+$/.test(c)) { f.appendChild(document.createTextNode(c)); return; } const s = document.createElement('span'); s.className = 'ph'; s.textContent = c; f.appendChild(s); });
+      el.replaceChild(f, n);
+    });
+    el.dataset.phrased = '1';
+  }
+  function phraseAll(root) { (root || document).querySelectorAll('.lead, p.note, .head h2, h1, .entry h2, .entry > p, footer .foot-ttl').forEach(phrase); }
+  document.addEventListener('DOMContentLoaded', () => { mockBadge(); phraseAll(); });
 })();

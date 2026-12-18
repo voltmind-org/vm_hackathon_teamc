@@ -48,8 +48,8 @@
 <p class="vrow"><button type="button" class="vbtn" data-field="want" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>声で入力する</span></button><span class="note vst" id="vst-want" aria-live="polite"></span></p>
 <p class="note">まだ決まっていなくても、いまの気持ちで大丈夫です</p></div>
 </div>
-<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn" id="run">近い先輩を診断する</button>
-<span class="note">入力内容は保存しません（声で入力した音声も、文字にしたあとすぐ消します。公開されているプロフィールとだけ比べます）</span></p>
+<button class="btn" id="run" style="display:flex;width:100%;margin-top:28px;padding:22px 32px;font-size:20px">近い先輩を診断する</button>
+<p class="note" style="margin:12px 0 0;text-align:center">入力内容は保存しません（声で入力した音声も、文字にしたあとすぐ消します。公開されているプロフィールとだけ比べます）</p>
 </form>
 <div id="res" aria-live="polite"></div>
 </div></section>
@@ -109,7 +109,7 @@
       const full = await Promise.all(r.people.map((p) => api('/members/' + encodeURIComponent(p.code)).catch(() => null)));
       const cards = r.people.map((p, i) => { const m = full[i] || { code: p.code, top: [] }; const v = view(m);
         return `<a class="mcard" href="timeline.html?code=${p.code}">
-<div class="row"><span class="code">0${i + 1} ／ ${esc(p.code)}</span><b style="font:900 40px var(--en);color:var(--blue)">${p.pct}<small style="font-size:15px">% 近い</small></b></div>
+<div class="row"><span class="code">0${i + 1}</span><b style="font:900 40px var(--en);color:var(--blue)">${p.pct}<small style="font-size:15px">% 近い</small></b></div>
 ${avatar(p.code)}
 <div><span class="tag">${esc(v.team)}</span><p class="mname" style="margin-top:8px">${esc(p.name)}</p><span class="note">${esc(p.join)} 入社</span></div>
 <div style="display:flex;flex-direction:column;gap:8px"><span class="en" style="font-size:12px">主力（上位3つ）</span>
