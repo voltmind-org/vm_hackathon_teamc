@@ -22,8 +22,7 @@
 <div><p class="code" id="meta"></p><h1 id="name">読み込み中…</h1><p id="intro" style="margin:8px 0 0"></p></div></div>
 <div class="card" id="voice"></div>
 </div>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn" id="talk1" href="index.html#entry">この先輩と話したい</a><a class="btn outline" href="members.html">図鑑に戻る</a>
-<label class="sr" for="pick">メンバーを選ぶ</label><select class="fld" id="pick" style="width:auto"></select></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="btn" id="talk1" href="index.html#entry">この先輩と話したい</a><a class="btn outline" href="members.html">図鑑に戻る</a></div>
 </div></section>
 
 <section style="padding-top:0" id="tl"><div class="wrap">
@@ -55,9 +54,7 @@
   const $ = (id) => document.getElementById(id);
   const code = TB.q('code') || 'VM_A';
   try {
-    const [m, all] = await Promise.all([api('/members/' + encodeURIComponent(code)), api('/members')]);
-    $('pick').innerHTML = all.map((x) => `<option value="${x.code}"${x.code === m.code ? ' selected' : ''}>${esc(x.name)}</option>`).join('');
-    $('pick').addEventListener('change', (e) => { location.search = '?code=' + e.target.value; });
+    const m = await api('/members/' + encodeURIComponent(code));
     document.title = `${m.name}の成長タイムライン | VOLTMIND タレント図鑑`;
     $('ava').innerHTML = avatar(m.code);
     const V = TB.view(m); $('meta').textContent = `${V.team} ／ ${m.join} 入社`;
