@@ -19,7 +19,8 @@
 <div class="head"><span class="en">MEMBERS</span><h2>一度、気になる先輩とお話ししてみませんか？</h2></div>
 </div>
 <div class="flow"><div class="flow-in" id="flow"></div></div>
-<div class="wrap" style="margin-top:32px;text-align:center"><a class="pick" href="members.html">
+<div class="wrap"><div class="chase" id="chase" aria-label="先輩たちが追いかけっこをしています。押すとその先輩のページに移ります"></div></div>
+<div class="wrap" style="margin-top:16px;text-align:center"><a class="pick" href="members.html">
 <span class="faces" id="faces" aria-hidden="true"></span>
 <span class="t"><small>FIND YOUR SENIOR</small><b>話してみる先輩を選ぶ</b></span>
 <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
@@ -56,6 +57,58 @@
 <script>
 (async () => {
   const { api, esc, avatar } = TB;
+  /* 先輩たちの追いかけっこ：オニ（帽子）がいちばん近い人を追い、ほかは逃げる。タッチしたらオニが交代 */
+  function chase(box, ms) {
+    if (!box || !ms.length) return;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const W = () => box.clientWidth, R = 34;
+    const ps = ms.map((m, i) => {
+      const a = document.createElement('a');
+      a.className = 'kid'; a.href = `timeline.html?code=${encodeURIComponent(m.code)}`;
+      a.innerHTML = `<span class="say"></span><span class="cap"></span><span class="hd">${avatar(m.code, 'hdi')}</span><span class="bd"><i class="arm l"></i><i class="arm r"></i></span><span class="lg l"></span><span class="lg r"></span><span class="nm">${esc(m.name)}</span>`;
+      a.setAttribute('aria-label', `${m.name}のページへ`);
+      box.appendChild(a);
+      return { el: a, x: (i + .5) * (W() / ms.length), y: 0, vy: 0, dir: Math.random() < .5 ? -1 : 1, sp: 0, base: 1.3 + Math.random() * .8, rest: 0, wander: 0 };
+    });
+    let oni = Math.floor(Math.random() * ps.length), last = 0, hover = null;
+    ps.forEach((p, i) => { p.el.addEventListener('mouseenter', () => { hover = p; }); p.el.addEventListener('mouseleave', () => { hover = null; }); p.el.addEventListener('focus', () => { hover = p; }); p.el.addEventListener('blur', () => { hover = null; }); });
+    const say = (p, t) => { const s = p.el.querySelector('.say'); s.textContent = t; s.classList.add('on'); setTimeout(() => s.classList.remove('on'), 1100); };
+    const draw = () => ps.forEach((p, i) => {
+      p.el.style.transform = `translate(${p.x - R}px, ${-p.y}px)`;
+      p.el.classList.toggle('oni', i === oni); p.el.classList.toggle('run', p.sp > .2 && p.y === 0);
+      p.el.classList.toggle('left', p.dir < 0);
+      p.el.style.setProperty('--step', `${Math.max(.18, .5 - p.sp * .1)}s`);
+    });
+    if (calm) { ps.forEach((p) => { p.sp = 0; }); draw(); return; }
+    const tick = (t) => {
+      const dt = Math.min(2, (t - (last || t)) / 16.7); last = t;
+      const w = W(), o = ps[oni];
+      ps.forEach((p, i) => {
+        if (p === hover) { p.sp = 0; return; }
+        if (p.rest > 0) { p.rest -= dt; p.sp = 0; }
+        else if (i === oni) {
+          let tgt = null, dmin = 1e9;
+          ps.forEach((q, j) => { if (j !== i && q.rest <= 0) { const d = Math.abs(q.x - p.x); if (d < dmin) { dmin = d; tgt = q; } } });
+          if (tgt) { p.dir = tgt.x > p.x ? 1 : -1; p.sp = p.base * 1.35; }
+          if (tgt && dmin < R * 1.1 && Math.abs(tgt.y - p.y) < 20) {
+            say(tgt, 'タッチ！'); tgt.vy = 7; tgt.rest = 50; p.rest = 25; oni = ps.indexOf(tgt);
+          }
+        } else {
+          const d = p.x - o.x;
+          if (Math.abs(d) < 220 && o.rest <= 0) { p.dir = d >= 0 ? 1 : -1; p.sp = p.base * 1.2; if (Math.random() < .004 && p.y === 0) p.vy = 6; }
+          else { p.wander -= dt; if (p.wander <= 0) { p.wander = 60 + Math.random() * 120; p.dir = Math.random() < .5 ? -1 : 1; p.sp = Math.random() < .3 ? 0 : p.base * .55; } }
+        }
+        p.x += p.dir * p.sp * dt;
+        if (p.x < R) { p.x = R; p.dir = 1; if (i !== oni && p.y === 0) p.vy = 6; }
+        if (p.x > w - R) { p.x = w - R; p.dir = -1; if (i !== oni && p.y === 0) p.vy = 6; }
+        if (p.y > 0 || p.vy > 0) { p.y += p.vy * dt; p.vy -= .45 * dt; if (p.y <= 0) { p.y = 0; p.vy = 0; } }
+      });
+      draw(); if (on) raf = requestAnimationFrame(tick);
+    };
+    let on = false, raf = 0;
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; last = 0; if (on) raf = requestAnimationFrame(tick); else cancelAnimationFrame(raf); }).observe(box);
+    draw();
+  }
   const who = TB.q('who'); if (who) document.getElementById('t-who').value = who;
   document.getElementById('talk').addEventListener('submit', (e) => { e.preventDefault(); TB.toast('受け付けました（デモのため送信はされません）'); });
   try {
@@ -75,6 +128,7 @@
 <span class="note">${esc(m.join)} 入社 ／ ${esc(TB.view(m).team)}</span>${grow(m)}</a>`;
     document.getElementById('flow').innerHTML = pick.concat(pick).map(card).join('');
     document.getElementById('faces').innerHTML = pick.slice(0, 4).map((m) => avatar(m.code, 'face')).join('');
+    chase(document.getElementById('chase'), [...members].sort(() => Math.random() - .5).slice(0, 6));
     const jobs = Object.keys(ladder);
     const COLORS = [['#9AF7E0,#3EEBC2', '#0C235E'], ['#5FD3FF,#00B4FF', '#0C235E'], ['#1E5BFF,#2C57C8', '#fff'], ['#2C57C8,#6E5BE8', '#fff'], ['#B7B3FF,#5B4FD8', '#fff']];
     /* 各段の先輩：図鑑の同じチームから、入社してからの月数がその段にあたる人。いなければ、その段を通り過ぎた中でいちばん近い人 */
