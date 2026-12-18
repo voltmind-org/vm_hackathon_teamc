@@ -31,7 +31,7 @@
   }
 
 
-  /* モック（公開側 P2〜P4）と同じ見せ方：5チーム・チームごとの主力5つ・Lv1〜5・掛け算の力 */
+  /* モック（公開側 P2〜P4）と同じ見せ方：5チーム・チームごとの主力5つ・Lv1〜5・ほかに身についた力 */
   const TEAMS = ['営業チーム', 'FDEチーム', '案件管理チーム', '広報・マーケティングチーム', '管理チーム（総務など）'];
   const TEAM_OF = { A: '営業チーム', B: '案件管理チーム', C: 'FDEチーム', D: 'FDEチーム', E: '広報・マーケティングチーム', F: '営業チーム', G: 'FDEチーム', H: 'FDEチーム', I: '広報・マーケティングチーム', J: 'FDEチーム', K: '案件管理チーム', L: '管理チーム（総務など）', M: 'FDEチーム', N: 'FDEチーム', O: 'FDEチーム', P: '営業チーム', Q: '案件管理チーム', R: 'FDEチーム', S: '営業チーム' };
   const SKILLS = { '営業チーム': ['顧客の本音を引き出す', '提案を組み立てる', '案件を前に進める', 'AIを提案に活かす', '伝わる資料をつくる'], 'FDEチーム': ['ヒアリングから要件を固める', 'AIで仕組みをつくる', '動くものにして届ける', '顧客と直接やりとりする', '仲間を助ける・教える'], '案件管理チーム': ['案件全体を見渡す', 'リスクを先回りする', '人と予算を整える', '決める場をつくる', '数字で説明する'], '広報・マーケティングチーム': ['伝わる言葉にする', '数字から打ち手を出す', '社内の事例を掘り起こす', 'SNS・記事で届ける', 'AIで制作を速める'], '管理チーム（総務など）': ['社内の困りごとを拾う', '制度・ルールを整える', '数字と契約を正確に回す', '採用・入社を支える', 'AIで事務を効率化する'] };
@@ -54,6 +54,14 @@
     return v.skills.map((_, k) => ({ label: v.skills[(i + k) % 5], cat: order[k], now: lv(scores[order[k]]), was: lv(base[order[k]]) })).sort((a, b) => b.now - a.now);
   }
 
+  /* ほかに身についた力：主力5つ以外の分類で、入社時より Lv が上がり Lv2 以上になったもの */
+  function extras(m, scores, base) {
+    scores = scores || m.scores || {}; base = base || ((m.timeline || {}).start_scores) || {};
+    const used = new Set(mainLevels(m, scores, base).map((x) => x.cat));
+    return Object.keys(scores).filter((c) => !used.has(c)).map((c) => ({ c, now: lv(scores[c]), was: lv(base[c]) }))
+      .filter((x) => x.now >= 2 && x.now > x.was).sort((a, b) => b.now - a.now);
+  }
+
   function toast(msg) {
     const t = document.createElement('div');
     t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
@@ -70,6 +78,6 @@
 
   const q = (name) => new URLSearchParams(location.search).get(name);
 
-  window.TB = { api, esc, avatar, toast, mockBadge, q, view, mainLevels, lv, TEAMS, SKILLS, LV_NAMES };
+  window.TB = { api, esc, avatar, toast, mockBadge, q, view, mainLevels, extras, lv, TEAMS, SKILLS, LV_NAMES };
   document.addEventListener('DOMContentLoaded', mockBadge);
 })();
