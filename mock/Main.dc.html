@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>トップ（社外向け）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'M PLUS 1p',system-ui,sans-serif;background:#0f1222;color:#f4f2ff}
+a{color:#ffd36b}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="min-height: 960px; background: #0f1222; color: #f4f2ff; font-family: 'M PLUS 1p', system-ui, sans-serif">
+<header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<div style="font-weight: 800; font-size: 22px; letter-spacing: 0.04em">VOLTMIND <span style="font-weight: 400; font-size: 15px; color: #c9c5e8">タレント図鑑</span></div>
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px">
+<a href="Landing.dc.html">入口</a><a href="Members.dc.html">メンバー図鑑</a><a href="Detail.dc.html">成長タイムライン</a><a href="Ranking.dc.html">ランキング</a><a href="Match.dc.html">面談支援</a>
+</nav>
+</header>
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 48px; display: flex; flex-direction: column; gap: 24px">
+<div style="font-size: 14px; color: #ffd36b; font-weight: 700">採用サイト</div>
+<h1 style="margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.2; font-weight: 800">荒削りでも、<br>一人ひとりの裁量が大きく、<br>成長も大きい。</h1>
+<p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.8; color: #c9c5e8">完成された会社ではありません。だからこそ、入社した日から自分で決めて動ける。メンバーがどう伸びてきたかを、図鑑でのぞいてみてください。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="Members.dc.html" style="padding: 14px 28px; background: #ffd36b; color: #1a1530; border-radius: 999px; font-weight: 800; text-decoration: none">メンバー図鑑を見る</a>
+<a href="Match.dc.html" style="padding: 14px 28px; border: 2px solid #ffd36b; color: #ffd36b; border-radius: 999px; font-weight: 700; text-decoration: none">あなたに似ている社員を探す</a>
+</div>
+</section>
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<div style="background: #1b1f38; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 14px; color: #c9c5e8">メンバー数の推移（サンプル）</div>
+<div style="display: flex; align-items: flex-end; gap: 12px; height: 180px">
+<sc-for list="{{members}}" as="m" hint-placeholder-count="5">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="font-size: 13px; font-weight: 700">{{m.v}}</div>
+<div style="width: 100%; height: {{m.h}}; background: #8b7bff; border-radius: 8px 8px 0 0"></div>
+<div style="font-size: 12px; color: #c9c5e8">{{m.y}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="background: #1b1f38; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 14px; color: #c9c5e8">メンバー平均スキル成長率（入社1年、サンプル）</div>
+<div style="display: flex; align-items: flex-end; gap: 12px; height: 180px">
+<sc-for list="{{growth}}" as="g" hint-placeholder-count="5">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="font-size: 13px; font-weight: 700">{{g.v}}</div>
+<div style="width: 100%; height: {{g.h}}; background: #ffd36b; border-radius: 8px 8px 0 0"></div>
+<div style="font-size: 12px; color: #c9c5e8">{{g.y}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+const mk = (a, max, suf) => a.map(([y, v]) => ({ y, v: v + suf, h: Math.round(v / max * 140) + 'px' }));
+return {
+members: mk([['2022',12],['2023',21],['2024',34],['2025',52],['2026',78]], 78, '人'),
+growth: mk([['2022',120],['2023',135],['2024',150],['2025',162],['2026',180]], 180, '%')
+};
+}
+}
+</script>
+</body>
+</html>

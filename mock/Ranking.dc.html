@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ランキング推移</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'M PLUS 1p',system-ui,sans-serif;background:#0f1222;color:#f4f2ff}
+a{color:#ffd36b}a:hover{color:#fff}
+.row{transition:top .6s ease}.bar{transition:width .6s ease}
+@media (prefers-reduced-motion: reduce){.row,.bar{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 960px; background: #0f1222; color: #f4f2ff; font-family: 'M PLUS 1p', system-ui, sans-serif">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 24px">
+<a href="Main.dc.html" style="font-size: 14px">← トップ</a>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 36px; font-weight: 800">スキル伸び率ランキング推移</h1>
+<div style="font-size: 14px; color: #c9c5e8">入社時からのスキル伸び率（%）を四半期ごとに。順位が入れ替わる様子をアニメで。</div>
+</div>
+<div style="font-size: 48px; font-weight: 800; color: #ffd36b">{{period}}</div>
+</div>
+<div style="position: relative; height: 480px; background: #1b1f38; border-radius: 20px; padding: 24px; box-sizing: border-box; overflow: hidden">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<div class="row" style="position: absolute; left: 24px; right: 24px; top: {{r.top}}; height: 46px; display: grid; grid-template-columns: 36px 140px minmax(0, 1fr); gap: 12px; align-items: center">
+<div style="font-size: 20px; font-weight: 800; color: #ffd36b">{{r.rank}}</div>
+<div style="font-size: 15px; font-weight: 700">{{r.name}}</div>
+<div style="display: flex; align-items: center; gap: 10px"><div class="bar" style="height: 30px; width: {{r.w}}; background: {{r.color}}; border-radius: 8px"></div><span style="font-size: 14px; font-weight: 700">{{r.v}}%</span></div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<button type="button" onClick="{{toggle}}" style="min-height: 44px; padding: 0 24px; border-radius: 999px; border: none; background: #ffd36b; color: #1a1530; font: inherit; font-weight: 800">{{playLabel}}</button>
+<label style="flex: 1 1 300px; font-size: 13px; color: #c9c5e8; display: flex; flex-direction: column; gap: 4px">期間
+<input type="range" min="0" max="{{maxQ}}" value="{{q}}" onInput="{{onSeek}}" onChange="{{onSeek}}" style="width: 100%; accent-color: #ffd36b">
+</label>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { q: 0, playing: false }; }
+componentWillUnmount() { clearInterval(this.timer); }
+toggle() {
+if (this.state.playing) { clearInterval(this.timer); this.setState({ playing: false }); return; }
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) { this.setState({ q: 7 }); return; }
+this.setState({ playing: true, q: this.state.q >= 7 ? 0 : this.state.q });
+this.timer = setInterval(() => {
+if (this.state.q >= 7) { clearInterval(this.timer); this.setState({ playing: false }); }
+else this.setState({ q: this.state.q + 1 });
+}, 1000);
+}
+renderVals() {
+const q = this.state.q;
+const data = [
+['ネコ社員A','#ffd36b',[5,20,45,70,95,120,150,180]],
+['イヌ社員B','#ff8bd1',[30,50,62,75,85,95,105,112]],
+['トリ社員C','#8be3ff',[40,55,70,80,88,98,110,125]],
+['ウサギ社員D','#b7ff8b',[0,10,30,60,90,115,135,160]],
+['クマ社員E','#b6a8ff',[50,60,68,74,80,86,92,98]],
+['キツネ社員F','#ffb08b',[20,35,55,72,92,108,122,140]],
+['パンダ社員G','#8bffd8',[10,25,40,50,62,80,100,130]],
+['ペンギン社員H','#d0c8ff',[35,48,60,70,78,90,102,118]]
+];
+const periods = ['2025 Q1','2025 Q2','2025 Q3','2025 Q4','2026 Q1','2026 Q2','2026 Q3','2026 Q4'];
+const max = Math.max(...data.map(d => d[2][q])) || 1;
+const ranked = data.map(d => ({ name: d[0], color: d[1], v: d[2][q] })).sort((a, b) => b.v - a.v);
+const pos = {}; ranked.forEach((r, i) => { pos[r.name] = i; });
+return {
+q, maxQ: 7, period: periods[q],
+playLabel: this.state.playing ? '一時停止' : '再生',
+toggle: () => this.toggle(),
+onSeek: (e) => this.setState({ q: Number(e.target.value) }),
+rows: data.map(d => { const v = d[2][q], i = pos[d[0]]; return { name: d[0], color: d[1], v, rank: i + 1, top: (24 + i * 54) + 'px', w: Math.max(2, Math.round(v / max * 70)) + '%' }; })
+};
+}
+}
+</script>
+</body>
+</html>

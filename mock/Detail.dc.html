@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>メンバー詳細</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'M PLUS 1p',system-ui,sans-serif;background:#0f1222;color:#f4f2ff}
+a{color:#ffd36b}a:hover{color:#fff}
+input[type=range]{width:100%;accent-color:#ffd36b;height:32px}
+</style>
+</helmet>
+<div style="min-height: 960px; background: #0f1222; color: #f4f2ff; font-family: 'M PLUS 1p', system-ui, sans-serif">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 28px">
+<a href="Members.dc.html" style="font-size: 14px">← メンバー図鑑</a>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 280px; max-width: 320px; padding: 3px; border-radius: 20px; background: linear-gradient(135deg,#ffd36b,#ff8bd1,#8be3ff,#b7ff8b)">
+<div style="background: #171a31; border-radius: 17px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-weight: 800; color: #ffd36b">SSR</span>
+<div style="height: 180px; border-radius: 12px; background: #6b5bd6; display: flex; align-items: center; justify-content: center">
+<svg width="110" height="110" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="34" r="18" fill="#ffffff" opacity="0.9"></circle><path d="M12 80c4-18 16-26 30-26s26 8 30 26" fill="#ffffff" opacity="0.9"></path><circle cx="35" cy="32" r="2.5" fill="#1a1530"></circle><circle cx="49" cy="32" r="2.5" fill="#1a1530"></circle></svg>
+</div>
+<div style="font-weight: 800; font-size: 24px">ネコ社員A</div>
+<div style="font-size: 14px; color: #c9c5e8">エンジニア · 2024年4月入社</div>
+<div style="font-size: 14px; line-height: 1.7">前職は事務職。AI未経験から、社内のAI活用をリードする存在に。</div>
+</div>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; background: #1b1f38; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px">
+<h1 style="margin: 0; font-size: 26px; font-weight: 800">成長タイムライン</h1>
+<div style="font-size: 20px; font-weight: 800; color: #ffd36b">{{label}}</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{skills}}" as="s" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 48px; gap: 12px; align-items: center">
+<div style="font-size: 14px">{{s.name}}</div>
+<div style="height: 14px; background: #2a2850; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{s.w}}; background: {{s.color}}; border-radius: 999px; transition: width .3s"></div></div>
+<div style="font-size: 14px; font-weight: 700; text-align: right">{{s.v}}</div>
+</div>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #c9c5e8">シークバーを動かして入社から現在へ
+<input type="range" min="0" max="32" value="{{m}}" onChange="{{onSeek}}" onInput="{{onSeek}}">
+</label>
+<div style="position: relative; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="5">
+<div style="flex: 1 1 120px; padding: 10px 12px; border-radius: 12px; background: {{e.bg}}; color: {{e.fg}}; font-size: 12px; line-height: 1.5"><b>{{e.when}}</b><br>{{e.text}}</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { m: 32 }; }
+renderVals() {
+const m = this.state.m, t = m / 32;
+const sk = [['AI活用',5,95,'#ffd36b'],['プログラミング',10,80,'#8be3ff'],['巻き込み力',20,85,'#ff8bd1'],['設計',5,60,'#b6a8ff'],['発信力',15,70,'#b7ff8b']];
+const ev = [[0,'入社','AI未経験・研修スタート'],[6,'+6ヶ月','社内ツールにAIを初導入'],[14,'+1年2ヶ月','AI勉強会を立ち上げ'],[22,'+1年10ヶ月','チームの開発フロー改善を任される'],[32,'現在','社内AI活用リード']];
+const y = Math.floor(m / 12), mo = m % 12;
+return {
+m,
+label: m === 0 ? '入社時' : (m === 32 ? '現在（' : '入社') + (y ? y + '年' : '') + (mo ? mo + 'ヶ月' : '') + (m === 32 ? '）' : '後'),
+onSeek: (e) => this.setState({ m: Number(e.target.value) }),
+skills: sk.map(([name, a, b, color]) => { const v = Math.round(a + (b - a) * t); return { name, v, w: v + '%', color }; }),
+events: ev.map(([at, when, text]) => ({ when, text, bg: m >= at ? '#ffd36b' : '#2a2850', fg: m >= at ? '#1a1530' : '#c9c5e8' }))
+};
+}
+}
+</script>
+</body>
+</html>

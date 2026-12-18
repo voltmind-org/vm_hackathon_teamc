@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ピアタグ承認</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'M PLUS 1p',system-ui,sans-serif;background:#f6f5fb;color:#1a1530}
+a{color:#5b4bd6}a:hover{color:#1a1530}
+</style>
+</helmet>
+<div style="min-height: 960px; background: #f6f5fb; color: #1a1530; font-family: 'M PLUS 1p', system-ui, sans-serif">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 24px">
+<nav style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px"><a href="Landing.dc.html">← 入口</a><a href="Gap.dc.html">強み・不足マップ</a><a href="Assign.dc.html">アサイン相性</a><b>ピアタグ承認</b></nav>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 700; color: #b4471a">社内限定 · 振り返りにも</div>
+<h1 style="margin: 0; font-size: 34px; font-weight: 800">ピアタグ承認</h1>
+<div style="font-size: 14px; color: #555070">同僚から届いた強みタグを、本人が承認すると図鑑に載ります。</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{reqs}}" as="r" hint-placeholder-count="4">
+<div style="background: #ffffff; border-radius: 16px; padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<span style="font-size: 15px; padding: 6px 14px; border-radius: 999px; background: #e6e1ff; font-weight: 800">#{{r.tag}}</span>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 2px"><div style="font-size: 13px; color: #555070">{{r.from}} より · {{r.proj}}</div><div style="font-size: 15px">「{{r.msg}}」</div></div>
+<div style="display: flex; gap: 8px">
+<button type="button" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: none; background: #5b4bd6; color: #ffffff; font: inherit; font-weight: 800">承認</button>
+<button type="button" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid #c9c0ff; background: #ffffff; color: #1a1530; font: inherit">保留</button>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+return { reqs: [
+{ tag: '巻き込み力', from: '鈴木 サンプル', proj: '社内AI勉強会', msg: '勉強会に毎回20人集まるのは本当にすごい' },
+{ tag: 'AI活用', from: '高橋 サンプル', proj: '物流AI需要予測PoC（サンプル案件）', msg: '予測モデルの改善を1週間で回してくれた' },
+{ tag: 'やり切る', from: '田中 サンプル', proj: '基幹システム移行（サンプル案件）', msg: '最後の検証まで粘ってくれて助かった' },
+{ tag: '言語化', from: '佐藤 サンプル', proj: '採用面談', msg: '仕事の面白さを候補者にわかりやすく伝えていた' }
+] };
+}
+}
+</script>
+</body>
+</html>

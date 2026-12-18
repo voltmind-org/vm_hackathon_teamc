@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>強みの偏り・不足マップ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'M PLUS 1p',system-ui,sans-serif;background:#f6f5fb;color:#1a1530}
+a{color:#5b4bd6}a:hover{color:#1a1530}
+</style>
+</helmet>
+<div style="min-height: 960px; background: #f6f5fb; color: #1a1530; font-family: 'M PLUS 1p', system-ui, sans-serif">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 24px">
+<nav style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px"><a href="Landing.dc.html">← 入口</a><b>強み・不足マップ</b><a href="Assign.dc.html">アサイン相性</a><a href="PeerTag.dc.html">ピアタグ承認</a></nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 700; color: #5b4bd6">社内向け · 人事・マネージャー</div>
+<h1 style="margin: 0; font-size: 34px; font-weight: 800">強みの偏り・不足マップ</h1>
+</div>
+<div style="font-size: 13px; color: #555070">ピアタグ集計（サンプル）· 2026年12月</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 999 1 560px; min-width: 0; background: #ffffff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px; overflow-x: auto">
+<div style="font-weight: 800">チーム × 強み（人数）</div>
+<div style="display: grid; grid-template-columns: 100px repeat(6, minmax(64px, 1fr)); gap: 6px; font-size: 13px; min-width: 520px">
+<div></div>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="6"><div style="font-weight: 700; text-align: center">{{c}}</div></sc-for>
+<sc-for list="{{cells}}" as="x" hint-placeholder-count="28">
+<div style="min-height: 44px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; background: {{x.bg}}; color: {{x.fg}}">{{x.t}}</div>
+</sc-for>
+</div>
+<div style="font-size: 12px; color: #555070">紫が濃いほど多い／薄いオレンジは不足（0人）</div>
+</div>
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 16px">
+<div style="background: #1a1530; color: #f4f2ff; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 800; font-size: 18px">採用提案</div>
+<sc-for list="{{props}}" as="p" hint-placeholder-count="3">
+<div style="background: #2a2850; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-weight: 800; color: #ffd36b">{{p.title}}</div>
+<div style="font-size: 13px; line-height: 1.6; color: #e6e1ff">{{p.body}}</div>
+</div>
+</sc-for>
+</div>
+<div style="background: #ffffff; border-radius: 20px; padding: 20px; font-size: 13px; line-height: 1.7"><b>偏り</b>：#AI活用・#やり切る は全体の38%に集中。#データ分析・#品質保証 が手薄。</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+const cols = ['AI活用','やり切る','提案力','UX','データ分析','品質保証'];
+const rows = [['開発',[6,5,1,2,1,0]],['デザイン',[1,2,1,4,0,0]],['営業',[2,4,6,0,0,1]],['CS',[1,3,2,1,1,0]]];
+const cells = [];
+const shade = ['#fde2cf','#e6e1ff','#c9c0ff','#a597ff','#7d6bf0','#5b4bd6','#3f2fb8'];
+rows.forEach(([name, vs]) => {
+cells.push({ t: name, bg: 'transparent', fg: '#1a1530' });
+vs.forEach(v => cells.push({ t: String(v), bg: shade[Math.min(v, 6)], fg: v >= 4 ? '#ffffff' : '#1a1530' }));
+});
+return { cols, cells, props: [
+{ title: '#データ分析 を持つ人', body: '全社で2人のみ。データアナリスト（未経験可）を1名募集' },
+{ title: '#品質保証 を持つ人', body: '開発・デザインで0人。QAエンジニアを1名募集' },
+{ title: '#UX を営業側に', body: '営業チームに0人。顧客体験に強いセールスを検討' }
+] };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>アサイン相性</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'M PLUS 1p',system-ui,sans-serif;background:#f6f5fb;color:#1a1530}
+a{color:#5b4bd6}a:hover{color:#1a1530}
+</style>
+</helmet>
+<div style="min-height: 960px; background: #f6f5fb; color: #1a1530; font-family: 'M PLUS 1p', system-ui, sans-serif">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 24px">
+<nav style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px"><a href="Landing.dc.html">← 入口</a><a href="Gap.dc.html">強み・不足マップ</a><b>アサイン相性</b><a href="PeerTag.dc.html">ピアタグ承認</a></nav>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="font-size: 13px; font-weight: 700; color: #b4471a">社内限定 · 実名・案件名あり（モックではサンプル）</div>
+<h1 style="margin: 0; font-size: 34px; font-weight: 800">アサイン相性</h1>
+</div>
+<div style="background: #ffffff; border-radius: 20px; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<div style="font-size: 13px; color: #555070">案件</div>
+<div style="font-size: 20px; font-weight: 800">物流AI需要予測PoC（サンプル案件）</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #e6e1ff">#AI活用</span><span style="font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #e6e1ff">#データ分析</span><span style="font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #e6e1ff">#提案力</span></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px">
+<sc-for list="{{cands}}" as="c" hint-placeholder-count="4">
+<div style="background: #ffffff; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><div style="font-size: 18px; font-weight: 800">{{c.name}}</div><div style="font-size: 26px; font-weight: 800; color: #5b4bd6">{{c.score}}</div></div>
+<div style="height: 10px; background: #e6e1ff; border-radius: 999px; overflow: hidden"><div style="height: 100%; width: {{c.w}}; background: #5b4bd6"></div></div>
+<div style="font-size: 13px; line-height: 1.6; color: #555070">{{c.why}}</div>
+<div style="font-size: 12px; color: #b4471a; font-weight: 700">{{c.grow}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+const c = [
+['佐藤 サンプル', 92, '#AI活用・#データ分析 の両方を保持。類似PoC経験2件', '成長機会：顧客提案のリード'],
+['鈴木 サンプル', 84, '#提案力 が高く顧客折衝を任せられる', '成長機会：#AI活用 を伸ばす'],
+['高橋 サンプル', 71, '#データ分析 あり。稼働に余裕', '成長機会：初のPoC参画'],
+['田中 サンプル', 58, '#やり切る 評価が高い。AI案件は未経験', '成長機会：AI未経験からの挑戦枠']
+];
+return { cands: c.map(([name, score, why, grow]) => ({ name, score: score + '%', w: score + '%', why, grow })) };
+}
+}
+</script>
+</body>
+</html>

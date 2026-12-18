@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>タレント図鑑 入口</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&amp;display=swap">
+<style>
+body{margin:0;font-family:'M PLUS 1p',system-ui,sans-serif;background:#0f1222;color:#f4f2ff}
+a{color:#ffd36b}a:hover{color:#fff}
+</style>
+</helmet>
+<div style="min-height: 960px; background: #0f1222; color: #f4f2ff; font-family: 'M PLUS 1p', system-ui, sans-serif">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 14px; color: #ffd36b; font-weight: 700">VOLTMIND</div>
+<h1 style="margin: 0; font-size: 52px; font-weight: 800">タレント図鑑</h1>
+<p style="margin: 0; font-size: 17px; color: #c9c5e8">使う場面を選んでください</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px">
+<a href="Main.dc.html" style="text-decoration: none; color: #f4f2ff; padding: 3px; border-radius: 24px; background: linear-gradient(135deg,#ffd36b,#ff8bd1,#8be3ff,#b7ff8b)">
+<div style="background: #171a31; border-radius: 21px; padding: 36px; display: flex; flex-direction: column; gap: 16px; height: 100%; box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 800; color: #ffd36b">① メイン · 社外OK</div>
+<div style="font-size: 30px; font-weight: 800">採用面談用ショーケース</div>
+<div style="font-size: 15px; line-height: 1.8; color: #c9c5e8">会社イメージ、成長タイムライン、ランキング推移、面談支援。個人情報・案件名はマスキング済み。</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px">
+<span style="padding: 4px 10px; border-radius: 999px; background: #2a2850">会社イメージ</span><span style="padding: 4px 10px; border-radius: 999px; background: #2a2850">メンバー図鑑</span><span style="padding: 4px 10px; border-radius: 999px; background: #2a2850">成長タイムライン</span><span style="padding: 4px 10px; border-radius: 999px; background: #2a2850">ランキング</span><span style="padding: 4px 10px; border-radius: 999px; background: #2a2850">面談支援</span>
+</div>
+<span style="align-self: flex-start; margin-top: 8px; padding: 14px 28px; background: #ffd36b; color: #1a1530; border-radius: 999px; font-weight: 800">ショーケースを開く</span>
+</div>
+</a>
+<a href="Gap.dc.html" style="text-decoration: none; color: #1a1530; border-radius: 24px; background: #f6f5fb">
+<div style="border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 16px; height: 100%; box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 800; color: #b4471a">② 補完 · 社内限定</div>
+<div style="font-size: 30px; font-weight: 800">社内タレントマネジメント</div>
+<div style="font-size: 15px; line-height: 1.8; color: #555070">強みマップ、不足スキル、アサイン相性、ピアタグ承認。実名・案件名あり。振り返りにも。</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px">
+<span style="padding: 4px 10px; border-radius: 999px; background: #e6e1ff">強み・不足マップ</span><span style="padding: 4px 10px; border-radius: 999px; background: #e6e1ff">アサイン相性</span><span style="padding: 4px 10px; border-radius: 999px; background: #e6e1ff">ピアタグ承認</span>
+</div>
+<span style="align-self: flex-start; margin-top: 8px; padding: 14px 28px; background: #1a1530; color: #ffffff; border-radius: 999px; font-weight: 800">社内ツールを開く（要ログイン）</span>
+</div>
+</a>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
