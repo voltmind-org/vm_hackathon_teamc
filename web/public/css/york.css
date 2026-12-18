@@ -21,6 +21,7 @@ section{padding:96px 0}
 .head h2{display:flex;align-items:center;gap:14px;font-size:clamp(24px,3vw,34px)}
 .head h2::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;background:var(--mint)}
 .head .lead{margin:6px 0 0}
+.lead{max-width:880px;word-break:auto-phrase;text-wrap:pretty}
 /* ヒーロー：大きなコピー＋散らばる図形 */
 .hero{position:relative;overflow:hidden;padding:120px 0 96px}
 .hero h1{font-size:clamp(44px,7.4vw,96px);line-height:1.2;letter-spacing:.01em}
