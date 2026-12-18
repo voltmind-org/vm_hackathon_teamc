@@ -13,7 +13,7 @@
 <label class="note" style="display:flex;gap:6px;align-items:center">ログイン中<select class="fld" id="persona" style="width:auto;padding:4px 10px"></select></label>
 <button class="btn sm outline" id="reset" title="デモ用：データを最初の状態に戻す">リセット</button>
 </div></header>
-<div class="wrap"><p class="note" style="margin:8px 0 0">社内限定。強みだけを拾います。人事評価には使いません。<span id="aws"></span></p></div>`;
+<div class="wrap"><p class="note" style="margin:8px 0 0">社内限定。強みだけを拾います。図鑑に載るのは、話された本人が承認したものだけです。<span id="aws"></span></p></div>`;
       document.getElementById('foot').outerHTML = '<footer><div class="wrap"><b>VOLTMIND</b><p>タレント図鑑 社内側（デモ）。人物・音声・振り返りはすべてダミーです。</p></div></footer>';
       try {
         const [me, members] = await Promise.all([api('/me'), api('/members')]);

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/york.css">
 <script src="config.js"></script>
 <script src="js/mock-data.js"></script>
 <script src="js/mock.js"></script>
@@ -29,16 +30,18 @@
 <div class="card">
 <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px">
 <div class="ymd" aria-live="polite"><span id="yy"></span><small>.<span id="mm"></span></small></div>
-<span class="en">シークバーで月を動かす SEEK</span></div>
+<span class="en">3か月ごとに動かす SEEK</span></div>
 <label class="sr" for="seek">表示する月</label>
-<input type="range" class="seek" id="seek" min="0" value="0">
+<input type="range" class="seek" id="seek" min="0" step="3" value="0">
 <div style="display:flex;justify-content:space-between" class="note"><span id="s0"></span><span>NOW</span></div>
 </div>
-<div class="grid g2" style="margin-top:20px">
-<div class="card"><span class="en">STRENGTHS</span><h3>強みスコア（10分類）入社時 → 表示中の月</h3>
-<svg id="radar" viewBox="0 0 880 640" role="img" aria-label="強みスコアのレーダーチャート" style="width:100%"></svg>
-<p class="note"><span style="color:#9AA3B5">■</span> 入社時　<span style="color:#2C57C8">■</span> 表示中の月</p></div>
-<div class="card"><div id="bars" style="display:flex;flex-direction:column;gap:10px"></div></div>
+<div class="grid g2" style="margin-top:20px;align-items:start">
+<div class="card"><span class="en">LEVEL</span><h3 id="lvh">主力：チームに求められる5つの力</h3>
+<p class="note" style="margin:6px 0 14px">Lv1 先輩の横で見る ／ Lv2 一部を任される ／ Lv3 小さな案件を1人で ／ Lv4 進行役として回す ／ Lv5 教える側に回る</p>
+<div id="bars" style="display:flex;flex-direction:column;gap:12px"></div></div>
+<div class="card"><span class="en">MULTIPLY</span><h3 id="exh">＋ 掛け算の力</h3>
+<p class="note" style="margin:6px 0 14px">入社後に身についた、チームの5つ以外のスキル</p>
+<div id="extras" style="display:flex;flex-direction:column;gap:10px"></div></div>
 </div>
 <div class="card" style="margin-top:20px"><span class="en">MILESTONES</span><h3 style="margin-bottom:12px">入社してからの出来事</h3><ul class="miles" id="miles"></ul></div>
 <p class="note">スコアは振り返り・同僚の声から算出（話す量や熱量では増えないよう補正）。デモ用のダミーデータです。</p>
@@ -57,36 +60,35 @@
     $('pick').addEventListener('change', (e) => { location.search = '?code=' + e.target.value; });
     document.title = `${m.name}の成長タイムライン | VOLTMIND タレント図鑑`;
     $('ava').innerHTML = cat(m.code);
-    $('meta').textContent = `${m.code} ／ ${m.role} ／ ${m.join} 入社`;
+    const V = TB.view(m); $('meta').textContent = `${m.code} ／ ${V.team} ／ ${m.join} 入社`;
     $('name').textContent = m.name;
     $('intro').textContent = m.intro;
     ['talk1', 'talk2'].forEach((id) => { $(id).href = `index.html?who=${encodeURIComponent(m.name)}#entry`; });
     $('voice').innerHTML = m.voices.length ? `<span class="en">VOICES</span>${m.voices.slice(-3).map((v) => `<p style="margin:8px 0">「${esc(v.text)}」<br><span class="note">${esc(v.from_role)}の同僚より</span></p>`).join('')}`
-      : `<span class="en">STRENGTHS</span>${m.top.map((s) => `<p class="sline" style="margin:6px 0"><span>${esc(s.label)}</span><b>${s.v}</b></p>`).join('')}`;
+      : `<span class="en">主力（上位3つ）</span>${V.top.map((s) => `<p class="sline" style="margin:6px 0"><span>${esc(s.label)}</span><b>Lv${s.v}</b></p>`).join('')}`;
     if (!m.timeline) { $('tl').innerHTML = '<div class="wrap"><div class="card">成長タイムラインは公開されていません。</div></div>'; return; }
     const T = Math.max(1, m.timeline.months);
     const C = Object.keys(m.scores).map((k) => [k, m.timeline.start_scores[k], m.scores[k]]);
     const [jy, jm] = m.join.split('.').map(Number);
     $('seek').max = T; $('s0').textContent = `${m.join} JOIN`;
-    const n = C.length, R = 220, cx = 440, cy = 320;
-    const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v / 100, cy + Math.sin(a) * R * v / 100]; };
-    const poly = (vals) => vals.map((v, i) => pt(i, v).map((x) => x.toFixed(1)).join(',')).join(' ');
-    const grid = [25, 50, 75, 100].map((g) => `<polygon points="${poly(C.map(() => g))}" fill="none" stroke="#D5DEEE"/>`).join('');
-    const axes = C.map((c, i) => { const [x, y] = pt(i, 100), [lx, ly] = pt(i, 116); const cs = Math.cos(-Math.PI / 2 + i * 2 * Math.PI / n);
-      return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#D5DEEE"/><text x="${lx}" y="${ly}" font-size="17" font-weight="700" fill="#0C235E" text-anchor="${cs > .3 ? 'start' : cs < -.3 ? 'end' : 'middle'}" dominant-baseline="middle">${esc(c[0])}</text>`; }).join('');
+    $('lvh').textContent = `主力：${V.team}に求められる5つの力`;
     const draw = (t) => {
       const k = 1 - Math.pow(1 - t / T, 1.6);
-      const now = C.map(([, a, b]) => Math.round(a + (b - a) * k));
+      const now = {}, base = {};
+      C.forEach(([c, a, b]) => { now[c] = Math.round(a + (b - a) * k); base[c] = a; });
       const mm = (jm - 1 + t);
       $('yy').textContent = jy + Math.floor(mm / 12); $('mm').textContent = String(mm % 12 + 1).padStart(2, '0');
-      $('radar').innerHTML = grid + axes + `<polygon points="${poly(C.map((c) => c[1]))}" fill="rgba(154,163,181,.25)" stroke="#9AA3B5" stroke-width="2"/>
-<polygon points="${poly(now)}" fill="rgba(44,87,200,.22)" stroke="#2C57C8" stroke-width="3"/>`;
-      $('bars').innerHTML = C.map((c, i) => `<div><div class="sline"><span>${esc(c[0])}</span><b>${now[i]}</b></div><div class="bar"><i style="width:${now[i]}%"></i></div></div>`).join('');
+      const L = TB.mainLevels(m, now, base);
+      $('bars').innerHTML = L.map((x) => `<div><div class="sline"><span>${esc(x.label)}</span><b>Lv${x.now}${x.now > x.was ? ' <span class="tag ok">UP</span>' : ''}</b></div><div class="bar"><i style="width:${x.now * 20}%"></i></div></div>`).join('');
+      const used = new Set(L.map((x) => x.cat));
+      const ex = C.filter(([c]) => !used.has(c)).map(([c]) => ({ c, now: TB.lv(now[c]), was: TB.lv(base[c]) })).filter((x) => x.now >= 2 && x.now > x.was).sort((a, b) => b.now - a.now);
+      $('extras').innerHTML = ex.length ? ex.map((x) => `<div class="sline" style="padding:10px 14px;border-radius:16px;background:#E8FFF8"><span>${esc(x.c)}</span><b>Lv${x.now} <span class="tag ok">NEW</span></b></div>`).join('')
+        : '<p class="note">まだありません。シークバーを進めると増えていきます</p>';
       let idx = 0; m.timeline.milestones.forEach((x, i) => { if (t >= x.m) idx = i; });
       $('miles').innerHTML = m.timeline.milestones.map((x, i) => `<li class="${i === idx ? 'now' : i > idx ? 'future' : ''}"><b class="code">${esc(x.when)}</b><span>${esc(x.text)}</span><span class="tag${i === idx ? ' ok' : ''}">${i < idx ? '済' : i === idx ? 'いまここ' : 'このあと'}</span></li>`).join('');
     };
     $('seek').addEventListener('input', (e) => draw(Number(e.target.value)));
-    $('seek').value = Math.min(T, Math.round(T * .7)); draw(Number($('seek').value));
+    $('seek').value = Math.min(T, Math.round(T * .7 / 3) * 3); draw(Number($('seek').value));
   } catch (e) { $('name').innerHTML = `<span class="err">${esc(e.message)}</span>`; }
 })();
 </script>

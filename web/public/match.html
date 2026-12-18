@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/york.css">
 <script src="config.js"></script>
 <script src="js/mock-data.js"></script>
 <script src="js/mock.js"></script>
@@ -16,18 +17,20 @@
 <main>
 <section style="padding-bottom:24px"><div class="wrap">
 <span class="en page-en">MATCH</span><h1>あなたに近い先輩診断</h1>
-<p class="lead">やりたいことと今の経験を入れると、近い先輩3人と、その先輩の入社後3か月・半年・1年の歩み方を示します。</p>
+<p class="lead">「いままでのあなた」と「これからやってみたいこと」を書くだけ。近い先輩3人と、入社後3か月・半年・1年の歩み方を示します。</p>
 </div></section>
-<section style="padding-top:0"><div class="wrap grid g2" style="align-items:start">
+<section style="padding-top:0"><div class="wrap">
 <form class="card" id="f">
-<label class="lb" for="want">やりたいこと <span class="en">WANT</span></label>
-<textarea class="fld" id="want" rows="4" required>顧客と話しながら、企画や要件を形にする仕事がしたい。AIはまだ触ったことがない。</textarea>
-<span class="lb" id="exp-l">今の経験 <span class="en">NOW</span></span>
-<div role="group" aria-labelledby="exp-l" id="exps" style="display:flex;flex-wrap:wrap;gap:8px"></div>
-<label class="lb" for="years">社会人経験</label>
-<select class="fld" id="years"><option>1〜3年</option><option>3〜5年</option><option>5年以上</option></select>
-<p style="margin-top:20px"><button class="btn" id="run">近い先輩を診断する</button></p>
-<p class="note">入力内容は保存しません。公開されているプロフィールだけと比べます。</p>
+<div class="grid g2">
+<div><label class="lb" for="before" style="margin-top:0"><span class="en">BEFORE</span><br>いままでのあなた</label>
+<textarea class="fld" id="before" rows="5">営業事務を3年。お客さんからの問い合わせ対応と、見積もりや提案資料の作成をやっていました。Excelでの集計は得意。AIはまだ触ったことがないです。</textarea>
+<p class="note">仕事でも学生時代でも。会社名・人名は書かなくて大丈夫です</p></div>
+<div><label class="lb" for="want" style="margin-top:0"><span class="en">AFTER</span><br>これからやってみたいこと</label>
+<textarea class="fld" id="want" rows="5" required>顧客と話しながら、企画や要件を形にする仕事がしたい。AIを使って提案できるようになりたい。</textarea>
+<p class="note">まだ決まっていなくても、いまの気持ちで大丈夫です</p></div>
+</div>
+<p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn" id="run">近い先輩を診断する</button>
+<span class="note">入力内容は保存しません（公開されているプロフィールとだけ比べます）</span></p>
 </form>
 <div id="res" aria-live="polite"></div>
 </div></section>
@@ -35,28 +38,35 @@
 <div id="foot"></div>
 <script>
 (() => {
-  const { api, esc, cat } = TB;
-  const ALL = ['営業・接客', '資料作成', 'Web制作', 'プログラミング', 'データ集計', 'デザイン'];
-  const picked = new Set(['営業・接客', '資料作成']);
-  const ex = document.getElementById('exps');
-  const drawEx = () => { ex.innerHTML = ALL.map((x) => `<button type="button" class="chip" aria-pressed="${picked.has(x)}" data-x="${x}">${x}</button>`).join(''); };
-  ex.addEventListener('click', (e) => { const x = e.target.dataset.x; if (!x) return; picked.has(x) ? picked.delete(x) : picked.add(x); drawEx(); });
-  drawEx();
+  const { api, esc, cat, view } = TB;
   document.getElementById('f').addEventListener('submit', async (e) => {
     e.preventDefault();
     const res = document.getElementById('res'), btn = document.getElementById('run');
-    btn.disabled = true; res.innerHTML = '<div class="card">診断しています…</div>';
+    const before = document.getElementById('before').value, after = document.getElementById('want').value;
+    btn.disabled = true; res.innerHTML = '<div class="card" style="margin-top:28px">診断しています…</div>';
     try {
-      const r = await api('/match', { method: 'POST', body: { want: document.getElementById('want').value, exps: [...picked], years: document.getElementById('years').value } });
-      res.innerHTML = `<div class="card"><span class="en">RESULT</span><h2 style="margin-bottom:16px">あなたに近い先輩</h2>
-${r.people.map((p, i) => `<div style="display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)">
-${cat(p.code, 'avatar sm')}<div><b class="code">0${i + 1}</b> <b style="color:var(--ink)">${esc(p.name)}</b> <span class="note">${esc(p.join)} 入社 ／ ${esc(p.role)}</span><p style="margin:4px 0 0;font-size:14px">${esc(p.why)}</p>
-<a href="timeline.html?code=${p.code}" class="go">成長タイムラインを見る →</a></div><b style="font:900 30px var(--en);color:var(--blue)">${p.pct}<small style="font-size:14px">%</small></b></div>`).join('')}
-</div>
-<div class="card" style="margin-top:20px"><span class="en">ROADMAP</span><h3>入社後の歩み方（${esc(r.roadmap.name)}の場合）</h3>
-<ul class="miles" style="margin-top:12px">${r.roadmap.steps.map((s) => `<li><b class="code">M+${s.m}</b><span>${esc(s.text)}</span><span></span></li>`).join('') || '<li><span></span><span>まだ記録がありません</span><span></span></li>'}</ul>
-<p style="margin-top:16px"><a class="btn" href="index.html?who=${encodeURIComponent(r.roadmap.name)}#entry">この先輩と話す（カジュアル面談）</a> <a class="btn outline" href="members.html">ほかのメンバーを見る</a></p></div>`;
-    } catch (err) { res.innerHTML = `<div class="card err">${esc(err.message)}</div>`; }
+      const r = await api('/match', { method: 'POST', body: { want: `${after} ／ いままで：${before}`.slice(0, 500), exps: [], years: '' } });
+      const full = await Promise.all(r.people.map((p) => api('/members/' + encodeURIComponent(p.code)).catch(() => null)));
+      const cards = r.people.map((p, i) => { const m = full[i] || { code: p.code, top: [] }; const v = view(m);
+        return `<a class="mcard" href="timeline.html?code=${p.code}">
+<div class="row"><span class="code">0${i + 1} ／ ${esc(p.code)}</span><b style="font:900 40px var(--en);color:var(--blue)">${p.pct}<small style="font-size:15px">% 近い</small></b></div>
+${cat(p.code)}
+<div><span class="tag">${esc(v.team)}</span><p class="mname" style="margin-top:8px">${esc(p.name)}</p><span class="note">${esc(p.join)} 入社</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="en" style="font-size:12px">主力（上位3つ）</span>
+${v.top.map((s) => `<div><div class="sline"><span>${esc(s.label)}</span><b>Lv${s.v}</b></div><div class="bar"><i style="width:${s.v * 20}%"></i></div></div>`).join('')}</div>
+<p style="margin:0;font-size:15px"><b>似ているところ：</b>${esc(p.why)}</p><span class="go">このメンバーを見る →</span></a>`; }).join('');
+      const plans = r.people.map((p, i) => { const m = full[i]; if (!m) return ''; const v = view(m);
+        const steps = ((m.timeline || {}).milestones || []).filter((x) => [3, 6, 12].includes(x.m));
+        return `<div class="card"><span class="tag">${esc(v.team)}で</span><h3 style="margin:10px 0 4px">${esc(v.top[0] ? v.top[0].label : '')}を軸に伸びる道</h3>
+<p class="note" style="margin:0 0 12px">${esc(p.name)}の歩みがもとになっています</p>
+<ul class="miles">${steps.map((x) => `<li><b class="code">${x.m === 12 ? '1年' : x.m + 'か月'}</b><span>${esc(x.text)}</span><span></span></li>`).join('') || '<li><span></span><span>まだ記録がありません</span><span></span></li>'}</ul>
+${v.extra ? `<p class="note" style="margin-top:12px">＋ 掛け算の力：${esc(v.extra)}</p>` : ''}</div>`; }).join('');
+      res.innerHTML = `<section style="padding:72px 0 0"><div class="head"><span class="en">RESULT</span><h2>あなたに近い先輩</h2></div><div class="grid g3">${cards}</div></section>
+<section style="padding:72px 0 0"><div class="head"><span class="en">ROADMAP</span><h2>たとえば、こんな歩みはどう？</h2>
+<p class="lead">近い先輩が実際に歩んだ道をもとに、あなたの歩み方を3つ描いてみました。どれかに決める必要はありません。</p></div>
+<div class="grid g3">${plans}</div>
+<p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="index.html?who=${encodeURIComponent(r.people[0].name)}#entry">この先輩と話す（カジュアル面談）</a><a class="btn outline" href="members.html">先輩たちの実際の歩みを見る</a></p></section>`;
+    } catch (err) { res.innerHTML = `<div class="card err" style="margin-top:28px">${esc(err.message)}</div>`; }
     btn.disabled = false;
   });
 })();
