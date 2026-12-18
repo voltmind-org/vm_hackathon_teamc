@@ -9,8 +9,8 @@ window.MOCK = {
  },
  "members": [
   {
-   "code": "NEKO_A",
-   "name": "ネコ社員A",
+   "code": "VM_A",
+   "name": "社員A",
    "initials": "M.S",
    "join": "2025.04",
    "role": "ビジネス",
@@ -96,8 +96,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_B",
-   "name": "ネコ社員B",
+   "code": "VM_B",
+   "name": "社員B",
    "initials": "T.N",
    "join": "2023.07",
    "role": "PM",
@@ -179,8 +179,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_C",
-   "name": "ネコ社員C",
+   "code": "VM_C",
+   "name": "社員C",
    "initials": "Y.K",
    "join": "2024.04",
    "role": "エンジニア",
@@ -257,8 +257,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_D",
-   "name": "ネコ社員D",
+   "code": "VM_D",
+   "name": "社員D",
    "initials": "K.T",
    "join": "2024.10",
    "role": "エンジニア",
@@ -344,8 +344,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_E",
-   "name": "ネコ社員E",
+   "code": "VM_E",
+   "name": "社員E",
    "initials": "S.H",
    "join": "2025.01",
    "role": "マーケター",
@@ -422,8 +422,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_F",
-   "name": "ネコ社員F",
+   "code": "VM_F",
+   "name": "社員F",
    "initials": "H.I",
    "join": "2022.11",
    "role": "ビジネス",
@@ -505,8 +505,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_G",
-   "name": "ネコ社員G",
+   "code": "VM_G",
+   "name": "社員G",
    "initials": "A.M",
    "join": "2025.09",
    "role": "デザイナー",
@@ -578,8 +578,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_H",
-   "name": "ネコ社員H",
+   "code": "VM_H",
+   "name": "社員H",
    "initials": "S.O",
    "join": "2026.06",
    "role": "エンジニア",
@@ -646,8 +646,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_I",
-   "name": "ネコ社員I",
+   "code": "VM_I",
+   "name": "社員I",
    "initials": "N.F",
    "join": "2024.07",
    "role": "採用広報",
@@ -724,8 +724,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_J",
-   "name": "ネコ社員J",
+   "code": "VM_J",
+   "name": "社員J",
    "initials": "T.Y",
    "join": "2023.04",
    "role": "エンジニア",
@@ -802,8 +802,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_K",
-   "name": "ネコ社員K",
+   "code": "VM_K",
+   "name": "社員K",
    "initials": "M.H",
    "join": "2022.04",
    "role": "PM",
@@ -880,8 +880,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_L",
-   "name": "ネコ社員L",
+   "code": "VM_L",
+   "name": "社員L",
    "initials": "K.S",
    "join": "2025.06",
    "role": "ビジネス",
@@ -958,8 +958,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_M",
-   "name": "ネコ社員M",
+   "code": "VM_M",
+   "name": "社員M",
    "initials": "Y.T",
    "join": "2026.01",
    "role": "経営企画",
@@ -1026,8 +1026,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_N",
-   "name": "ネコ社員N",
+   "code": "VM_N",
+   "name": "社員N",
    "initials": "D.W",
    "join": "2024.01",
    "role": "エンジニア",
@@ -1104,8 +1104,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_O",
-   "name": "ネコ社員O",
+   "code": "VM_O",
+   "name": "社員O",
    "initials": "S.K",
    "join": "2023.10",
    "role": "エンジニア",
@@ -1187,8 +1187,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_P",
-   "name": "ネコ社員P",
+   "code": "VM_P",
+   "name": "社員P",
    "initials": "M.A",
    "join": "2025.03",
    "role": "ビジネス",
@@ -1265,8 +1265,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_Q",
-   "name": "ネコ社員Q",
+   "code": "VM_Q",
+   "name": "社員Q",
    "initials": "H.N",
    "join": "2022.07",
    "role": "PM",
@@ -1343,8 +1343,8 @@ window.MOCK = {
    }
   },
   {
-   "code": "NEKO_R",
-   "name": "ネコ社員R",
+   "code": "VM_R",
+   "name": "社員R",
    "initials": "K.U",
    "join": "2025.11",
    "role": "エンジニア",

@@ -58,19 +58,19 @@ def _ask_json(model: str, system: str, user: str, max_tokens: int = 4000):
 # ---------------------------------------------------------------- 表記の直し（文字起こしの名前のゆれ）
 _KANA_LETTER = {"エー": "A", "ビー": "B", "シー": "C", "ディー": "D", "イー": "E", "エフ": "F", "ジー": "G", "エイチ": "H",
                 "アイ": "I", "ジェー": "J", "ケー": "K", "エル": "L", "エム": "M", "エヌ": "N", "オー": "O", "ピー": "P",
-                "キュー": "Q", "アール": "R"}
+                "キュー": "Q", "アール": "R", "エス": "S"}
 _FIX_WORDS = {"懸賞": "検証", "要見": "要件"}
 
 
 def normalize_transcript(text: str):
     """名前と言い間違いの表記をそろえる。直した箇所の一覧も返す（画面に「AIが直した表記」として出す）。"""
     fixes = []
-    pat = re.compile(r"(猫社員|ねこ社員|ネコ社員)(" + "|".join(sorted(_KANA_LETTER, key=len, reverse=True)) + r"|[A-RＡ-Ｒa-r])")
+    pat = re.compile(r"(猫社員|ねこ社員|社員|社員)(" + "|".join(sorted(_KANA_LETTER, key=len, reverse=True)) + r"|[A-SＡ-Ｓa-s])")
 
     def rep(m):
         letter = m.group(2)
-        letter = _KANA_LETTER.get(letter, letter.upper().translate(str.maketrans("ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲ", "ABCDEFGHIJKLMNOPQR")))
-        new = f"ネコ社員{letter}"
+        letter = _KANA_LETTER.get(letter, letter.upper().translate(str.maketrans("ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳ", "ABCDEFGHIJKLMNOPQRS")))
+        new = f"社員{letter}"
         if m.group(0) != new:
             fixes.append({"from": m.group(0), "to": new})
         return new
@@ -203,7 +203,7 @@ def _rule_mask(text):
 
 _MASK_SYSTEM = """社外に公開する文章から、顧客名・会社名・案件名・個人名を伏せる係です。
 伏せる文字列（本文にそのまま含まれるもの）と、置きかえる言葉（例: 〇〇業界の企業／案件／顧客の担当者）を挙げてください。
-社員の表示名「ネコ社員A」のような名前は伏せないでください。
+社員の表示名「社員A」のような名前は伏せないでください。
 返答は JSON だけ: {"spans": [{"text": "...", "to": "..."}]}"""
 
 

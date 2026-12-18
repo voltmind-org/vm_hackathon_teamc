@@ -13,14 +13,14 @@
   ].map(([id, m, s, category, tag, evidence, confidence, counted]) => ({ id, member_id: m, speaker_id: s, category, tag, evidence, confidence, counted, status: 'pending' }));
   const disp = (id) => (members.find((m) => m.id === id) || {}).display;
   const view = (c) => Object.assign({}, c, { member: disp(c.member_id), speaker: disp(c.speaker_id) });
-  const T = 'ネコ社員Aは、要望がばらばらだった最初の2回の打ち合わせのあと、論点を表にまとめて次回までに共有してくれました。それで要件が一気に固まりました。最後の検証まで粘ってくれて、チームがとても助かりました。';
+  const T = '社員Aは、要望がばらばらだった最初の2回の打ち合わせのあと、論点を表にまとめて次回までに共有してくれました。それで要件が一気に固まりました。最後の検証まで粘ってくれて、チームがとても助かりました。';
   window.MOCK_API = async function (path, opts = {}) {
     await new Promise((r) => setTimeout(r, 200));
     const b = opts.body || {}, m = members.find((x) => x.id === me);
     if (path === '/me') { if (opts.method === 'POST') me = b.id; return Object.assign({}, members.find((x) => x.id === me), { aws: false }); }
     if (path === '/members') return members;
     if (path === '/reset') return { ok: true };
-    if (path === '/voice') return { id: 'demo', status: 'COMPLETED', transcript: T, fixes: [{ from: '猫社員エー', to: 'ネコ社員A' }, { from: '懸賞', to: '検証' }], demo: true };
+    if (path === '/voice') return { id: 'demo', status: 'COMPLETED', transcript: T, fixes: [{ from: '社員エー', to: '社員A' }, { from: '懸賞', to: '検証' }], demo: true };
     if (path === '/organize') {
       const t = b.transcript || '';
       const s = [];
@@ -30,7 +30,7 @@
       const q = [];
       if (!t.includes('ひな形')) q.push('その表は、そのあとチームでどう使われましたか？');
       if (!t.includes('入社時')) q.push('入社したころと比べて、伸びたと感じるところはありますか？');
-      return { target_id: b.target_id || (t.includes('ネコ社員A') ? 'A' : null), strengths: s, questions: q, engine: 'mock' };
+      return { target_id: b.target_id || (t.includes('社員A') ? 'A' : null), strengths: s, questions: q, engine: 'mock' };
     }
     if (path === '/candidates' && opts.method === 'POST') {
       if (b.target_id === me) throw new Error('自分については話せません');
@@ -51,7 +51,7 @@
       return { total: pub.length, threshold: 60, rows, depts: ['PM', 'エンジニア', '営業', '管理部'], proposals: props.slice(0, 3) };
     }
     if (path.startsWith('/publish/')) {
-      const id = path.split('/')[2], p = pub.find((x) => x.code === 'NEKO_' + id), mm = members.find((x) => x.id === id);
+      const id = path.split('/')[2], p = pub.find((x) => x.code === 'VM_' + id), mm = members.find((x) => x.id === id);
       if (opts.method === 'POST') return { snapshot: p, published_at: new Date().toISOString().slice(0, 19) };
       return { member: Object.assign({}, mm, { intro: '（MOCK では社内の原文は持っていません）' + p.intro, join: p.join, initials: p.initials }),
         fields: { display: true, initials: true, join: true, role: true, scores: true, timeline: true, intro: true, voices: true },

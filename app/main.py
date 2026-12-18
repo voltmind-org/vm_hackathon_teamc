@@ -17,7 +17,7 @@ logging.basicConfig(level=logging.INFO)
 app = FastAPI(title="タレント図鑑", docs_url=None, redoc_url=None, openapi_url=None)
 store = Store()
 
-DEMO_TRANSCRIPT = ("猫社員エーは、要望がばらばらだった最初の2回の打ち合わせのあと、論点を表にまとめて次回までに共有してくれました。"
+DEMO_TRANSCRIPT = ("社員エーは、要望がばらばらだった最初の2回の打ち合わせのあと、論点を表にまとめて次回までに共有してくれました。"
                    "それで要件が一気に固まりました。最後の懸賞まで粘ってくれて、チームがとても助かりました。")
 
 
