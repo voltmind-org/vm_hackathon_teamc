@@ -11,6 +11,17 @@
 <script src="js/common.js"></script>
 <script src="js/layout.js"></script>
 <title>あなたに近い先輩診断 | VOLTMIND タレント図鑑</title>
+<style>
+.vrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 0}
+.vbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--blue);background:#fff;color:var(--blue);font:700 15px var(--jp);cursor:pointer}
+.vbtn svg{width:20px;height:20px}
+.vbtn:hover{background:var(--soft)}
+.vbtn:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.vbtn[aria-pressed=true]{background:#D93A4A;border-color:#D93A4A;color:#fff;animation:vpulse 1.2s infinite}
+.vbtn:disabled{opacity:.5;cursor:wait}
+@keyframes vpulse{50%{box-shadow:0 0 0 10px rgba(217,58,74,.15)}}
+@media (prefers-reduced-motion:reduce){.vbtn[aria-pressed=true]{animation:none}}
+</style>
 </head>
 <body>
 <div id="nav"></div>
@@ -24,13 +35,15 @@
 <div class="grid g2">
 <div><label class="lb" for="before" style="margin-top:0"><span class="en">BEFORE</span><br>いままでのあなた</label>
 <textarea class="fld" id="before" rows="5">営業事務を3年。お客さんからの問い合わせ対応と、見積もりや提案資料の作成をやっていました。Excelでの集計は得意。AIはまだ触ったことがないです。</textarea>
+<p class="vrow"><button type="button" class="vbtn" data-field="before" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>声で入力する</span></button><span class="note vst" id="vst-before" aria-live="polite"></span></p>
 <p class="note">仕事でも学生時代でも。会社名・人名は書かなくて大丈夫です</p></div>
 <div><label class="lb" for="want" style="margin-top:0"><span class="en">AFTER</span><br>これからやってみたいこと</label>
 <textarea class="fld" id="want" rows="5" required>顧客と話しながら、企画や要件を形にする仕事がしたい。AIを使って提案できるようになりたい。</textarea>
+<p class="vrow"><button type="button" class="vbtn" data-field="want" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>声で入力する</span></button><span class="note vst" id="vst-want" aria-live="polite"></span></p>
 <p class="note">まだ決まっていなくても、いまの気持ちで大丈夫です</p></div>
 </div>
 <p style="margin-top:20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn" id="run">近い先輩を診断する</button>
-<span class="note">入力内容は保存しません（公開されているプロフィールとだけ比べます）</span></p>
+<span class="note">入力内容は保存しません（声で入力した音声も、文字にしたあとすぐ消します。公開されているプロフィールとだけ比べます）</span></p>
 </form>
 <div id="res" aria-live="polite"></div>
 </div></section>
@@ -39,6 +52,47 @@
 <script>
 (() => {
   const { api, esc, avatar, view } = TB;
+  /* 声で入力する：録音 → Amazon Transcribe で文字に → 入力欄に入れる。音声はサーバー側で文字にしたあと消す */
+  const SAMPLE = { before: document.getElementById('before').value, want: document.getElementById('want').value };
+  let rec = null;
+  const put = (field, text) => {
+    const el = document.getElementById(field);
+    el.value = (!el.value.trim() || el.value === SAMPLE[field]) ? text : `${el.value}\n${text}`;
+    el.focus();
+  };
+  const transcribe = async (field, blob) => {
+    const fd = new FormData();
+    fd.append('field', field);
+    if (blob) fd.append('audio', blob, 'voice.webm'); else fd.append('demo', '1');
+    let r = await api('/voice', { method: 'POST', form: fd });
+    while (r.status === 'IN_PROGRESS' || r.status === 'QUEUED') { await new Promise((ok) => setTimeout(ok, 2500)); r = await api('/voice/' + r.id); }
+    if (r.status !== 'COMPLETED' || !r.transcript) throw new Error('うまく聞き取れませんでした。もう一度話してください');
+    return r;
+  };
+  document.querySelectorAll('.vbtn').forEach((btn) => btn.addEventListener('click', async () => {
+    const field = btn.dataset.field, st = document.getElementById('vst-' + field), label = btn.querySelector('span');
+    if (rec && rec.state === 'recording') { if (rec.field === field) rec.stop(); return; }
+    const done = (msg) => { btn.disabled = false; label.textContent = '声で入力する'; st.textContent = msg; };
+    const fallback = async (why) => {
+      btn.disabled = true; st.textContent = '文字にしています…';
+      try { const r = await transcribe(field, null); put(field, r.transcript); done(`${why}見本の文を入れました。`); } catch (e) { done(e.message); }
+    };
+    if (!window.API_BASE) { await fallback('デモ表示のため、'); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { await fallback('このブラウザでは録音できないため、'); return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { await fallback('マイクが使えなかったため、'); return; }
+    const chunks = [];
+    rec = new MediaRecorder(stream); rec.field = field;
+    rec.ondataavailable = (e) => chunks.push(e.data);
+    rec.onstop = async () => {
+      stream.getTracks().forEach((t) => t.stop());
+      btn.setAttribute('aria-pressed', 'false'); btn.disabled = true; label.textContent = '文字にしています…'; st.textContent = '';
+      try { const r = await transcribe(field, new Blob(chunks, { type: rec.mimeType || 'audio/webm' })); put(field, r.transcript); done('入力しました。違うところは直してください。'); }
+      catch (e) { done(e.message); }
+    };
+    rec.start(); setTimeout(() => rec && rec.state === 'recording' && rec.stop(), 60000);
+    btn.setAttribute('aria-pressed', 'true'); label.textContent = '話し終わったら押す'; st.textContent = '録音中（最大1分）';
+  }));
   document.getElementById('f').addEventListener('submit', async (e) => {
     e.preventDefault();
     const res = document.getElementById('res'), btn = document.getElementById('run');

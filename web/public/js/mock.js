@@ -8,6 +8,12 @@
     if (path === '/site') return M.site;
     if (path === '/members') return M.members;
     if (path === '/ladder') return M.ladder;
+    if (path === '/voice') {
+      const DEMO = { before: '営業事務を3年やっていました。お客さんからの問い合わせ対応と、見積もりや提案資料の作成が中心です。AIはまだ触ったことがありません。',
+        want: 'お客さんと話しながら、企画や要件を形にする仕事がしたいです。AIを使って提案できるようになりたいです。' };
+      const f = opts.form && opts.form.get ? opts.form.get('field') : 'want';
+      return { id: 'demo', status: 'COMPLETED', transcript: DEMO[f] || DEMO.want, demo: true };
+    }
     if (path.startsWith('/members/')) {
       const m = M.members.find((x) => x.code === path.split('/')[2]);
       if (!m) throw new Error('公開されているメンバーが見つかりません');

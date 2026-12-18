@@ -70,7 +70,7 @@ def site_numbers(state):
 def ladder(state):
     out = {}
     for job, rungs in LADDER.items():
-        out[job] = [r | {"who": (_member(state, r["who"]) or {}).get("initials", "")} for r in rungs]
+        out[job] = [dict(r) for r in rungs]
     return out
 
 

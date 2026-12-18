@@ -24,7 +24,7 @@
 
 <section><div class="wrap">
 <div class="head"><span class="en">CAREER LADDER</span><h2>入社後のキャリアラダー</h2>
-<p class="lead">職種ごとに、入社から18か月までの代表的な上り方を示しています。どの段にも、実際にその道を通った先輩がいます。</p></div>
+<p class="lead">メンバー図鑑と同じ5つのチームごとに、入社から18か月までの代表的な上り方を示しています。各段には、その道を歩んでいる・歩んだ先輩を図鑑から紹介しています。</p></div>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div id="ladder"></div>
 <p class="note">段の名前・期間・先輩はデモ用のダミーです。人によって上る速さや順番は変わります。</p>
@@ -69,15 +69,28 @@
     document.getElementById('flow').innerHTML = pick.concat(pick).map(card).join('');
     const jobs = Object.keys(ladder);
     const COLORS = [['#9AF7E0,#3EEBC2', '#0C235E'], ['#5FD3FF,#00B4FF', '#0C235E'], ['#1E5BFF,#2C57C8', '#fff'], ['#2C57C8,#6E5BE8', '#fff'], ['#B7B3FF,#5B4FD8', '#fff']];
+    /* 各段の先輩：図鑑の同じチームから、入社してからの月数がその段にあたる人。いなければ、その段を通り過ぎた中でいちばん近い人 */
+    const now = new Date();
+    const months = (join) => { const [y, mo] = String(join || '').split('.').map(Number); return y ? (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - mo) : -1; };
+    const seniors = (team, rs, i) => {
+      const ms = members.filter((m) => TB.view(m).team === team).map((m) => ({ m, t: months(m.join) }));
+      const lo = rs[i].from, hi = i + 1 < rs.length ? rs[i + 1].from : Infinity;
+      const here = ms.filter((x) => x.t >= lo && x.t < hi);
+      const past = ms.filter((x) => x.t >= hi).sort((a, b) => a.t - b.t);
+      return (here.length ? here : past).slice(0, 2).map((x) => x.m);
+    };
     const show = (job) => {
       document.querySelectorAll('#tabs .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.job === job));
       const rs = ladder[job];
-      document.getElementById('ladder').innerHTML = rs.length ? `<div class="ladder">${rs.map((r, i) => `<div class="rung" style="--lift:${i * 56}px;margin-bottom:var(--lift);background:linear-gradient(160deg,${COLORS[i][0]});color:${COLORS[i][1]}">
-<span class="lv">${esc(r.lv)} ／ ${esc(r.m)}</span><h3>${esc(r.title)}</h3><p>${esc(r.doing)}</p>
-<div class="sk">${r.skills.map((k) => `<span>${esc(k)}</span>`).join('')}</div><p><b>この段の先輩：${esc(r.who)}</b></p></div>`).join('')}</div>`
-        : '<div class="card"><p>この職種のキャリアラダーは準備中です。</p></div>';
+      document.getElementById('ladder').innerHTML = rs.length ? `<div class="ladder">${rs.map((r, i) => { const who = seniors(job, rs, i);
+        return `<div class="rung" style="--lift:${i * 56}px;margin-bottom:var(--lift);background:linear-gradient(160deg,${COLORS[i][0]});color:${COLORS[i][1]}">
+<span class="lv">${esc(r.lv)} ${esc(TB.LV_NAMES[i] || '')} ／ ${esc(r.m)}</span><h3>${esc(r.title)}</h3><p>${esc(r.doing)}</p>
+<div class="sk">${r.skills.map((k) => `<span>${esc(k)}</span>`).join('')}</div>
+<p><b>この段の先輩：</b>${who.length ? who.map((m) => `<a href="timeline.html?code=${encodeURIComponent(m.code)}" style="color:inherit;font-weight:700">${esc(m.name)}</a>`).join('・') : '募集中（あなたが最初の一人に）'}</p></div>`; }).join('')}</div>
+<p style="margin-top:20px"><a class="btn outline" href="members.html?team=${encodeURIComponent(job)}">${esc(job)}のメンバーを図鑑で見る</a></p>`
+        : '<div class="card"><p>このチームのキャリアラダーは準備中です。</p></div>';
     };
-    document.getElementById('tabs').innerHTML = jobs.map((j) => `<button class="chip" role="tab" data-job="${j}">${j}${ladder[j].length ? '' : '（準備中）'}</button>`).join('');
+    document.getElementById('tabs').innerHTML = jobs.map((j) => `<button class="chip" role="tab" data-job="${esc(j)}">${esc(j)}</button>`).join('');
     document.getElementById('tabs').addEventListener('click', (e) => { if (e.target.dataset.job) show(e.target.dataset.job); });
     show(jobs[0]);
   } catch (e) { document.getElementById('flow').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
