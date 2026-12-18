@@ -44,11 +44,11 @@
 
 <section style="padding-top:0"><div class="wrap">
 <div class="head"><span class="en">CONTENTS</span><h2>タレント図鑑でできること</h2></div>
-<div class="grid g4">
-<a class="mcard" href="members.html"><span class="code">01 / BOOK</span><p class="mname">メンバー図鑑</p><span>強みを10分類で見る</span></a>
-<a class="mcard" href="timeline.html"><span class="code">02 / TIMELINE</span><p class="mname">成長タイムライン</p><span>入社からの伸びをたどる</span></a>
-<a class="mcard" href="match.html"><span class="code">03 / MATCH</span><p class="mname">近い先輩診断</p><span>自分に近い先輩と歩み方</span></a>
-<a class="mcard" href="#entry"><span class="code">04 / TALK</span><p class="mname">カジュアル面談</p><span>近い先輩に話を聞く</span></a>
+<div class="ccards">
+<a class="ccard c1" href="members.html"><span class="no">01</span><span class="t"><small>TALENT BOOK</small><b>メンバー図鑑</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+<a class="ccard c2" href="timeline.html"><span class="no">02</span><span class="t"><small>GROWTH TIMELINE</small><b>成長タイムライン</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+<a class="ccard c3" href="match.html"><span class="no">03</span><span class="t"><small>MATCH</small><b>近い先輩診断</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+<a class="ccard c4" href="#entry"><span class="no">04</span><span class="t"><small>CASUAL TALK</small><b>カジュアル面談</b></span><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
 </div></div></section>
 
 <section id="entry" style="padding-top:0"><div class="wrap"><div class="entry">
@@ -85,7 +85,7 @@
     const show = (job) => {
       document.querySelectorAll('#tabs .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.job === job));
       const rs = ladder[job];
-      document.getElementById('ladder').innerHTML = rs.length ? `<div class="ladder">${rs.map((r, i) => `<div class="rung" style="margin-bottom:${i * 56}px;background:linear-gradient(160deg,${COLORS[i][0]});color:${COLORS[i][1]}">
+      document.getElementById('ladder').innerHTML = rs.length ? `<div class="ladder">${rs.map((r, i) => `<div class="rung" style="--lift:${i * 56}px;margin-bottom:var(--lift);background:linear-gradient(160deg,${COLORS[i][0]});color:${COLORS[i][1]}">
 <span class="lv">${esc(r.lv)} ／ ${esc(r.m)}</span><h3>${esc(r.title)}</h3><p>${esc(r.doing)}</p>
 <div class="sk">${r.skills.map((k) => `<span>${esc(k)}</span>`).join('')}</div><p><b>この段の先輩：${esc(r.who)}</b></p></div>`).join('')}</div>`
         : '<div class="card"><p>この職種のキャリアラダーは準備中です。</p></div>';
