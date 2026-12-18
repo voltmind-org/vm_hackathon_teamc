@@ -4,9 +4,30 @@
 (function () {
   /* メンバーのイラスト画像の置き場所（公開側・社内側どちらから読んでも同じ場所を指す） */
   const IMG_BASE = new URL('../img/members/', document.currentScript ? document.currentScript.src : location.href).href;
+  /* TOP とメンバー図鑑は、開いてから3回リロードすると、クレヨン風のイラストに切り替わる。次のリロードで元に戻り、また3回目で切り替わる */
+  const PAGE = (location.pathname.match(/(^|\/)(index\.html)?$/) && 'top') || (/members\.html$/.test(location.pathname) && 'members') || '';
+  const ON_TOP = !!PAGE; /* TOP とメンバー図鑑で、ページごとにリロード回数を数える */
+  let CRAYON = false;
+  if (ON_TOP) {
+    try {
+      const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+      let n = nav === 'reload' ? Number(sessionStorage.getItem('tb_reloads_' + PAGE) || 0) + 1 : 0;
+      if (n >= 3) { CRAYON = true; n = 0; }
+      sessionStorage.setItem('tb_reloads_' + PAGE, String(n));
+    } catch (e) { CRAYON = false; }
+  }
+  const IMG_DIR = CRAYON ? new URL('../members-crayon/', IMG_BASE).href : IMG_BASE;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /* 公開側では、名前の代わりに苗字と名前のイニシャル（例：M.S）を出す */
+  const PUBLIC_SIDE = !location.pathname.includes('/admin/');
+  const useInitials = (x) => { if (x && typeof x === 'object' && x.initials) x.name = x.initials; return x; };
   async function api(path, opts = {}) {
+    const data = await apiRaw(path, opts);
+    if (PUBLIC_SIDE && path.startsWith('/members')) return Array.isArray(data) ? data.map(useInitials) : useInitials(data);
+    return data;
+  }
+  async function apiRaw(path, opts = {}) {
     const base = window.API_BASE || '';
     if (!base) {
       if (!window.MOCK_API) throw new Error('MOCK が読み込まれていません');
@@ -25,7 +46,7 @@
   function avatar(code, cls = 'avatar') {
     const id = String(code || '').slice(-1);
     if (/^[A-S]$/.test(id)) {
-      return `<img class="${cls}" src="${IMG_BASE}${id}.webp" alt="" width="360" height="360">`;
+      return `<img class="${cls}" src="${IMG_DIR}${id}.webp"${CRAYON ? ` onerror="this.onerror=null;this.src='${IMG_BASE}${id}.webp'"` : ''} alt="" width="360" height="360">`;
     }
     return `<svg class="${cls}" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="100" fill="#00B4FF"/><text x="100" y="124" text-anchor="middle" font-size="72" font-weight="900" fill="#fff" font-family="Roboto,sans-serif">${esc(id || '?')}</text></svg>`;
   }
