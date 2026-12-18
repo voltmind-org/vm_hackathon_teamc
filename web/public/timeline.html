@@ -60,7 +60,7 @@
     $('pick').addEventListener('change', (e) => { location.search = '?code=' + e.target.value; });
     document.title = `${m.name}の成長タイムライン | VOLTMIND タレント図鑑`;
     $('ava').innerHTML = avatar(m.code);
-    const V = TB.view(m); $('meta').textContent = `${m.code} ／ ${V.team} ／ ${m.join} 入社`;
+    const V = TB.view(m); $('meta').textContent = `${V.team} ／ ${m.join} 入社`;
     $('name').textContent = m.name;
     $('intro').textContent = m.intro;
     ['talk1', 'talk2'].forEach((id) => { $(id).href = `index.html?who=${encodeURIComponent(m.name)}#entry`; });

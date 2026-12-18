@@ -32,7 +32,7 @@
   const CATS = ['すべて'].concat(TEAMS);
   let cur = TB.q('team') || 'すべて', all = [];
   const card = (m) => { const v = view(m); return `<a class="mcard" href="timeline.html?code=${m.code}">
-<div class="row"><span class="code">${esc(m.code)}</span><span class="tag">${esc(v.team)}</span></div>
+<div class="row"><span class="tag">${esc(v.team)}</span></div>
 ${avatar(m.code)}
 <div><p class="mname">${esc(m.name)}</p><span class="note">${esc(m.join)} 入社</span></div>
 <div style="display:flex;flex-direction:column;gap:8px"><span class="en" style="font-size:12px">主力（上位3つ）</span>

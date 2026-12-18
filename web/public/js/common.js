@@ -25,9 +25,9 @@
   function avatar(code, cls = 'avatar') {
     const id = String(code || '').slice(-1);
     if (/^[A-S]$/.test(id)) {
-      return `<img class="${cls}" src="${IMG_BASE}${id}.webp" alt="${esc(code)}のイラスト" width="360" height="360">`;
+      return `<img class="${cls}" src="${IMG_BASE}${id}.webp" alt="" width="360" height="360">`;
     }
-    return `<svg class="${cls}" viewBox="0 0 200 200" role="img" aria-label="${esc(code)}のイラスト"><rect width="200" height="200" rx="100" fill="#00B4FF"/><text x="100" y="124" text-anchor="middle" font-size="72" font-weight="900" fill="#fff" font-family="Roboto,sans-serif">${esc(id || '?')}</text></svg>`;
+    return `<svg class="${cls}" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="100" fill="#00B4FF"/><text x="100" y="124" text-anchor="middle" font-size="72" font-weight="900" fill="#fff" font-family="Roboto,sans-serif">${esc(id || '?')}</text></svg>`;
   }
 
 
