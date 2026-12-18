@@ -157,3 +157,15 @@ footer b{font-size:26px}
 @media (prefers-reduced-motion:reduce){.ccard::before,.rung,.mcard,.pick,.pick .go{transition:none}}
 .grid.g3 .miles li{grid-template-columns:52px 1fr;font-size:14px}.grid.g3 .miles li > span:last-child{display:none}
 @media(max-width:600px){.entry{padding:48px 28px;border-radius:48px 32px 56px 40px/40px 56px 36px 56px}.entry .en{font-size:48px!important}}
+
+/* 主力の Lv：UP の有無で Lv の位置がずれないよう、列をそろえる */
+.lvrow{display:grid;grid-template-columns:1fr auto 52px;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink)}
+.lvrow b{font:800 18px var(--en);text-align:right}
+.lvrow .up{display:flex;justify-content:flex-end}
+/* 入社してからの出来事：年月を目立たせる */
+.miles li{grid-template-columns:118px 1fr auto}
+.miles .mw{display:flex;flex-direction:column;line-height:1.2}
+.miles .mw b{font:800 20px var(--en);color:var(--blue);letter-spacing:.02em}
+.miles .mw small{margin-top:4px;font-size:12px;font-weight:700;color:#5B6B8C}
+.miles li.now .mw b{color:#0E9C7B}
+@media(max-width:600px){.miles li{grid-template-columns:1fr auto;gap:6px 10px}.miles .mw{flex-direction:row;align-items:baseline;gap:8px}.miles .mw small{margin:0}.miles li > span:nth-child(2){grid-column:1/-1;grid-row:2}}
