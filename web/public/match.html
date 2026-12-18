@@ -109,17 +109,7 @@ ${avatar(p.code)}
 <div style="display:flex;flex-direction:column;gap:8px"><span class="en" style="font-size:12px">主力（上位3つ）</span>
 ${v.top.map((s) => `<div><div class="sline"><span>${esc(s.label)}</span><b>Lv${s.v}</b></div><div class="bar"><i style="width:${s.v * 20}%"></i></div></div>`).join('')}</div>
 <p style="margin:0;font-size:15px"><b>似ているところ：</b>${esc(p.why)}</p><span class="go">このメンバーを見る →</span></a>`; }).join('');
-      const plans = r.people.map((p, i) => { const m = full[i]; if (!m) return ''; const v = view(m);
-        const steps = ((m.timeline || {}).milestones || []).filter((x) => [3, 6, 12].includes(x.m));
-        return `<div class="card"><span class="tag">${esc(v.team)}で</span><h3 style="margin:10px 0 4px">${esc(v.top[0] ? v.top[0].label : '')}を軸に伸びる道</h3>
-<p class="note" style="margin:0 0 12px">${esc(p.name)}の歩みがもとになっています</p>
-<ul class="miles">${steps.map((x) => `<li><b class="code">${x.m === 12 ? '1年' : x.m + 'か月'}</b><span>${esc(x.text)}</span><span></span></li>`).join('') || '<li><span></span><span>まだ記録がありません</span><span></span></li>'}</ul>
-${v.extra ? `<p class="note" style="margin-top:12px">＋ 掛け算の力：${esc(v.extra)}</p>` : ''}</div>`; }).join('');
-      res.innerHTML = `<section style="padding:72px 0 0"><div class="head"><span class="en">RESULT</span><h2>あなたに近い先輩</h2></div><div class="grid g3">${cards}</div></section>
-<section style="padding:72px 0 0"><div class="head"><span class="en">ROADMAP</span><h2>たとえば、こんな歩みはどう？</h2>
-<p class="lead">近い先輩が実際に歩んだ道をもとに、あなたの歩み方を3つ描いてみました。どれかに決める必要はありません。</p></div>
-<div class="grid g3">${plans}</div>
-<p style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="index.html?who=${encodeURIComponent(r.people[0].name)}#entry">この先輩と話す（カジュアル面談）</a><a class="btn outline" href="members.html">先輩たちの実際の歩みを見る</a></p></section>`;
+      res.innerHTML = `<section style="padding:72px 0 0"><div class="head"><span class="en">RESULT</span><h2>あなたに近い先輩</h2></div><div class="grid g3">${cards}</div></section>`;
     } catch (err) { res.innerHTML = `<div class="card err" style="margin-top:28px">${esc(err.message)}</div>`; }
     btn.disabled = false;
   });
