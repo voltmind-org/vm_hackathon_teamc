@@ -1,0 +1,113 @@
+/* タレント図鑑 共通スタイル（VOLTMIND の青・水色・ミント・紫。mock/theme/york.css の配色に合わせる） */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Roboto:wght@300;400;700;900&display=swap');
+:root{
+  --bg:#EEF2FA; --paper:#fff; --line:#D5DEEE; --blue:#2C57C8; --sky:#00B4FF; --mint:#3EEBC2; --ink:#0C235E;
+  --purple:#8F8CF4; --text:#2B3550; --muted:#6B7285; --soft:#F5F8FE; --ok:#12825A; --ng:#B3261E; --warn:#B26A00;
+  --jp:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif; --en:'Roboto','Noto Sans JP',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.8 var(--jp)}
+a{color:var(--blue)} a:hover{color:var(--ink)}
+img{max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.en{font-family:var(--en);letter-spacing:.18em;font-weight:700;color:var(--blue);font-size:13px;text-transform:uppercase}
+h1,h2,h3{color:var(--ink);font-weight:900;line-height:1.4;margin:0}
+h1{font-size:clamp(28px,4vw,44px)} h2{font-size:clamp(22px,3vw,32px)} h3{font-size:20px}
+
+/* ヘッダー */
+.nav{position:sticky;top:0;z-index:10;background:rgba(238,242,250,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--ink)}
+.brand b{font:900 20px var(--en);letter-spacing:.04em}
+.brand span{font:700 11px var(--en);letter-spacing:.2em;color:var(--blue)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.nav li a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px}
+.nav li a[aria-current=page],.nav li a:hover{background:var(--paper)}
+.nav .cta{background:var(--ink);color:#fff}
+.nav .cta:hover{background:var(--blue);color:#fff}
+@media(max-width:760px){.nav .wrap{height:auto;flex-wrap:wrap;padding:10px 16px}.nav ul{margin:0}}
+
+/* ボタン・チップ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--ink);color:#fff;font:700 15px var(--jp);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.outline{background:transparent;color:var(--ink)} .btn.outline:hover{background:var(--paper)}
+.btn.sm{padding:6px 14px;font-size:13px}
+.btn.ok{background:var(--ok);border-color:var(--ok)} .btn.ng{background:#fff;color:var(--ng);border-color:var(--ng)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chip{padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 13px var(--jp);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--soft);color:var(--blue);border:1px solid var(--line)}
+.tag.ok{background:#E3F6EE;color:var(--ok);border-color:#BFE8D6} .tag.ng{background:#FBE9E8;color:var(--ng);border-color:#F2C8C5}
+.tag.warn{background:#FFF3DF;color:var(--warn);border-color:#F5DDB0}
+
+/* セクション・カード */
+section{padding:64px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:28px}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))} .g3{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.lead{font-size:17px;max-width:760px}
+.note{font-size:13px;color:var(--muted)}
+.head{display:flex;flex-direction:column;gap:6px;margin-bottom:28px}
+
+/* ヒーロー */
+.hero{padding:72px 0 56px}
+.hero h1{font-size:clamp(34px,6vw,68px);line-height:1.25}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--mint) 62%)}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+/* 数字 */
+.num{background:#fff;border-radius:28px;padding:24px;border:1px solid var(--line)}
+.num b{display:block;font:900 52px/1.1 var(--en);color:var(--ink)} .num b small{font-size:18px;margin-left:4px}
+
+/* メンバーカード */
+.mcard{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:20px;text-decoration:none;color:var(--text);transition:transform .15s}
+.mcard:hover{transform:translateY(-3px);border-color:var(--blue)}
+.mcard .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.code{font:700 12px var(--en);letter-spacing:.15em;color:var(--blue)}
+.avatar{width:100%;aspect-ratio:1/1;border-radius:22px;background:var(--soft);display:block}
+.avatar.sm{width:56px;height:56px;border-radius:50%}
+.mname{font-weight:900;color:var(--ink);font-size:18px;margin:0}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--blue));transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.sline{display:flex;justify-content:space-between;font-weight:700;font-size:14px;color:var(--ink)} .sline b{font:800 18px var(--en)}
+.go{font:800 12px var(--en);letter-spacing:.18em;color:var(--blue)}
+
+/* 流れるメンバー */
+.flow{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.flow-in{display:flex;gap:20px;width:max-content;animation:flow 60s linear infinite}
+.flow-in .mcard{width:260px}
+@keyframes flow{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.flow-in{animation:none}}
+
+/* キャリアラダー */
+.ladder{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;align-items:end;min-height:520px}
+.rung{border-radius:28px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:8px}
+.rung .lv{font:900 13px var(--en);letter-spacing:.2em;opacity:.85}
+.rung h3{color:inherit;font-size:18px}
+.rung p{margin:0;font-size:13px;line-height:1.7}
+.rung .sk{display:flex;flex-wrap:wrap;gap:4px}.rung .sk span{font-size:11px;padding:1px 8px;border-radius:99px;background:rgba(255,255,255,.25)}
+@media(max-width:860px){.ladder{grid-template-columns:1fr;min-height:0}.rung{margin-bottom:0!important}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+
+/* フォーム */
+.fld{width:100%;font:500 16px/1.7 var(--jp);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--soft)}
+label.lb{display:block;font-weight:900;color:var(--ink);margin:18px 0 8px}
+
+/* タイムライン */
+.seek{width:100%;accent-color:var(--blue);height:36px;cursor:pointer}
+.ymd{font:900 64px/1 var(--en);color:var(--ink)} .ymd small{font-size:28px}
+.miles{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.miles li{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:start;padding:12px 16px;border-radius:16px;background:var(--soft)}
+.miles li.now{background:#E8FFF8;outline:2px solid var(--mint)} .miles li.future{opacity:.5}
+
+/* フッター */
+footer{background:var(--ink);color:#C9D8FA;padding:48px 0;margin-top:40px;font-size:13px}
+footer b{font:900 22px var(--en);color:#fff;letter-spacing:.04em}
+.entry{background:linear-gradient(120deg,var(--blue),var(--purple));color:#fff;border-radius:36px;padding:48px}
+.entry h2{color:#fff}
+.mockbadge{position:fixed;right:12px;bottom:12px;background:var(--warn);color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:99px;z-index:20}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;z-index:30}
+.err{color:var(--ng);font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

@@ -1,0 +1,6 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9
+boto3>=1.34
+# Bedrock 上の Sonnet 4.6 / Haiku 4.5 は 2.0 以降の SDK が送る API バージョンを受け付けないため 2 未満に固定する
+anthropic[bedrock]>=1,<2

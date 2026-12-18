@@ -10,10 +10,25 @@
 - モック（Claude デザイン）：https://claude.ai/artifact/HKvrrrEuqwHYnguKdPqxa7
 - 公開先（AWS）：https://drg4nhvl0cfvo.cloudfront.net （公開画面 `/`、入力画面 `/admin/`）
 
+## 動かし方
+
+```bash
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+ADMIN_PASSWORD=好きなパスワード uvicorn app.main:app --reload --port 8000
+```
+
+公開画面は http://localhost:8000/ 、社内画面は http://localhost:8000/admin/ （ユーザー名 `teamc`）。AWS なしでも動きます（AI はルールで代わりに動く）。AWS への載せ方・仮に決めたことは [`docs/setup.md`](docs/setup.md) を見てください。
+
 ## フォルダ
 
 | パス | 内容 |
 | --- | --- |
+| `app/` | サーバー（FastAPI）。`main.py` が画面と API、`logic.py` がルール、`ai.py` が Bedrock とルールによる代替 |
+| `web/public/` | 公開画面（TOP・メンバー図鑑・成長タイムライン・近い先輩診断） |
+| `web/admin/` | 社内画面（入力ハブ・AI候補の承認・強みマップ・公開設定） |
+| `tests/` | ルールのテスト（`pytest -q`） |
+| `docs/setup.md` | 動かし方・AWS への載せ方・仮に決めたこと |
 | `docs/requirements.md` | 要件の要点（2026-12-18 14:50 時点） |
 | `mock/` | モックの写し（2026-12-18 14:50 時点）。`*.dc.html` が画面、`canvas.json` がページ構成 |
 | `mock/theme/york.css` | 採用サイト風テーマ（VOLTMIND の青・水色・ミント・紫） |

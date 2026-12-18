@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock.js"></script>
+<script src="js/common.js"></script>
+<script src="js/layout.js"></script>
+<title>メンバー図鑑 | VOLTMIND タレント図鑑</title>
+</head>
+<body>
+<div id="nav"></div>
+<main>
+<section style="padding-bottom:24px"><div class="wrap">
+<span class="en">TALENT BOOK</span><h1>メンバー図鑑</h1>
+<p class="lead">一人ひとりの強みを、振り返りの声と同僚からの「助けられた」をもとに10分類で表しています。案件名・顧客名・氏名は伏せて載せています。</p>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<div role="group" aria-label="強みで絞り込む" id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<p class="en" id="count" style="margin:20px 0 0" aria-live="polite"></p>
+<div id="groups"></div>
+</div></section>
+</main>
+<div id="foot"></div>
+<script>
+(async () => {
+  const { api, esc, cat } = TB;
+  const CATS = ['すべて', 'AI活用', '企画・要件定義', 'デザイン', 'フロント開発', 'バックエンド・インフラ', 'データ分析', 'PM・推進力', '顧客折衝・提案', 'ファシリテーション・論点整理', '発信・ライティング'];
+  const DEPTS = ['エンジニア', '営業', 'PM', '管理部'];
+  let cur = TB.q('cat') || 'すべて', all = [];
+  const card = (m) => `<a class="mcard" href="timeline.html?code=${m.code}">
+<div class="row"><span class="code">${esc(m.code)}</span><span class="tag">${esc(m.role)}</span></div>
+${cat(m.code)}
+<div><p class="mname">${esc(m.name)} <span class="note">${esc(m.initials)}</span></p><span class="note">${esc(m.join)} 入社</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span class="en" style="font-size:11px">STRENGTHS</span>
+${m.top.map((s) => `<div><div class="sline"><span>${esc(s.label)}</span><b>${s.v}</b></div><div class="bar"><i style="width:${s.v}%"></i></div></div>`).join('')}</div>
+<span style="font-size:14px">${esc(m.intro)}</span><span class="go">このメンバーを見る →</span></a>`;
+  const render = () => {
+    document.querySelectorAll('#cats .chip').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === cur));
+    const shown = cur === 'すべて' ? all : all.filter((m) => m.top.some((s) => s.label === cur));
+    document.getElementById('count').textContent = `${shown.length} MEMBERS`;
+    document.getElementById('groups').innerHTML = DEPTS.map((d) => {
+      const ms = shown.filter((m) => m.dept === d);
+      return ms.length ? `<h2 style="margin:40px 0 16px">${d} <span class="note">${ms.length}名</span></h2><div class="grid g3">${ms.map(card).join('')}</div>` : '';
+    }).join('') || '<p>この強みを持つメンバーはまだいません。</p>';
+  };
+  document.getElementById('cats').innerHTML = CATS.map((c) => `<button class="chip" data-c="${c}">${c}</button>`).join('');
+  document.getElementById('cats').addEventListener('click', (e) => { if (e.target.dataset.c) { cur = e.target.dataset.c; render(); } });
+  try { all = await api('/members'); render(); } catch (e) { document.getElementById('groups').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+})();
+</script>
+</body>
+</html>
