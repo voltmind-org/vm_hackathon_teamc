@@ -127,3 +127,4 @@ footer b{font-size:26px}
 
 @media (prefers-reduced-motion:reduce){.ccard::before,.rung,.mcard,.pick,.pick .go{transition:none}}
 .grid.g3 .miles li{grid-template-columns:52px 1fr;font-size:14px}.grid.g3 .miles li > span:last-child{display:none}
+@media(max-width:600px){.entry{padding:48px 28px;border-radius:48px 32px 56px 40px/40px 56px 36px 56px}.entry .en{font-size:48px!important}}

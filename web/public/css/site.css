@@ -45,7 +45,7 @@ h1{font-size:clamp(28px,4vw,44px)} h2{font-size:clamp(22px,3vw,32px)} h3{font-si
 section{padding:64px 0}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:28px}
 .grid{display:grid;gap:20px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))} .g3{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))} .g3{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .lead{font-size:17px;max-width:760px}
 .note{font-size:13px;color:var(--muted)}
@@ -112,3 +112,5 @@ footer b{font:900 22px var(--en);color:#fff;letter-spacing:.04em}
 .err{color:var(--ng);font-weight:700}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+
+.ph{display:inline-block;max-width:100%}
