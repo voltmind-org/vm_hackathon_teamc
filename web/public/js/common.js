@@ -4,9 +4,17 @@
 (function () {
   /* メンバーのイラスト画像の置き場所（公開側・社内側どちらから読んでも同じ場所を指す） */
   const IMG_BASE = new URL('../img/members/', document.currentScript ? document.currentScript.src : location.href).href;
-  /* TOP（index.html）を開くたびに 1/4 の確率で、クレヨン風のイラストに切り替える。抽選はページを開いたときの1回だけ */
+  /* TOP（index.html）を開いてから3回リロードすると、クレヨン風のイラストに切り替わる。次のリロードで元に戻り、また3回目で切り替わる */
   const ON_TOP = /(^|\/)(index\.html)?$/.test(location.pathname);
-  const CRAYON = ON_TOP && Math.random() < 1 / 4;
+  let CRAYON = false;
+  if (ON_TOP) {
+    try {
+      const nav = (performance.getEntriesByType('navigation')[0] || {}).type;
+      let n = nav === 'reload' ? Number(sessionStorage.getItem('tb_top_reloads') || 0) + 1 : 0;
+      if (n >= 3) { CRAYON = true; n = 0; }
+      sessionStorage.setItem('tb_top_reloads', String(n));
+    } catch (e) { CRAYON = false; }
+  }
   const IMG_DIR = CRAYON ? new URL('../members-crayon/', IMG_BASE).href : IMG_BASE;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
