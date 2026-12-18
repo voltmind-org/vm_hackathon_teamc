@@ -4,6 +4,10 @@
 (function () {
   /* メンバーのイラスト画像の置き場所（公開側・社内側どちらから読んでも同じ場所を指す） */
   const IMG_BASE = new URL('../img/members/', document.currentScript ? document.currentScript.src : location.href).href;
+  /* TOP（index.html）を開くたびに 1/4 の確率で、クレヨン風のイラストに切り替える。抽選はページを開いたときの1回だけ */
+  const ON_TOP = /(^|\/)(index\.html)?$/.test(location.pathname);
+  const CRAYON = ON_TOP && Math.random() < 1 / 4;
+  const IMG_DIR = CRAYON ? new URL('../members-crayon/', IMG_BASE).href : IMG_BASE;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   async function api(path, opts = {}) {
@@ -25,7 +29,7 @@
   function avatar(code, cls = 'avatar') {
     const id = String(code || '').slice(-1);
     if (/^[A-S]$/.test(id)) {
-      return `<img class="${cls}" src="${IMG_BASE}${id}.webp" alt="${esc(code)}のイラスト" width="360" height="360">`;
+      return `<img class="${cls}" src="${IMG_DIR}${id}.webp"${CRAYON ? ` onerror="this.onerror=null;this.src='${IMG_BASE}${id}.webp'"` : ''} alt="${esc(code)}のイラスト" width="360" height="360">`;
     }
     return `<svg class="${cls}" viewBox="0 0 200 200" role="img" aria-label="${esc(code)}のイラスト"><rect width="200" height="200" rx="100" fill="#00B4FF"/><text x="100" y="124" text-anchor="middle" font-size="72" font-weight="900" fill="#fff" font-family="Roboto,sans-serif">${esc(id || '?')}</text></svg>`;
   }
