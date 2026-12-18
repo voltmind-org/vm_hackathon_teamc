@@ -2,80 +2,111 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>メンバー図鑑一覧</title>
+<title>公開版タレント図鑑 メンバー図鑑</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hackathon/components/bundle.css">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@300;600;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <style>
-body{margin:0;font-family:'M PLUS 1p',system-ui,sans-serif;background:#0f1222;color:#f4f2ff}
-a{color:#ffd36b}a:hover{color:#fff}
+body{margin:0}
+a{color:#2C57C8}a:hover{color:#0C235E}
 </style>
 </helmet>
-<div style="min-height: 960px; background: #0f1222; color: #f4f2ff; font-family: 'M PLUS 1p', system-ui, sans-serif">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 28px">
-<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<a href="Main.dc.html" style="font-size: 14px">← トップ</a>
-<h1 style="margin: 0; font-size: 40px; font-weight: 800">メンバー図鑑</h1>
-<div style="font-size: 14px; color: #c9c5e8">強みタグは同僚から贈られた「ピアタグ」。顔写真・案件名は掲載していません。</div>
+<div class="hk-body" style="zoom: .8">
+
+<header class="hk-nav">
+<div class="hk-nav-in">
+<a class="hk-brand" href="Members.dc.html"><img src="ds/voltmind/assets/logos/voltmind-white.svg" alt="VOLTMIND"><span>TALENT BOOK</span></a>
+<ul class="hk-menu">
+<li><a href="Members.dc.html" aria-current="page">メンバー図鑑</a></li>
+<li><a href="Match.dc.html">近い先輩診断</a></li>
+<li><a href="Main.dc.html#entry">カジュアル面談</a></li>
+<li><a href="Main.dc.html">採用サイト</a></li>
+</ul>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
-<button type="button" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #4a4775; background: #1b1f38; color: #f4f2ff; font: inherit; font-size: 13px">{{f}}</button>
+</header>
+
+<section class="hk-ph">
+<div class="hk-wrap">
+<span class="hk-ph-en">TALENT BOOK</span>
+<div class="hk-ph-row">
+<h1>メンバー図鑑</h1>
+<p>一人ひとりの強みを、振り返りの声と同僚からの「助けられた」をもとに10分類で表しています。案件名・顧客名・氏名は伏せて載せています。</p>
+</div>
+</div>
+</section>
+
+<section class="hk-band" style="padding-top: 56px">
+<div class="hk-wrap">
+<div role="group" aria-label="強みで絞り込む" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="11">
+<button class="{{c.cls}}" aria-pressed="{{c.on}}" onClick="{{c.pick}}">{{c.label}}</button>
 </sc-for>
 </div>
+<p style="margin: 24px 0 0; font: 600 16px var(--hk-mono); letter-spacing: .2em; color: var(--hk-blue)">{{count}} MEMBERS</p>
+<div class="hk-tm-grid">
+<sc-for list="{{shown}}" as="m" hint-placeholder-count="8">
+<a class="hk-tm" href="Timeline.dc.html" style="text-decoration: none">
+<div class="hk-tm-head"><span class="hk-term">{{m.code}}<u></u></span><span class="{{m.sdCls}}">{{m.role}}</span></div>
+<img src="{{m.img}}" alt="{{m.alt}}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; background: #F5F8FE">
+<div>
+<p class="hk-tm-name">{{m.name}}</p>
+<span style="font: 500 15px var(--hk-mono); color: var(--hk-muted)">{{m.join}} 入社</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px">
-<sc-for list="{{cards}}" as="c" hint-placeholder-count="8">
-<a href="Detail.dc.html" style="text-decoration: none; color: #f4f2ff; padding: 3px; border-radius: 20px; background: {{c.frame}}">
-<div style="background: #171a31; border-radius: 17px; padding: 18px; display: flex; flex-direction: column; gap: 12px; height: 100%; box-sizing: border-box">
-<div style="display: flex; justify-content: space-between; align-items: center">
-<span style="font-weight: 800; font-size: 14px; color: {{c.rc}}">{{c.rarity}}</span>
-<span style="font-size: 12px; color: #c9c5e8">{{c.join}} 入社</span>
+<div class="hk-tm-row">
+<small>STRENGTHS</small>
+<sc-for list="{{m.top}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font: 700 16px/1.4 var(--hk-jp); color: var(--hk-navy)"><span>{{s.label}}</span><b style="font: 800 22px/1 var(--hk-en)">{{s.v}}</b></div>
+<div class="hk-pbar"><i style="width: {{s.w}}"></i></div>
 </div>
-<div style="height: 140px; border-radius: 12px; background: {{c.bg}}; display: flex; align-items: center; justify-content: center">
-<svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="34" r="18" fill="#ffffff" opacity="0.9"></circle><path d="M12 80c4-18 16-26 30-26s26 8 30 26" fill="#ffffff" opacity="0.9"></path><circle cx="35" cy="32" r="2.5" fill="#1a1530"></circle><circle cx="49" cy="32" r="2.5" fill="#1a1530"></circle></svg>
-</div>
-<div style="display: flex; flex-direction: column; gap: 2px">
-<div style="font-weight: 800; font-size: 20px">{{c.name}}</div>
-<div style="font-size: 13px; color: #c9c5e8">{{c.role}}</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{c.tags}}" as="t" hint-placeholder-count="3">
-<span style="font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #2a2850; color: #e6e1ff">#{{t}}</span>
 </sc-for>
 </div>
-</div>
+<p class="hk-tm-desc">{{m.intro}}</p>
+<span style="font: 800 14px/1.4 var(--hk-en); letter-spacing: .18em; color: var(--hk-blue)">このメンバーを見る →</span>
 </a>
 </sc-for>
 </div>
 </div>
+</section>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4600}}'>
 class Component extends DCLogic {
+constructor(p) { super(p); this.state = { cat: 'すべて' }; }
 renderVals() {
-const R = {
-SSR: { frame: 'linear-gradient(135deg,#ffd36b,#ff8bd1,#8be3ff,#b7ff8b)', rc: '#ffd36b' },
-SR: { frame: 'linear-gradient(135deg,#b6a8ff,#8be3ff)', rc: '#b6a8ff' },
-R: { frame: '#3a3866', rc: '#c9c5e8' }
-};
-const raw = [
-['ネコ社員A','エンジニア','2024年4月','SSR','#6b5bd6',['AI活用','巻き込み力','やり切る']],
-['イヌ社員B','デザイナー','2025年1月','SR','#d65b8f',['UX','言語化','速い']],
-['トリ社員C','営業','2023年10月','SSR','#2f8f7a',['提案力','信頼','粘り強い']],
-['ウサギ社員D','エンジニア','2025年7月','R','#4a72c9',['学習速度','素直']],
-['クマ社員E','PM','2022年6月','SR','#b5762f',['調整力','決断','見える化']],
-['キツネ社員F','データ','2024年11月','SR','#8f4ad6',['分析','AI活用']],
-['パンダ社員G','CS','2026年2月','R','#3c8a4f',['傾聴','改善']],
-['ペンギン社員H','エンジニア','2023年3月','SSR','#2c7fa8',['設計','育成','AI活用']]
+const M = [
+['ネコ社員A','2025.04','ビジネス',[['企画・要件定義',82],['ファシリテーション',74],['AI活用',61]],'〇〇業界のAI導入案件で、顧客の論点を整理して要件にまとめた。'],
+['ネコ社員B','2023.07','PM',[['PM・推進力',90],['顧客折衝・提案',85],['企画・要件定義',70]],'複数案件を並行して回し、遅れそうな工程を先回りで手当てする。'],
+['ネコ社員C','2024.04','エンジニア',[['AI活用',88],['バックエンド・インフラ',80],['データ分析',55]],'社内のAIサーバー環境を整え、検証の待ち時間を短くした。'],
+['ネコ社員D','2024.10','エンジニア',[['バックエンド・インフラ',84],['AI活用',72],['発信・ライティング',40]],'表に出にくいが「詰まったら必ず助けてくれる」と同僚から最多の声。'],
+['ネコ社員E','2025.01','マーケター',[['発信・ライティング',78],['データ分析',66],['顧客折衝・提案',52]],'広告運用の数字から改善の打ち手を出し、記事にまとめて共有する。'],
+['ネコ社員F','2022.11','ビジネス',[['顧客折衝・提案',92],['PM・推進力',76],['ファシリテーション',70]],'初回の打ち合わせで顧客の本音を引き出し、提案の方向を決める。'],
+['ネコ社員G','2025.09','デザイナー',[['デザイン',86],['フロント開発',64],['発信・ライティング',48]],'社内のデザインシステムを作り、資料の見た目をそろえた。'],
+['ネコ社員H','2026.06','エンジニア',[['フロント開発',58],['AI活用',50],['デザイン',35]],'入社半年。先輩の横で画面づくりを担当し、AIを使った試作も始めた。'],
+['ネコ社員I','2024.07','デザイナー',[['デザイン',80],['発信・ライティング',72],['企画・要件定義',50]],'採用ページや事例記事のビジュアルを担当し、伝わる見せ方を考える。'],
+['ネコ社員J','2023.04','エンジニア',[['バックエンド・インフラ',90],['データ分析',70],['AI活用',66]],'本番環境の監視とコストの見直しを回し、障害を未然に防ぐ。'],
+['ネコ社員K','2022.04','PM',[['PM・推進力',88],['ファシリテーション',82],['企画・要件定義',78]],'大きな案件の進行役。決めることを毎回3つに絞って会議を終える。'],
+['ネコ社員L','2025.06','ビジネス',[['顧客折衝・提案',74],['発信・ライティング',68],['AI活用',52]],'営業資料を短くわかりやすく作り直し、提案が通りやすくなった。'],
+['ネコ社員M','2026.01','データ',[['データ分析',70],['AI活用',62],['フロント開発',40]],'入社1年目。広告と問い合わせのデータをつなぎ、毎週の報告を自動化した。'],
+['ネコ社員N','2024.01','エンジニア',[['フロント開発',86],['デザイン',60],['AI活用',58]],'デザインを崩さずに画面へ落とし込む。社内の部品集を整えた。'],
+['ネコ社員O','2023.10','エンジニア',[['AI活用',92],['データ分析',78],['発信・ライティング',60]],'新しいAIモデルを誰より早く試し、社内勉強会で使い方を共有する。'],
+['ネコ社員P','2025.03','ビジネス',[['顧客折衝・提案',80],['PM・推進力',64],['ファシリテーション',58]],'前職は販売。お客さんの困りごとを聞き出し、小さな改善から信頼を得る。'],
+['ネコ社員Q','2022.07','PM',[['PM・推進力',84],['バックエンド・インフラ',70],['顧客折衝・提案',66]],'開発出身のPM。技術と顧客の間に立ち、無理のない計画に落とし込む。'],
+['ネコ社員R','2025.11','エンジニア',[['フロント開発',62],['AI活用',60],['ファシリテーション',44]],'入社直後からAIで試作を回し、打ち合わせの前に動くものを持ってくる。']
 ];
+const IMG = ['/_blob/49092dd3cbc93496bd53ee65d64174cd','/_blob/98f66ed3c67b5c6057efb1114679562b','/_blob/c6412237af253d3bc42c8cb3e72ce193','/_blob/40a144d8090f6b6beab9b7519d067a85','/_blob/671a4a9b9ba0b07f7e184e7385d58d0b','/_blob/39d36fbe2542cd67500a2dee7279364f','/_blob/b66ab4d631ee527e3df19631010801bd','/_blob/1b85aff1b192dcfd86f4782398147499','/_blob/554895cb52f9105247094f11ac3260d5','/_blob/7d56c7655cd26f0dfb5d28c03818b360','/_blob/7e62dd30972d0a07008fb87f32dfdeb3','/_blob/208945772fa9a2f1aebe3b8805c1be68','/_blob/3cd4a94263cffbc233990ab3b86d75f8','/_blob/c213e99d41b60c2bef7004023d1040b0','/_blob/d99d03c0945cc709794c18d586d126f6','/_blob/1d864ca672140cc5427b067c1919b003','/_blob/7b86122743a4a6d16e7f121d21108910','/_blob/7a0078e5f3bf11fb8ebebd4621d026c4'];
+const eng = ['エンジニア', 'デザイナー', 'データ'];
+const cats = ['すべて','AI活用','企画・要件定義','デザイン','フロント開発','バックエンド・インフラ','データ分析','PM・推進力','顧客折衝・提案','ファシリテーション','発信・ライティング'];
+const cur = this.state.cat;
+const all = M.map((r, i) => ({ code: 'NEKO_' + 'ABCDEFGHIJKLMNOPQR'[i], img: IMG[i], alt: r[0] + 'のキャラクターイラスト', name: r[0], join: r[1], role: r[2], sdCls: 'hk-sd ' + (eng.includes(r[2]) ? 'hk-sd-eng' : 'hk-sd-biz'), intro: r[4], top: r[3].map(([label, v]) => ({ label, v, w: v + '%' })) }));
+const shown = cur === 'すべて' ? all : all.filter((m) => m.top.some((s) => s.label === cur));
 return {
-filters: ['すべて','エンジニア','デザイナー','営業','#AI活用'],
-cards: raw.map(([name, role, join, rarity, bg, tags]) => ({ name, role, join, rarity, bg, tags, frame: R[rarity].frame, rc: R[rarity].rc }))
+cats: cats.map((c) => ({ label: c, on: c === cur ? 'true' : 'false', cls: 'hk-btn hk-btn-sm ' + (c === cur ? 'hk-btn-primary' : 'hk-btn-outline'), pick: () => this.setState({ cat: c }) })),
+shown, count: shown.length
 };
 }
 }

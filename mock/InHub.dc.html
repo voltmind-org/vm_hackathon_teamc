@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>社内 音声入力（上長画面）</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hackathon/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;family=Outfit:wght@300;600;800;900&amp;family=IBM+Plex+Mono:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#2C57C8}a:hover{color:#0C235E}
+.fld{width:100%;box-sizing:border-box;font:500 18px/1.8 var(--hk-jp);color:#07163D;border:1px solid #D5DEEE;border-radius:12px;padding:14px 18px;background:#F5F8FE}
+.tab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px 20px;border-radius:14px;border:1px solid #E3EAF5;background:#fff;font:inherit;text-align:left;cursor:pointer;min-height:44px}
+.tab[aria-pressed="true"]{border:2px solid #2C57C8;background:#EEF3FD}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid #D5DEEE;background:#fff;font:700 16px var(--hk-jp);color:#07163D;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{border:2px solid #2C57C8;background:#EEF3FD;color:#0C235E}
+.chip small{font:600 13px var(--hk-mono);color:#3B4A6B}
+.q{display:flex;gap:10px;align-items:baseline;font-size:17px;line-height:1.6;color:#2A3655}
+.q i{font:600 13px var(--hk-mono);font-style:normal;color:#2C57C8}
+.mic{width:96px;height:96px;border-radius:50%;border:0;background:#1F48B5;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.mic.on{background:#C2333B}
+.step{display:flex;flex-direction:column;gap:10px;padding:20px 22px;border-radius:14px;border:1px solid #E3EAF5;background:#F5F8FE}
+.res{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:14px;border:1px solid #E3EAF5;background:#fff}
+.res h3{margin:0;font:600 13px var(--hk-mono);letter-spacing:.12em;color:#2C57C8}
+.ev{font:500 14px/1.6 var(--hk-mono);color:#3B4A6B}
+.fix{display:inline-block;padding:2px 10px;border-radius:6px;background:#FFF4D6;color:#5A4300;font:700 14px var(--hk-jp)}
+.slk{display:flex;gap:14px;padding:18px;border-radius:12px;border:1px solid #E3EAF5;background:#fff}
+.av{flex:none;width:40px;height:40px;border-radius:10px;background:#1F48B5;color:#fff;display:flex;align-items:center;justify-content:center;font:900 16px var(--hk-jp)}
+.rx{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;border:2px solid #2C57C8;background:#EEF3FD;font:700 14px var(--hk-jp);color:#0C235E}
+.stat{display:flex;align-items:baseline;gap:8px;padding:14px 20px;border-radius:14px;border:1px solid #E3EAF5;background:#fff}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div class="hk-body" style="zoom: .8">
+
+<header class="hk-nav">
+<div class="hk-nav-in">
+<a class="hk-brand" href="InHub.dc.html"><img src="ds/voltmind/assets/logos/voltmind-white.svg" alt="VOLTMIND"><span>タレント管理（社内）</span></a>
+<ul class="hk-menu">
+<li><a href="InHub.dc.html" aria-current="page">入力ハブ</a></li>
+<li><a href="InApprove.dc.html">AI候補の承認</a></li>
+<li><a href="InGap.dc.html">強みマップ</a></li>
+<li><a href="InPublish.dc.html">公開設定</a></li>
+</ul>
+</div>
+</header>
+
+<section class="hk-sec hk-wrap" style="padding-top: 56px">
+<div class="hk-sec-head"><span class="hk-sec-en">VOICE INPUT ／ MANAGER</span><h1 class="hk-sec-ttl">話すだけで、図鑑が育つ</h1><p class="hk-sec-lead">「〇〇さんってこういうところが強い」を1〜2分話すだけ。AIが強み・特徴・エピソードに整理して、図鑑に載せる候補を作ります。</p></div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; padding: 16px 22px; border-radius: 14px; background: #EEF3FD; margin-bottom: 24px">
+<b style="font: 900 18px var(--hk-jp); color: var(--hk-ink)">強みだけを拾います。</b>
+<span style="font-size: 16px; color: var(--hk-text)">図鑑に載るのは、話された本人が承認したものだけです。</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 0 0 28px">
+<span class="hk-pill hk-dark">上長画面</span>
+<b style="font: 900 17px var(--hk-jp); color: var(--hk-ink)">ログイン中：ネコ社員B（上長）</b>
+<span style="flex: 1 1 320px; font-size: 16px; line-height: 1.7; color: var(--hk-sub)">上長として登録されている人に出る画面です。部下について話します。話し手は自動で記録され、自分については話せません。</span>
+<a href="InHubAll.dc.html" style="font: 700 15px var(--hk-jp)">誰でも画面を見る →</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div class="hk-card" style="display: flex; flex-direction: column; gap: 14px">
+<p class="hk-card-label" style="margin: 0">1 ・ どの部下について話しますか</p>
+<div role="group" aria-label="誰について" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{members}}" as="p" hint-placeholder-count="6">
+<button class="chip" aria-pressed="{{p.on}}" onClick="{{p.pick}}">{{p.label}}</button>
+</sc-for>
+</div>
+<span style="font-size: 15px; color: var(--hk-sub)">選ばなくても大丈夫です。話の中からAIが見分けます。</span>
+</div>
+
+<div class="hk-card" style="display: flex; flex-direction: column; gap: 18px">
+<p class="hk-card-label" style="margin: 0">2 ・ この4つを思い浮かべながら話す（最大2分）</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px">
+<span class="q"><i>Q1</i>どんな場面で？</span>
+<span class="q"><i>Q2</i>その人は何をした？</span>
+<span class="q"><i>Q3</i>どんな結果になった・何が助かった？</span>
+<span class="q"><i>Q4</i>その人らしいところ（人柄・働き方）は？</span>
+</div>
+<div style="display: flex; align-items: center; gap: 24px; padding: 20px 24px; border-radius: 14px; background: var(--hk-bg-soft)">
+<button class="{{micCls}}" onClick="{{rec}}" aria-label="{{micLabel}}">
+<sc-if value="{{recording}}" hint-placeholder-val="{{ false }}"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg></sc-if>
+<sc-if value="{{notRecording}}" hint-placeholder-val="{{ true }}"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></sc-if>
+</button>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<b style="font: 900 22px/1.4 var(--hk-jp); color: var(--hk-ink)">{{micTitle}}</b>
+<span style="font: 500 15px/1.6 var(--hk-mono); color: var(--hk-sub)">{{micSub}}</span>
+</div>
+</div>
+</div>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div class="hk-card" style="display: flex; flex-direction: column; gap: 14px">
+<label for="tx" class="hk-card-label" style="margin: 0">3 ・ 文字起こし（間違いはここで直せます）</label>
+<textarea id="tx" class="fld" rows="6">ネコ社員Aは、PJ-αで顧客の要望がばらばらだった最初の2回の打ち合わせのあと、論点を表にまとめて次回までに共有してくれました。それで要件が一気に固まりました。最後の検証まで粘ってくれて、チームがとても助かりました。</textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 15px; color: var(--hk-sub)">
+AIが直した表記：<span class="fix">猫社員エー → ネコ社員A</span><span class="fix">懸賞 → 検証</span>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<h2 class="hk-sub-h" style="margin: 0">AIの整理結果 <small>BEDROCK / SONNET 4.6</small></h2>
+
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<div class="res" style="align-items: center; text-align: center; padding: 48px 24px; border-style: dashed">
+<b style="font: 900 20px var(--hk-jp); color: var(--hk-ink)">話し終わると、ここにカードが組み上がります</b>
+<span style="font-size: 16px; line-height: 1.7; color: var(--hk-sub)">強み・特徴・エピソード・成長の兆しに分けて、根拠の発言を添えます</span>
+</div>
+</sc-if>
+
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<b style="font: 900 22px var(--hk-jp); color: var(--hk-ink)">ネコ社員A</b>
+<span class="hk-pill">話し手：ネコ社員B（上長）</span>
+</div>
+
+<div class="res">
+<h3>強み</h3>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span class="hk-cat"><i>01</i>企画・要件定義</span><span class="hk-pill" style="padding: 2px 12px">＃論点整理</span><span class="ev">確信度 .91</span></div>
+<span class="ev">根拠：「論点を表にまとめて次回までに共有してくれました」</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span class="hk-cat"><i>02</i>PM・推進力</span><span class="hk-pill" style="padding: 2px 12px">＃粘り強さ</span><span class="ev">確信度 .78</span></div>
+<span class="ev">根拠：「最後の検証まで粘ってくれて」</span>
+</div>
+</div>
+
+<div class="res">
+<h3>特徴</h3>
+<span style="font: 700 17px/1.7 var(--hk-jp); color: var(--hk-ink)">最後まで粘る ／ 次の打ち合わせまでに形にして持ってくる</span>
+</div>
+
+<div class="res">
+<h3>エピソード</h3>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 6px 12px; font-size: 16px; line-height: 1.6; color: var(--hk-text)">
+<b>場面</b><span>顧客の要望がばらばらだった最初の打ち合わせ</span>
+<b>行動</b><span>論点を表にまとめ、次回までに共有した</span>
+<b>結果</b><span>要件が一気に固まった</span>
+</div>
+</div>
+
+<div class="res">
+<h3>成長の兆し</h3>
+<span style="font-size: 16px; line-height: 1.7; color: var(--hk-text)">{{growth}}</span>
+</div>
+
+<div class="res" style="border: 2px solid #2C57C8; background: #F5F8FE">
+<h3>AIからの追加質問（最大2問）</h3>
+<sc-for list="{{qs}}" as="q" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0; border-top: 1px solid #E3EAF5">
+<b style="font: 700 17px/1.6 var(--hk-jp); color: var(--hk-ink)">{{q.text}}</b>
+<sc-if value="{{q.open}}" hint-placeholder-val="{{ true }}">
+<button class="hk-btn hk-btn-sm hk-btn-outline" onClick="{{q.answer}}" style="align-self: flex-start"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>声で答える</button>
+</sc-if>
+<sc-if value="{{q.closed}}" hint-placeholder-val="{{ false }}">
+<span style="padding: 10px 14px; border-radius: 10px; background: #fff; font-size: 16px; line-height: 1.7; color: var(--hk-text-2)">{{q.reply}}</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<a class="hk-btn hk-btn-primary hk-btn-arrow" href="InApprove.dc.html" style="align-self: flex-start">候補として送る</a>
+<span style="font-size: 15px; color: var(--hk-sub)">話された本人（ネコ社員A）が承認して、はじめて図鑑に反映されます</span>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { who: 0, phase: 0, a1: false, a2: false }; }
+renderVals() {
+const st = this.state;
+const P = ['ネコ社員A','ネコ社員D','ネコ社員G','ネコ社員H','AIにおまかせ'];
+const ph = st.phase;
+const growth = st.a2 ? '入社時は議事録係だったが、今は打ち合わせの進行も任されている（追加質問の回答から）' : 'まだ情報がありません → 追加質問で聞きます';
+const Q = [
+['その表は、そのあとチームでどう使われましたか？', '次の案件でもひな形として使っています。', 'a1'],
+['入社したころと比べて、伸びたと感じるところはありますか？', '入社時は議事録係でしたが、今は打ち合わせの進行も任せています。', 'a2']
+];
+return {
+members: P.map((l, i) => ({ label: l, on: i === st.who ? 'true' : 'false', pick: () => this.setState({ who: i }) })),
+recording: ph === 1,
+notRecording: ph !== 1,
+done: ph === 2,
+notDone: ph !== 2,
+micCls: ph === 1 ? 'mic on' : 'mic',
+micLabel: ph === 1 ? '録音を止める' : '録音を始める',
+micTitle: ph === 0 ? '押して話しはじめる' : ph === 1 ? '録音中 0:48 ・ 押して止める' : '録音済み 1:12',
+micSub: ph === 0 ? 'Amazon Transcribe で文字にします' : ph === 1 ? '最大2分。4つの問いを順に話すと整理しやすくなります' : '文字起こし → AIで整理しました ・ もう一度押すと録り直し',
+rec: () => this.setState({ phase: ph === 0 ? 1 : ph === 1 ? 2 : 0, a1: ph === 2 ? false : st.a1, a2: ph === 2 ? false : st.a2 }),
+growth,
+qs: Q.map((q) => ({ text: q[0], reply: q[1], open: !st[q[2]], closed: !!st[q[2]], answer: () => this.setState({ [q[2]]: true }) }))
+};
+}
+}
+</script>
+</body>
+</html>

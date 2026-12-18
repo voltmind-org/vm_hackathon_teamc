@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>社内 公開設定</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hackathon/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@300;600;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2C57C8}a:hover{color:#0C235E}
+.mask{background:#07163D;color:#fff;border-radius:6px;padding:0 6px;font-family:var(--hk-mono)}
+.chk{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #E3EAF5;font:700 18px var(--hk-jp);color:#0C235E;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:#2C57C8}
+</style>
+</helmet>
+<div class="hk-body" style="zoom: .8">
+
+<header class="hk-nav">
+<div class="hk-nav-in">
+<a class="hk-brand" href="InHub.dc.html"><img src="ds/voltmind/assets/logos/voltmind-white.svg" alt="VOLTMIND"><span>タレント管理（社内）</span></a>
+<ul class="hk-menu">
+<li><a href="InHub.dc.html">入力ハブ</a></li>
+<li><a href="InApprove.dc.html">AI候補の承認</a></li>
+<li><a href="InGap.dc.html">強みマップ</a></li>
+<li><a href="InPublish.dc.html" aria-current="page">公開設定</a></li>
+</ul>
+</div>
+</header>
+
+<section class="hk-sec hk-wrap" style="padding-top: 56px">
+<div class="hk-sec-head"><span class="hk-sec-en">PUBLISH</span><h1 class="hk-sec-ttl">公開設定（マスキング）</h1><p class="hk-sec-lead">案件名・顧客名・氏名はAIが伏せます。プレビューを確かめて、承認したものだけが公開版タレント図鑑に出ます。</p></div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 32px">
+<span class="hk-term">NEKO_A<u></u></span>
+<b style="font: 900 22px var(--hk-jp); color: var(--hk-ink)">ネコ社員A</b>
+<span class="{{stCls}}" style="margin-left: 8px">{{stLabel}}</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 440px; min-width: 0">
+<h2 class="hk-sub-h">社内の原文 <small>INTERNAL</small></h2>
+<div class="hk-editor" style="margin: 0">
+<div class="hk-ed-bar"><i></i><i></i><i></i><span class="hk-ed-tab">profile_internal.md</span></div>
+<dl>
+<dt><span class="hk-k">name</span><span class="hk-p">:</span><span class="hk-c">本名（社内のみ）</span></dt>
+<dd>山田 花子</dd>
+<dt><span class="hk-k">intro</span><span class="hk-p">:</span><span class="hk-c">承認済みの根拠から作成</span></dt>
+<dd>株式会社サンプル物流のAI導入案件「配送最適化PJ」で、顧客の論点を整理して要件にまとめた。佐藤部長との定例の進行も担当。</dd>
+</dl>
+</div>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0">
+<h2 class="hk-sub-h">公開用プレビュー <small>PUBLIC</small></h2>
+<div class="hk-card" style="display: flex; flex-direction: column; gap: 12px">
+<p class="hk-tm-name" style="margin: 0">ネコ社員A <span style="font: 500 15px var(--hk-mono); color: var(--hk-muted)">2025.04 入社</span></p>
+<p style="margin: 0; font-size: 19px; line-height: 1.9; color: var(--hk-text-2)"><span class="mask">〇〇業界</span>の<span class="mask">AI導入案件</span>で、顧客の論点を整理して要件にまとめた。<span class="mask">顧客の担当者</span>との定例の進行も担当。</p>
+<p style="margin: 0; font: 600 14px var(--hk-mono); letter-spacing: .08em; color: var(--hk-blue)">MASKED 3 ／ 顧客名・案件名・人名</p>
+</div>
+</div>
+
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 class="hk-sub-h">公開する項目 <small>FIELDS</small></h2>
+<div class="hk-card" style="padding: 16px 28px 28px">
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="5">
+<label class="chk"><input type="checkbox" checked="{{f.on}}" onChange="{{f.flip}}"><span>{{f.label}}</span></label>
+</sc-for>
+<button class="hk-btn hk-btn-primary hk-btn-arrow" onClick="{{approve}}" style="margin-top: 24px; width: 100%">公開を承認する</button>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<p class="hk-toast" style="margin: 16px 0 0" role="status">公開版タレント図鑑に反映しました</p>
+</sc-if>
+</div>
+</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { off: { 'カード表示名（ネコ社員A）': false }, done: false }; }
+renderVals() {
+const F = ['カード表示名（ネコ社員A）', '入社月', '役割', '強みスコア（10分類）', '成長タイムライン', '紹介文（マスキング後）'];
+const off = this.state.off;
+return {
+done: this.state.done,
+stLabel: this.state.done ? '公開中' : '公開前',
+stCls: 'hk-tag ' + (this.state.done ? 'hk-tag-supporter' : 'hk-tag-both'),
+approve: () => this.setState({ done: true }),
+fields: F.map((label) => ({ label, on: !off[label], flip: () => this.setState({ off: Object.assign({}, off, { [label]: !off[label] }), done: false }) }))
+};
+}
+}
+</script>
+</body>
+</html>

@@ -2,82 +2,122 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>あなたに似ている社員とロードマップ</title>
+<title>あなたに近い先輩診断</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hackathon/components/bundle.css">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@300;600;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <style>
-body{margin:0;font-family:'M PLUS 1p',system-ui,sans-serif;background:#0f1222;color:#f4f2ff}
-a{color:#ffd36b}a:hover{color:#fff}
+body{margin:0}
+a{color:#2C57C8}a:hover{color:#0C235E}
+.fld{width:100%;box-sizing:border-box;font:500 20px/1.7 var(--hk-jp);color:#07163D;border:1px solid #D5DEEE;border-radius:12px;padding:14px 18px;background:#F5F8FE}
 </style>
 </helmet>
-<div style="min-height: 960px; background: #0f1222; color: #f4f2ff; font-family: 'M PLUS 1p', system-ui, sans-serif">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 64px; display: flex; flex-direction: column; gap: 28px">
-<a href="Main.dc.html" style="font-size: 14px">← トップ</a>
-<div style="font-size: 13px; font-weight: 700; color: #ffd36b">面談支援 · 面談官と一緒に見る画面</div>
-<h1 style="margin: 0; font-size: 36px; font-weight: 800">あなたの「やりたいこと」から、近い仕事と先輩を探す</h1>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
-<div style="background: #1b1f38; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; color: #c9c5e8">近い業務</div><div style="font-weight: 800">社内業務のAI自動化</div><div style="font-size: 13px; color: #c9c5e8">AIツールで定型業務を効率化する</div></div>
-<div style="background: #1b1f38; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; color: #c9c5e8">似た案件（案件名は非公開）</div><div style="font-weight: 800">物流業界 · AI需要予測</div><div style="font-size: 13px; color: #c9c5e8">3名 · 6ヶ月 · 未経験者も参画</div></div>
-<div style="background: #1b1f38; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><div style="font-size: 12px; color: #c9c5e8">似た案件（案件名は非公開）</div><div style="font-weight: 800">小売業界 · 問い合わせAI化</div><div style="font-size: 13px; color: #c9c5e8">4名 · 4ヶ月</div></div>
+<div class="hk-body" style="zoom: .8">
+
+<header class="hk-nav">
+<div class="hk-nav-in">
+<a class="hk-brand" href="Members.dc.html"><img src="ds/voltmind/assets/logos/voltmind-white.svg" alt="VOLTMIND"><span>TALENT BOOK</span></a>
+<ul class="hk-menu">
+<li><a href="Members.dc.html">メンバー図鑑</a></li>
+<li><a href="Match.dc.html" aria-current="page">近い先輩診断</a></li>
+<li><a href="Main.dc.html#entry">カジュアル面談</a></li>
+<li><a href="Main.dc.html">採用サイト</a></li>
+</ul>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px">
-<form style="flex: 1 1 300px; max-width: 380px; background: #1b1f38; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-weight: 800; font-size: 18px">あなたについて</div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #c9c5e8">今の職種
-<select style="min-height: 44px; border-radius: 10px; border: 1px solid #4a4775; background: #0f1222; color: #f4f2ff; font: inherit; padding: 0 12px"><option>事務・バックオフィス</option><option>エンジニア</option><option>営業</option></select>
-</label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #c9c5e8">やりたいこと
-<textarea rows="3" style="border-radius: 10px; border: 1px solid #4a4775; background: #0f1222; color: #f4f2ff; font: inherit; padding: 10px 12px">AIを使って、身近な業務を楽にする仕事がしたい</textarea>
-</label>
-<div style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #c9c5e8">自分の強み
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<span style="font-size: 12px; padding: 6px 12px; border-radius: 999px; background: #ffd36b; color: #1a1530; font-weight: 700">#素直</span>
-<span style="font-size: 12px; padding: 6px 12px; border-radius: 999px; background: #ffd36b; color: #1a1530; font-weight: 700">#やり切る</span>
-<span style="font-size: 12px; padding: 6px 12px; border-radius: 999px; background: #2a2850; color: #e6e1ff">#調整力</span>
+</header>
+
+<section class="hk-ph">
+<div class="hk-wrap">
+<span class="hk-ph-en">MATCH</span>
+<div class="hk-ph-row">
+<h1>あなたに近い先輩診断</h1>
+<p>やりたいことと今の経験を入れると、近い先輩3人と、入社後3か月・半年・1年の歩み方をAIが示します。</p>
 </div>
 </div>
-<button type="button" style="min-height: 48px; border-radius: 999px; border: none; background: #ffd36b; color: #1a1530; font: inherit; font-weight: 800">似ている社員を探す</button>
-</form>
-<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<a href="Detail.dc.html" style="text-decoration: none; color: #f4f2ff; padding: 3px; border-radius: 20px; background: linear-gradient(135deg,#ffd36b,#ff8bd1,#8be3ff,#b7ff8b)">
-<div style="background: #171a31; border-radius: 17px; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
-<div style="width: 88px; height: 88px; border-radius: 16px; background: #6b5bd6; display: flex; align-items: center; justify-content: center"><svg width="64" height="64" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="34" r="18" fill="#ffffff" opacity="0.9"></circle><path d="M12 80c4-18 16-26 30-26s26 8 30 26" fill="#ffffff" opacity="0.9"></path></svg></div>
-<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 4px">
-<div style="font-size: 13px; color: #ffd36b; font-weight: 700">似ている度 92%</div>
-<div style="font-size: 22px; font-weight: 800">ネコ社員A</div>
-<div style="font-size: 14px; color: #c9c5e8">前職は事務職・AI未経験 → 現在は社内AI活用リード</div>
+</section>
+
+<section class="hk-band" style="padding: 56px 0 72px">
+<div class="hk-wrap">
+<div class="hk-card" style="padding: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="want" class="hk-sub-h" style="margin: 0">やりたいこと <small>WANT</small></label>
+<textarea id="want" class="fld" rows="4">顧客と話しながら、企画や要件を形にする仕事がしたい。AIはまだ触ったことがない。</textarea>
 </div>
-</div>
-</a>
-<div style="background: #1b1f38; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-weight: 800; font-size: 18px">あなたのロードマップ（ネコ社員Aの実績から）</div>
-<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
-<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: start">
-<div style="font-weight: 800; color: #ffd36b; font-size: 15px">{{s.when}}</div>
-<div style="display: flex; flex-direction: column; gap: 2px"><div style="font-weight: 700; font-size: 15px">{{s.title}}</div><div style="font-size: 13px; color: #c9c5e8">{{s.body}}</div></div>
-</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="hk-sub-h" style="margin: 0">今の経験 <small>NOW</small></span>
+<div role="group" aria-label="今の経験" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{exps}}" as="e" hint-placeholder-count="6">
+<button class="{{e.cls}}" aria-pressed="{{e.on}}" onClick="{{e.pick}}">{{e.label}}</button>
 </sc-for>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 14px; color: #c9c5e8">ほかに似ている社員：<a href="Detail.dc.html">ウサギ社員D（85%）</a><a href="Detail.dc.html">キツネ社員F（78%）</a></div>
-<a href="Main.dc.html" style="align-self: flex-start; padding: 14px 28px; background: #ffd36b; color: #1a1530; border-radius: 999px; font-weight: 800; text-decoration: none">この道に応募する</a>
+<label for="yrs" style="font: 700 16px var(--hk-jp); color: var(--hk-navy); margin-top: 8px">社会人経験</label>
+<select id="yrs" class="fld" style="max-width: 280px"><option>1〜3年</option><option selected>3〜5年</option><option>5年以上</option></select>
+</div>
+<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 20px">
+<button class="hk-btn hk-btn-primary hk-btn-arrow" onClick="{{run}}">近い先輩を診断する</button>
+<span style="font: 500 15px var(--hk-mono); color: var(--hk-muted)">入力内容は保存しません（Titan Embed で比べ、Claude が理由と歩み方を書きます）</span>
 </div>
 </div>
 </div>
+</section>
+
+<sc-if value="{{shown}}" hint-placeholder-val="{{ true }}">
+<section class="hk-pz hk-sec">
+<div class="hk-wrap">
+<h2 class="hk-ct3 hk-sm hk-inv"><span class="hk-ct3-en">RESULT</span><span class="hk-ct3-sub">あなたに近い先輩</span></h2>
+<div class="hk-prizes" style="margin-top: 48px">
+<a class="hk-prize hk-first" href="Timeline.dc.html" style="grid-row: span 2; text-decoration: none">
+<span class="hk-prize-no" aria-hidden="true">01</span>
+<span class="hk-prize-rank">ネコ社員A ／ 2025.04 入社</span>
+<span class="hk-prize-amt">86<small>% 近い</small></span>
+<p>入社時はAI未経験で、顧客との打ち合わせから論点をまとめるのが得意。あなたの「顧客と話しながら企画を形にしたい」に最も近い歩み方です。</p>
+</a>
+<sc-for list="{{others}}" as="o" hint-placeholder-count="2">
+<a class="hk-prize" href="Timeline.dc.html" style="min-height: 0; text-decoration: none">
+<span class="hk-prize-no" aria-hidden="true">{{o.no}}</span>
+<span class="hk-prize-rank">{{o.name}}</span>
+<span class="hk-prize-amt" style="font-size: 64px">{{o.pct}}<small>% 近い</small></span>
+<p>{{o.why}}</p>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="hk-sec hk-wrap">
+<div class="hk-sec-head"><span class="hk-sec-en">ROADMAP</span><h2 class="hk-sec-ttl">入社後の歩み方（ネコ社員Aの場合）</h2></div>
+<ol class="hk-sc" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+<li class="hk-sc-i"><div class="hk-sc-hw"><div class="hk-sc-h"><span class="hk-sc-no">01</span><span class="hk-sc-t">M+3</span><em>3 MONTHS</em><strong>要件定義の補助に入る</strong></div></div><p class="hk-sc-b">議事録と論点表を担当し、案件の流れを覚えます。AIは社内勉強会で基礎から。</p></li>
+<li class="hk-sc-i"><div class="hk-sc-hw"><div class="hk-sc-h"><span class="hk-sc-no">02</span><span class="hk-sc-t">M+6</span><em>6 MONTHS</em><strong>小さな案件を1人で</strong></div></div><p class="hk-sc-b">顧客との打ち合わせに同席し、小さな案件の要件定義を担当します。</p></li>
+<li class="hk-sc-i"><div class="hk-sc-hw"><div class="hk-sc-h"><span class="hk-sc-no">03</span><span class="hk-sc-t">M+12</span><em>1 YEAR</em><strong>打ち合わせの進行役へ</strong></div></div><p class="hk-sc-b">論点整理を強みに、打ち合わせの進行と提案の骨子づくりを任されます。</p></li>
+</ol>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px">
+<a class="hk-btn hk-btn-primary hk-btn-arrow" href="Main.dc.html#entry">この先輩と話す（カジュアル面談）</a>
+<a class="hk-btn hk-btn-outline" href="Members.dc.html">ほかのメンバーを見る</a>
+</div>
+</section>
+</sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
 class Component extends DCLogic {
+constructor(p) { super(p); this.state = { shown: true, picked: ['営業・接客', '資料作成'] }; }
 renderVals() {
-return { steps: [
-{ when: '入社〜3ヶ月', title: 'オンボーディング＋AI基礎研修', body: '先輩とペアで業務を覚えながら、AIツールに触れる' },
-{ when: '〜6ヶ月', title: '小さな改善を任される', body: '身近な業務をAIで自動化。裁量は最初から大きい' },
-{ when: '〜1年', title: '社内勉強会を立ち上げ', body: '学びを発信し、#巻き込み力 のピアタグを獲得' },
-{ when: '〜2年', title: 'チームのAI活用リード', body: '開発フロー改善をリードする役割へ' }
-] };
+const all = ['営業・接客', '資料作成', 'Web制作', 'プログラミング', 'データ集計', 'デザイン'];
+const pk = this.state.picked;
+return {
+shown: this.state.shown,
+run: () => this.setState({ shown: true }),
+exps: all.map((x) => { const on = pk.includes(x); return { label: x, on: on ? 'true' : 'false', cls: 'hk-btn hk-btn-sm ' + (on ? 'hk-btn-primary' : 'hk-btn-outline'), pick: () => this.setState({ picked: on ? pk.filter((y) => y !== x) : pk.concat(x) }) }; }),
+others: [
+{ no: '02', name: 'ネコ社員F ／ 2022.11 入社', pct: 74, why: '顧客折衝が強み。初回の打ち合わせで方向を決める動き方が近い。' },
+{ no: '03', name: 'ネコ社員E ／ 2025.01 入社', pct: 68, why: '未経験から数字を扱う仕事へ。資料作成の経験を活かした点が近い。' }
+]
+};
 }
 }
 </script>

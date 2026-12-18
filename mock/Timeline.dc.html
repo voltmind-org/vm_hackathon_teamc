@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>成長タイムライン</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hackathon/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@300;600;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2C57C8}a:hover{color:#0C235E}
+.seek{width:100%;accent-color:#1E5BFF;height:36px;cursor:pointer}
+.hk-bar i{transition:width .5s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion: reduce){.hk-bar i{transition:none}}
+</style>
+</helmet>
+<div class="hk-body" style="zoom: .8">
+
+<header class="hk-nav">
+<div class="hk-nav-in">
+<a class="hk-brand" href="Members.dc.html"><img src="ds/voltmind/assets/logos/voltmind-white.svg" alt="VOLTMIND"><span>TALENT BOOK</span></a>
+<ul class="hk-menu">
+<li><a href="Members.dc.html">メンバー図鑑</a></li>
+<li><a href="Match.dc.html">近い先輩診断</a></li>
+<li><a href="Main.dc.html#entry">カジュアル面談</a></li>
+<li><a href="Main.dc.html">採用サイト</a></li>
+</ul>
+</div>
+</header>
+
+<section class="hk-ph">
+<div class="hk-wrap">
+<span class="hk-ph-en">GROWTH</span>
+<div class="hk-ph-row" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<img src="/_blob/49092dd3cbc93496bd53ee65d64174cd" alt="ネコ社員Aのキャラクターイラスト" style="display: block; flex: 0 0 300px; width: 300px; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 24px; background: #F5F8FE; box-shadow: 0 18px 40px rgba(12,35,94,.14)">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><span class="hk-term">NEKO_A<u></u></span><span class="hk-sd hk-sd-biz">ビジネス</span><span style="font: 500 15px var(--hk-mono); color: var(--hk-muted)">2025.04 入社 ／ キャリア未経験 ／ 最終更新 昨日</span></div>
+<h1 style="margin: 0">ネコ社員A</h1>
+<p style="margin: 0; font: 900 24px/1.5 var(--hk-jp); color: var(--hk-ink)">営業事務3年・AI未経験 → 要件定義と打ち合わせの進行</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><span class="hk-pill hk-dark">企画・要件定義 82</span><span class="hk-pill hk-dark">ファシリテーション 74</span><span class="hk-pill hk-dark">AI活用 61</span></div>
+<p style="margin: 0; padding: 14px 18px; border-radius: 12px; background: #F5F8FE; font: 500 17px/1.8 var(--hk-jp); color: var(--hk-text-2)">「論点を表にまとめてくれて、要件が一気に固まった」<br><span style="font: 600 13px var(--hk-mono); color: var(--hk-blue)">ネコ社員B → A ／ 同僚の声 3件・振り返り 2件</span></p>
+<p style="margin: 0; font: 500 16px/1.8 var(--hk-jp); color: var(--hk-sub)">〇〇業界のAI導入案件で、顧客の論点を整理して要件にまとめた。入社した月から今まで、強みがどう伸びたかをこの下のシークバーでたどれます。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="hk-btn hk-btn-primary hk-btn-arrow" href="Main.dc.html#entry">この先輩と話したい</a><a class="hk-btn hk-btn-outline" href="Members.dc.html">図鑑に戻る</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="hk-band" style="padding: 56px 0 96px">
+<div class="hk-wrap" style="display: flex; flex-direction: column; gap: 40px">
+
+<div class="hk-card" style="display: flex; flex-direction: column; gap: 24px; padding: 32px 40px">
+<div class="hk-ft-box" style="max-width: 360px">
+<div class="hk-ft" style="--u: 9px; margin-left: 12px">
+<div class="hk-ft-rw">
+<span class="hk-ft-acc"></span>
+<span class="hk-ft-slab hk-a"><span class="hk-ft-in">{{yy}}</span></span>
+<span class="hk-ft-slab hk-b"><span class="hk-ft-in">{{mm}}</span></span>
+</div>
+</div>
+</div>
+<div>
+<label for="seek" class="hk-sub-h" style="margin: 0 0 8px">シークバーで月を動かす <small>SEEK</small></label>
+<input id="seek" class="seek" type="range" min="0" max="20" step="1" value="{{t}}" onChange="{{seek}}" onInput="{{seek}}">
+<div style="display: flex; justify-content: space-between; font: 600 14px var(--hk-mono); letter-spacing: .12em; color: var(--hk-muted)"><span>2025.04 JOIN</span><span>2025.10</span><span>2026.04</span><span>2026.12 NOW</span></div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 40px">
+<div style="background: var(--hk-band-navy); color: #fff; border-radius: var(--hk-rl); padding: 40px 48px; box-shadow: var(--hk-shadow); position: relative; overflow: hidden">
+<span class="hk-sec-en" style="font-size: 40px; background: var(--hk-grad-dark); -webkit-background-clip: text; background-clip: text">STRENGTHS</span>
+<p style="margin: 6px 0 24px; font: 900 22px/1.5 var(--hk-jp)">強みスコア（10分類）　入社時 → 表示中の月</p>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<svg viewBox="0 0 880 640" role="img" aria-label="強みスコアのレーダーチャート。入社時と表示中の月を重ねています" style="flex: 1 1 560px; width: 100%; max-width: 880px; height: auto">
+<defs>
+<linearGradient id="gNow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E5BFF"></stop><stop offset="1" stop-color="#3FE0B0"></stop></linearGradient>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"></feGaussianBlur><feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge></filter>
+</defs>
+<g fill="none" stroke="#3C5BA8" stroke-opacity=".6"><circle cx="440" cy="320" r="50"></circle><circle cx="440" cy="320" r="100"></circle><circle cx="440" cy="320" r="150"></circle><circle cx="440" cy="320" r="200" stroke="#9DB6F5" stroke-opacity=".9" stroke-width="1.5"></circle></g>
+<g stroke="#3C5BA8" stroke-opacity=".6"><sc-for list="{{axes}}" as="a" hint-placeholder-count="10"><line x1="440" y1="320" x2="{{a.x}}" y2="{{a.y}}"></line></sc-for></g>
+<polygon points="{{polyBefore}}" fill="#9DB6F5" fill-opacity=".18" stroke="#9DB6F5" stroke-width="1.5" stroke-dasharray="6 5"></polygon>
+<polygon points="{{polyNow}}" fill="url(#gNow)" fill-opacity=".42" stroke="#3FE0B0" stroke-width="2.5" stroke-linejoin="round" filter="url(#glow)" style="transition: all .5s cubic-bezier(.2,.8,.2,1)"></polygon>
+<g fill="#3FE0B0"><sc-for list="{{dots}}" as="d" hint-placeholder-count="10"><circle cx="{{d.x}}" cy="{{d.y}}" r="4" style="transition: all .5s cubic-bezier(.2,.8,.2,1)"></circle></sc-for></g>
+<g font-family="Noto Sans JP, sans-serif" font-size="15" font-weight="700" fill="#fff"><sc-for list="{{axes}}" as="a" hint-placeholder-count="10"><text x="{{a.lx}}" y="{{a.ly}}" text-anchor="{{a.anchor}}" dominant-baseline="middle">{{a.label}}</text></sc-for></g>
+<g font-family="IBM Plex Mono, monospace" font-size="11" fill="#9DB6F5"><text x="445" y="272">50</text><text x="445" y="222">75</text><text x="445" y="124">100</text></g>
+</svg>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px; font: 700 16px var(--hk-jp)"><i style="width: 28px; height: 18px; border-radius: 4px; background: rgba(157,182,245,.2); border: 1.5px dashed #9DB6F5"></i>入社時（2025.04）</div>
+<div style="display: flex; align-items: center; gap: 12px; font: 700 16px var(--hk-jp)"><i style="width: 28px; height: 18px; border-radius: 4px; background: linear-gradient(135deg, #1E5BFF, #3FE0B0); box-shadow: 0 0 12px rgba(63,224,176,.7)"></i>表示中の月（{{yy}}.{{mm}}）</div>
+<p style="margin: 0; font: 500 14px/1.8 var(--hk-jp); color: #C9D3E6">シークバーを動かすと、光る形が入社時から今へ広がっていきます。</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; font: 600 13px var(--hk-jp); color: #C9D3E6">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="10"><li style="display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(157,182,245,.25); padding-bottom: 4px"><span>{{b.label}}</span><b style="font: 800 16px var(--hk-en); color: #3FE0B0">{{b.v}}</b></li></sc-for>
+</ul>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 32px">
+<div class="hk-editor" style="margin: 0">
+<div class="hk-ed-bar"><i></i><i></i><i></i><span class="hk-ed-tab">growth_story.md</span></div>
+<dl>
+<dt><span class="hk-k">story</span><span class="hk-p">:</span><span class="hk-c">AIが成長を3行で要約</span></dt>
+<dd style="white-space: pre-line">{{story}}</dd>
+</dl>
+</div>
+<ol class="hk-th-ol">
+<sc-for list="{{miles}}" as="ms" hint-placeholder-count="5">
+<li style="color: {{ms.color}}"><i>{{ms.when}}</i><span>{{ms.text}}<small>{{ms.state}}</small></span></li>
+</sc-for>
+</ol>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px"><a class="hk-btn hk-btn-primary hk-btn-arrow" href="Main.dc.html#entry">この先輩と話したい（カジュアル面談）</a><a class="hk-btn hk-btn-outline" href="Members.dc.html">ほかのメンバーを見る</a></div>
+<p style="margin: 0; font: 500 15px var(--hk-mono); color: var(--hk-muted)">スコアは振り返り・相互タグから算出（発言量の多さでは増えないよう補正）。モック用のダミーデータです。</p>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { t: 14 }; }
+renderVals() {
+const t = Number(this.state.t);
+const C = [['AI活用',8,61],['企画・要件定義',30,82],['デザイン',20,34],['フロント開発',5,12],['バックエンド・インフラ',3,9],['データ分析',15,38],['PM・推進力',18,55],['顧客折衝・提案',35,68],['ファシリテーション',28,74],['発信・ライティング',22,47]];
+const k = 1 - Math.pow(1 - t / 20, 1.6);
+const cls = ['hk-jr hk-j1', 'hk-jr hk-j2', 'hk-jr hk-j3', 'hk-jr hk-j4'];
+const bars = C.map(([label, a, b], i) => { const v = Math.round(a + (b - a) * k); return { label, v, w: v + '%', cls: cls[i % 4] }; });
+const n = C.length, R = 200, cx = 440, cy = 320;
+const pt = (i, v) => { const ang = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(ang) * R * v / 100, cy + Math.sin(ang) * R * v / 100]; };
+const polyBefore = C.map((c, i) => pt(i, c[1]).map((x) => x.toFixed(1)).join(',')).join(' ');
+const polyNow = bars.map((b, i) => pt(i, b.v).map((x) => x.toFixed(1)).join(',')).join(' ');
+const dots = bars.map((b, i) => { const [x, y] = pt(i, b.v); return { x: x.toFixed(1), y: y.toFixed(1) }; });
+const axes = C.map((c, i) => { const [x, y] = pt(i, 100); const [lx, ly] = pt(i, 113); const ang = -Math.PI / 2 + i * 2 * Math.PI / n; const cs = Math.cos(ang); return { label: c[0], x: x.toFixed(1), y: y.toFixed(1), lx: lx.toFixed(1), ly: ly.toFixed(1), anchor: cs > 0.3 ? 'start' : (cs < -0.3 ? 'end' : 'middle') }; });
+const y = 2025 + Math.floor((3 + t) / 12), m = ((3 + t) % 12) + 1;
+const M = [[0,'25.04','前職は営業事務。AIは未経験で入社。'],[3,'25.07','先輩の横で、要件定義の議事録と論点表を担当。'],[6,'25.10','小さな案件の要件定義を初めて1人で担当。'],[12,'26.04','顧客との打ち合わせの進行役に。相互タグで「論点整理」の声が増える。'],[18,'26.10','提案資料の骨子づくりを任される。AI活用の社内勉強会で登壇。']];
+const S = ['入社時はAI未経験。\n議事録と論点表から仕事を覚える段階。','3か月で、要件定義の補助を任される。\n論点を表にまとめる力が評価される。','半年で、小さな案件の要件定義を1人で担当。\n顧客との打ち合わせにも同席。','1年で、打ち合わせの進行役を担う。\nファシリテーションが大きく伸びた。','1年半で、提案資料の骨子を任される。\nAI活用も社内で教える側に。'];
+let idx = 0; M.forEach((r, i) => { if (t >= r[0]) idx = i; });
+return {
+t, yy: String(y), mm: String(m).padStart(2, '0'),
+seek: (e) => this.setState({ t: Number(e.target.value) }),
+bars, polyBefore, polyNow, axes, dots, story: S[idx],
+miles: M.map((r, i) => ({ when: r[1], text: r[2], color: i <= idx ? '#07163D' : '#6B7285', state: i < idx ? '済' : (i === idx ? 'いまここ' : 'このあと') }))
+};
+}
+}
+</script>
+</body>
+</html>
