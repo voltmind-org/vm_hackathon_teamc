@@ -142,7 +142,15 @@ section{padding:96px 0}
 /* カード・フォーム・タイムライン */
 .card{border:0;border-radius:40px 28px 44px 32px;box-shadow:0 10px 30px rgba(12,35,94,.07);padding:36px}
 .fld{border-radius:16px;font-size:17px}
-.ymd{font-size:clamp(52px,14vw,88px);color:var(--blue)}
+.ymd{font-size:clamp(44px,11vw,68px);color:var(--blue)}
+.stepper{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stepper .en{margin-right:6px}
+.stp{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:10px 20px;border-radius:999px;border:2px solid #14A584;background:#fff;color:#14A584;font:800 15px var(--jp);cursor:pointer;transition:background .2s,color .2s}
+.stp svg{width:16px;height:16px}
+.stp:hover:not(:disabled){background:#14A584;color:#fff}
+.stp:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.stp:disabled{opacity:.35;cursor:not-allowed}
+@media(max-width:600px){.stepper{width:100%}.stepper .en{width:100%}.stp{flex:1;justify-content:center}}
 .miles li{border-radius:24px;padding:16px 20px;font-size:15px}
 .ymd small{font-size:inherit;color:#14A584}
 /* シークバー：太く、つまみを大きく */
