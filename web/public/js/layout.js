@@ -1,7 +1,7 @@
 /* 公開側のヘッダーとフッター。ランキング推移は出さない（12/18 決定） */
 (function () {
   const here = location.pathname.split('/').pop() || 'index.html';
-  const links = [['members.html', 'メンバー図鑑'], ['timeline.html', '成長タイムライン'], ['match.html', '近い先輩診断'], ['index.html#entry', 'カジュアル面談']];
+  const links = [['members.html', 'メンバー図鑑'], ['match.html', '近い先輩診断'], ['index.html#entry', 'カジュアル面談']];
   document.addEventListener('DOMContentLoaded', () => {
     const nav = document.getElementById('nav');
     if (nav) nav.outerHTML = `<header class="nav"><div class="wrap">

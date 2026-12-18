@@ -58,18 +58,18 @@ def _ask_json(model: str, system: str, user: str, max_tokens: int = 4000):
 # ---------------------------------------------------------------- 表記の直し（文字起こしの名前のゆれ）
 _KANA_LETTER = {"エー": "A", "ビー": "B", "シー": "C", "ディー": "D", "イー": "E", "エフ": "F", "ジー": "G", "エイチ": "H",
                 "アイ": "I", "ジェー": "J", "ケー": "K", "エル": "L", "エム": "M", "エヌ": "N", "オー": "O", "ピー": "P",
-                "キュー": "Q", "アール": "R"}
+                "キュー": "Q", "アール": "R", "エス": "S"}
 _FIX_WORDS = {"懸賞": "検証", "要見": "要件"}
 
 
 def normalize_transcript(text: str):
     """名前と言い間違いの表記をそろえる。直した箇所の一覧も返す（画面に「AIが直した表記」として出す）。"""
     fixes = []
-    pat = re.compile(r"(猫社員|ねこ社員|社員|社員)(" + "|".join(sorted(_KANA_LETTER, key=len, reverse=True)) + r"|[A-RＡ-Ｒa-r])")
+    pat = re.compile(r"(猫社員|ねこ社員|社員|社員)(" + "|".join(sorted(_KANA_LETTER, key=len, reverse=True)) + r"|[A-SＡ-Ｓa-s])")
 
     def rep(m):
         letter = m.group(2)
-        letter = _KANA_LETTER.get(letter, letter.upper().translate(str.maketrans("ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲ", "ABCDEFGHIJKLMNOPQR")))
+        letter = _KANA_LETTER.get(letter, letter.upper().translate(str.maketrans("ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳ", "ABCDEFGHIJKLMNOPQRS")))
         new = f"社員{letter}"
         if m.group(0) != new:
             fixes.append({"from": m.group(0), "to": new})

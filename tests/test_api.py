@@ -28,7 +28,7 @@ def test_public_has_no_internal_data(client):
     body = client.get("/api/members").text
     for secret in ["山田 花子", "株式会社サンプル物流", "配送最適化PJ", "佐藤部長", "real_name", "speaker_id"]:
         assert secret not in body
-    assert len(client.get("/api/members").json()) == 18
+    assert len(client.get("/api/members").json()) == 19
 
 
 def test_public_has_no_admin_api(client):
@@ -101,4 +101,4 @@ def test_uncounted_candidate_does_not_raise_score(client):
 def test_match_and_site(client):
     r = client.post("/api/match", json={"want": "顧客と話しながら要件を形にしたい", "exps": ["資料作成"]}).json()
     assert len(r["people"]) == 3 and r["roadmap"]["name"]
-    assert client.get("/api/site").json()["members"] == 18
+    assert client.get("/api/site").json()["members"] == 19
