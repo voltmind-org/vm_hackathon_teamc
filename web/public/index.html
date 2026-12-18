@@ -16,11 +16,13 @@
 <div id="nav"></div>
 <main>
 <section style="background:#fff"><div class="wrap">
-<div class="head"><span class="en">MEMBERS</span><h2>こんなメンバーが働いています</h2>
-<p class="invite"><strong>一度、<em>気になる先輩</em>とお話ししてみませんか？</strong></p></div>
+<div class="head"><span class="en">MEMBERS</span><h2>一度、気になる先輩とお話ししてみませんか？</h2></div>
 </div>
 <div class="flow"><div class="flow-in" id="flow"></div></div>
-<div class="wrap" style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="members.html">話してみる先輩を選ぶ</a></div>
+<div class="wrap" style="margin-top:32px"><a class="pick" href="members.html">
+<span class="faces" id="faces" aria-hidden="true"></span>
+<span class="t"><small>FIND YOUR SENIOR</small><b>話してみる先輩を選ぶ</b></span>
+<span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
 </section>
 
 <section><div class="wrap">
@@ -72,6 +74,7 @@
     const card = (m) => `<a class="mcard" href="timeline.html?code=${m.code}">${avatar(m.code)}<p class="mname">${esc(m.name)}</p>
 <span class="note">${esc(m.join)} 入社 ／ ${esc(TB.view(m).team)}</span>${grow(m)}</a>`;
     document.getElementById('flow').innerHTML = pick.concat(pick).map(card).join('');
+    document.getElementById('faces').innerHTML = pick.slice(0, 4).map((m) => avatar(m.code, 'face')).join('');
     const jobs = Object.keys(ladder);
     const COLORS = [['#9AF7E0,#3EEBC2', '#0C235E'], ['#5FD3FF,#00B4FF', '#0C235E'], ['#1E5BFF,#2C57C8', '#fff'], ['#2C57C8,#6E5BE8', '#fff'], ['#B7B3FF,#5B4FD8', '#fff']];
     /* 各段の先輩：図鑑の同じチームから、入社してからの月数がその段にあたる人。いなければ、その段を通り過ぎた中でいちばん近い人 */
