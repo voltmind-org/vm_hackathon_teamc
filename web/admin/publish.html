@@ -25,7 +25,7 @@
 <div id="foot"></div>
 <script>
 (async () => {
-  const { api, esc, toast, cat } = TB;
+  const { api, esc, toast, avatar } = TB;
   const A = await ADMIN.ready;
   const who = document.getElementById('who');
   const FIELDS = [['display', 'カード表示名'], ['initials', 'イニシャル（仮）'], ['join', '入社月'], ['role', '役割'], ['scores', '強みスコア（10分類）'], ['timeline', '成長タイムライン（強みスコアも必要）'], ['intro', '紹介文（マスキング後）'], ['voices', '同僚の声（マスキング後）']];
@@ -42,7 +42,7 @@
 <p class="note">本名（社内のみ）</p><p class="mname">${esc(m.real_name)}</p>
 <p class="note">紹介文</p><p>${esc(m.intro)}</p></div>
 <div class="card"><span class="en">公開用プレビュー PUBLIC</span>
-<div style="display:flex;gap:14px;align-items:center;margin:8px 0">${cat('NEKO_' + m.id, 'avatar sm')}<div><p class="mname" id="pv-name"></p><span class="note" id="pv-meta"></span></div></div>
+<div style="display:flex;gap:14px;align-items:center;margin:8px 0">${avatar('VM_' + m.id, 'avatar sm')}<div><p class="mname" id="pv-name"></p><span class="note" id="pv-meta"></span></div></div>
 <p id="pv-intro"></p><div id="pv-voices"></div>
 <p class="note">MASKED ${d.preview.intro.count} ／ 顧客名・案件名・人名</p>
 <h3 style="margin:16px 0 4px">公開する項目</h3>

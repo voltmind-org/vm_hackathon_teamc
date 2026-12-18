@@ -44,7 +44,7 @@
 <h2>応募の前に、近い先輩に会いに行こう。</h2>
 <p>図鑑や診断で気になった先輩を書き添えて申し込むと、その先輩とのカジュアル面談を調整します。</p>
 <form id="talk" class="grid g2" style="margin-top:20px">
-<div><label class="lb" for="t-who" style="color:#fff">話したい先輩（任意）</label><input class="fld" id="t-who" placeholder="例：ネコ社員A"></div>
+<div><label class="lb" for="t-who" style="color:#fff">話したい先輩（任意）</label><input class="fld" id="t-who" placeholder="例：社員A"></div>
 <div><label class="lb" for="t-mail" style="color:#fff">連絡先メール</label><input class="fld" id="t-mail" type="email" required placeholder="you@example.com"></div>
 <div><button class="btn" style="background:#fff;color:var(--ink);border-color:#fff">カジュアル面談を申し込む</button>
 <p class="note" style="color:#E6ECFF">デモのため送信はされません。</p></div>
@@ -54,7 +54,7 @@
 <div id="foot"></div>
 <script>
 (async () => {
-  const { api, esc, cat } = TB;
+  const { api, esc, avatar } = TB;
   const who = TB.q('who'); if (who) document.getElementById('t-who').value = who;
   document.getElementById('talk').addEventListener('submit', (e) => { e.preventDefault(); TB.toast('受け付けました（デモのため送信はされません）'); });
   try {
@@ -65,7 +65,7 @@
     ].map(([en, v, u, d]) => `<div class="num"><span class="en">${en}</span><b>${esc(v)}<small>${u}</small></b><span class="note">${d}</span></div>`).join('');
     if (document.getElementById('numnote')) document.getElementById('numnote').textContent = site.note;
     const pick = [...members].sort(() => Math.random() - .5).slice(0, 10);
-    const card = (m) => `<a class="mcard" href="timeline.html?code=${m.code}">${cat(m.code)}<p class="mname">${esc(m.name)}</p>
+    const card = (m) => `<a class="mcard" href="timeline.html?code=${m.code}">${avatar(m.code)}<p class="mname">${esc(m.name)}</p>
 <span class="note">${esc(m.join)} 入社 ／ ${esc(TB.view(m).team)}</span><span style="font-size:14px">${esc(m.intro)}</span></a>`;
     document.getElementById('flow').innerHTML = pick.concat(pick).map(card).join('');
     const jobs = Object.keys(ladder);

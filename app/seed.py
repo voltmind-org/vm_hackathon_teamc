@@ -74,7 +74,7 @@ _VOICES = {
     "F": [("P", "初回の打ち合わせで、お客さんの本音を引き出してくれた")],
 }
 
-# 成長タイムライン：ネコ社員A はモックどおり
+# 成長タイムライン：社員A はモックどおり
 _A_START = {"AI活用": 8, "企画・要件定義": 30, "デザイン": 20, "フロント開発": 5, "バックエンド・インフラ": 3, "データ分析": 15,
             "PM・推進力": 18, "顧客折衝・提案": 35, "ファシリテーション・論点整理": 28, "発信・ライティング": 22}
 _A_NOW = {"AI活用": 61, "企画・要件定義": 82, "デザイン": 34, "フロント開発": 12, "バックエンド・インフラ": 9, "データ分析": 38,
@@ -145,8 +145,8 @@ def build_state() -> dict:
         manager = next((b for b, rs in REPORTS.items() if key in rs), None)
         members.append({
             "id": key,
-            "code": f"NEKO_{key}",
-            "display": f"ネコ社員{key}",
+            "code": f"VM_{key}",
+            "display": f"社員{key}",
             "initials": ini,
             "real_name": _REAL[i],
             "join": join,
@@ -165,7 +165,7 @@ def build_state() -> dict:
 
 
 DEFAULT_FIELDS = {
-    "display": True,      # カード表示名（ネコ社員X）
+    "display": True,      # カード表示名（社員X）
     "initials": True,     # イニシャル（仮）
     "join": True,         # 入社月
     "role": True,         # 役割

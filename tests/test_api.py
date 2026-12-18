@@ -59,7 +59,7 @@ def test_evidence_must_be_original_words(client):
     from app import ai
     members = client.get("/admin/api/members", auth=AUTH).json()
     full = [{"id": m["id"], "display": m["display"], "role": m["role"]} for m in members]
-    text = "ネコ社員Aは論点を表にまとめて共有してくれました。それで要件が固まりました。"
+    text = "社員Aは論点を表にまとめて共有してくれました。それで要件が固まりました。"
     data = {"target_id": "A", "strengths": [
         {"category": "企画・要件定義", "tag": "a", "evidence": "論点を表にまとめて共有してくれました", "confidence": .9},
         {"category": "企画・要件定義", "tag": "b", "evidence": "とても優秀で頼りになる", "confidence": .9},
@@ -70,7 +70,7 @@ def test_evidence_must_be_original_words(client):
 
 def test_only_strengths(client):
     r = client.post("/admin/api/organize", auth=AUTH, json={
-        "transcript": "ネコ社員Aは資料のミスが多い。でも論点を表にまとめてくれて要件が固まりました。", "target_id": "A"}).json()
+        "transcript": "社員Aは資料のミスが多い。でも論点を表にまとめてくれて要件が固まりました。", "target_id": "A"}).json()
     assert all("ミス" not in s["evidence"] for s in r["strengths"])
 
 
@@ -80,13 +80,13 @@ def test_approve_flow_and_publish(client):
     # 本人以外は選べない
     assert client.post("/admin/api/candidates/C-01/decide", auth=AUTH, cookies={"vm_persona": "B"},
                        json={"decision": "ok"}).status_code == 403
-    before = client.get("/api/members/NEKO_A").json()["scores"][c01["category"]]
+    before = client.get("/api/members/VM_A").json()["scores"][c01["category"]]
     r = client.post("/admin/api/candidates/C-01/decide", auth=AUTH, cookies={"vm_persona": "A"}, json={"decision": "ok"})
     assert r.json()["status"] == "ok"
     # 公開し直すまで公開側は前のまま
-    assert client.get("/api/members/NEKO_A").json()["scores"][c01["category"]] == before
+    assert client.get("/api/members/VM_A").json()["scores"][c01["category"]] == before
     client.post("/admin/api/publish/A", auth=AUTH, json={"fields": {"display": True, "scores": True, "intro": False}})
-    pub = client.get("/api/members/NEKO_A").json()
+    pub = client.get("/api/members/VM_A").json()
     assert pub["scores"][c01["category"]] == before + 3
     assert pub["intro"] == "" and pub["timeline"] is None
 
