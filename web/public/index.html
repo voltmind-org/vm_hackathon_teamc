@@ -23,7 +23,7 @@
 <span class="faces" id="faces" aria-hidden="true"></span>
 <span class="t"><small>FIND YOUR SENIOR</small><b>話してみる先輩を選ぶ</b></span>
 <span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a></div>
-<div class="wrap"><div class="chase" id="chase" aria-label="先輩たちが歩いています。押すとその先輩のページに移ります"></div></div>
+<div class="wrap"><div class="chase" id="chase" aria-label="先輩たちが歩いています。つまんで動かせます。押すとその先輩のページに移ります"></div></div>
 </section>
 
 <section><div class="wrap">
@@ -57,26 +57,48 @@
 <script>
 (async () => {
   const { api, esc, avatar } = TB;
-  /* 先輩たちのお散歩：それぞれの速さで歩き、ときどき立ち止まったり向きを変えたりする */
+  /* 先輩たちのお散歩：それぞれの速さで歩き、ときどき立ち止まる。頭にチーム名。つまんで動かせる（放すと落ちる） */
+  const TEAM_TAG = { 'FDEチーム': ['FDE', 't1'], '営業チーム': ['営業', 't2'], '案件管理チーム': ['案件管理', 't3'], '広報・マーケティングチーム': ['広報', 't4'], '管理チーム（総務など）': ['管理', 't5'] };
   function chase(box, ms) {
     if (!box || !ms.length) return;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const W = () => box.clientWidth, R = 34;
-    let hover = null;
+    const W = () => box.clientWidth, H = () => box.clientHeight, R = 34, KH = 133;
+    let hover = null, held = null;
     const ps = ms.map((m, i) => {
       const a = document.createElement('a');
-      a.className = 'kid'; a.href = `timeline.html?code=${encodeURIComponent(m.code)}`;
-      a.innerHTML = `<span class="hd">${avatar(m.code, 'hdi')}</span><span class="bd"><i class="arm l"></i><i class="arm r"></i></span><span class="lg l"></span><span class="lg r"></span><span class="nm">${esc(m.name)}</span>`;
-      a.setAttribute('aria-label', `${m.name}のページへ`);
+      const [tg, tc] = TEAM_TAG[TB.view(m).team] || ['', 't1'];
+      a.className = 'kid'; a.href = `timeline.html?code=${encodeURIComponent(m.code)}`; a.draggable = false;
+      a.innerHTML = `<span class="tm ${tc}">${esc(tg)}</span><span class="hd">${avatar(m.code, 'hdi')}</span><span class="bd"><i class="arm l"></i><i class="arm r"></i></span><span class="lg l"></span><span class="lg r"></span><span class="nm">${esc(m.name)}</span>`;
+      a.setAttribute('aria-label', `${m.name}（${TB.view(m).team}）のページへ`);
+      a.querySelector('img').draggable = false;
       box.appendChild(a);
-      const p = { el: a, x: (i + .5) * (W() / ms.length), dir: Math.random() < .5 ? -1 : 1, sp: .45 + Math.random() * .35, walk: true, next: 120 + Math.random() * 240 };
+      const p = { el: a, x: (i + .5) * (W() / ms.length), y: 0, vy: 0, dir: Math.random() < .5 ? -1 : 1, sp: .45 + Math.random() * .35, walk: true, next: 120 + Math.random() * 240, moved: false };
       ['mouseenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => { hover = p; }));
-      ['mouseleave', 'blur'].forEach((ev) => a.addEventListener(ev, () => { hover = null; }));
+      ['mouseleave', 'blur'].forEach((ev) => a.addEventListener(ev, () => { if (hover === p) hover = null; }));
+      /* つまむ */
+      let sx = 0, sy = 0, ox = 0, oy = 0;
+      a.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        held = p; p.moved = false; sx = e.clientX; sy = e.clientY; ox = p.x; oy = p.y; p.vy = 0;
+        a.setPointerCapture(e.pointerId); a.classList.add('held');
+      });
+      a.addEventListener('pointermove', (e) => {
+        if (held !== p) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) + Math.abs(dy) > 6) p.moved = true;
+        if (!p.moved) return;
+        if (dx) p.dir = dx > 0 ? 1 : -1;
+        p.x = Math.max(R, Math.min(W() - R, ox + dx)); p.y = Math.max(0, Math.min(H() - KH, oy - dy));
+        if (calm) draw();
+      });
+      const drop = () => { if (held !== p) return; held = null; a.classList.remove('held'); if (calm) { p.y = 0; draw(); } };
+      a.addEventListener('pointerup', drop); a.addEventListener('pointercancel', drop);
+      a.addEventListener('click', (e) => { if (p.moved) { e.preventDefault(); p.moved = false; } });
       return p;
     });
     const draw = () => ps.forEach((p) => {
-      const moving = p.walk && p !== hover && !calm;
-      p.el.style.transform = `translateX(${p.x - R}px)`;
+      const moving = p.walk && p !== hover && p !== held && p.y === 0 && !calm;
+      p.el.style.transform = `translate(${p.x - R}px, ${-p.y}px)`;
       p.el.classList.toggle('run', moving); p.el.classList.toggle('left', p.dir < 0);
       p.el.style.setProperty('--step', `${(.62 - p.sp * .3).toFixed(2)}s`);
     });
@@ -85,6 +107,8 @@
     const tick = (t) => {
       const dt = Math.min(2, (t - (last || t)) / 16.7); last = t; const w = W();
       ps.forEach((p) => {
+        if (p === held) return;
+        if (p.y > 0) { p.vy -= .6 * dt; p.y += p.vy * dt; if (p.y <= 0) { p.y = 0; p.vy = 0; p.walk = false; p.next = 40; } return; }
         if (p === hover) return;
         p.next -= dt;
         if (p.next <= 0) {
