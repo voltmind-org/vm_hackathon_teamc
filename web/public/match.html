@@ -111,7 +111,7 @@
         return `<a class="mcard" href="timeline.html?code=${p.code}">
 <div class="row"><span class="code">0${i + 1} ／ ${esc(p.code)}</span><b style="font:900 40px var(--en);color:var(--blue)">${p.pct}<small style="font-size:15px">% 近い</small></b></div>
 ${avatar(p.code)}
-<div><span class="tag">${esc(v.team)}</span><p class="mname" style="margin-top:8px">${esc(p.name)}</p><span class="note">${esc(p.join)} 入社</span></div>
+<div><span class="tag">${esc(v.team)}</span><p class="mname" style="margin-top:8px">${esc(m.initials || p.name)}</p><span class="note">${esc(p.join)} 入社</span></div>
 <div style="display:flex;flex-direction:column;gap:8px"><span class="en" style="font-size:12px">主力（上位3つ）</span>
 ${v.top.map((s) => `<div><div class="sline"><span>${esc(s.label)}</span><b>Lv${s.v}</b></div><div class="bar"><i style="width:${s.v * 20}%"></i></div></div>`).join('')}</div>
 <p style="margin:0;font-size:15px"><b>似ているところ：</b>${esc(p.why)}</p><span class="go">このメンバーを見る →</span></a>`; }).join('');

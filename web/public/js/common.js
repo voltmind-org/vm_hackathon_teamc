@@ -18,7 +18,15 @@
   const IMG_DIR = CRAYON ? new URL('../members-crayon/', IMG_BASE).href : IMG_BASE;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  /* 公開側では、名前の代わりに苗字と名前のイニシャル（例：M.S）を出す */
+  const PUBLIC_SIDE = !location.pathname.includes('/admin/');
+  const useInitials = (x) => { if (x && typeof x === 'object' && x.initials) x.name = x.initials; return x; };
   async function api(path, opts = {}) {
+    const data = await apiRaw(path, opts);
+    if (PUBLIC_SIDE && path.startsWith('/members')) return Array.isArray(data) ? data.map(useInitials) : useInitials(data);
+    return data;
+  }
+  async function apiRaw(path, opts = {}) {
     const base = window.API_BASE || '';
     if (!base) {
       if (!window.MOCK_API) throw new Error('MOCK が読み込まれていません');
