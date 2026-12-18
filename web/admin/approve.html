@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../public/css/site.css">
+<script src="config.js"></script>
+<script src="../public/js/mock-data.js"></script>
+<script src="js/mock-admin.js"></script>
+<script src="../public/js/common.js"></script>
+<script src="js/layout.js"></script>
+<title>AI候補の承認 | タレント管理（社内）</title>
+</head>
+<body>
+<div id="nav"></div>
+<main><section><div class="wrap">
+<span class="en">REVIEW</span><h1>AI候補の承認</h1>
+<p class="lead">AIの抽出結果は「候補」です。話された本人が「載せる」を選んだものだけが、強みに反映されます。</p>
+<div class="card" style="margin:16px 0;display:flex;gap:20px;flex-wrap:wrap;align-items:center">
+<label><input type="checkbox" id="mine"> 自分あての候補だけ表示する</label>
+<span class="note">本番では、ログインした本人に自分の候補だけが出ます（デモは全員分を並べています）。</span>
+<span id="sum" class="mname" aria-live="polite"></span></div>
+<div class="grid g2" id="list"></div>
+</div></section></main>
+<div id="foot"></div>
+<script>
+(async () => {
+  const { api, esc, toast } = TB;
+  await ADMIN.ready;
+  const list = document.getElementById('list');
+  const load = async () => {
+    const mine = document.getElementById('mine').checked;
+    const cs = await api('/candidates' + (mine ? '?mine=1' : ''));
+    const n = (s) => cs.filter((c) => c.status === s).length;
+    document.getElementById('sum').textContent = `未処理 ${n('pending')} ／ 載せる ${n('ok')} ／ 載せない ${n('ng')}`;
+    list.innerHTML = cs.map((c) => `<div class="card" style="${c.status === 'ok' ? 'outline:2px solid var(--ok)' : ''}">
+<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="code">${esc(c.id)}</span>
+<span class="tag ${c.status === 'ok' ? 'ok' : c.status === 'ng' ? 'ng' : ''}">${c.status === 'ok' ? '載せる' : c.status === 'ng' ? '載せない' : '未処理'}</span></div>
+<h3 style="margin:6px 0">${esc(c.member)} ／ ${esc(c.category)} <span class="tag">#${esc(c.tag)}</span></h3>
+<p style="margin:0">「${esc(c.evidence)}」</p>
+<p class="note">話し手：${esc(c.speaker)}　確信度 ${Number(c.confidence).toFixed(2)}${c.counted ? '' : '　<span class="tag warn">同じ話し手から今月4件目以降 → 数に入れません</span>'}</p>
+${c.status === 'pending' ? `<div style="display:flex;gap:10px"><button class="btn ok" data-id="${c.id}" data-d="ok">載せる</button><button class="btn ng" data-id="${c.id}" data-d="ng">載せない</button></div>` : ''}
+</div>`).join('') || '<p>候補はありません。</p>';
+  };
+  list.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-d]'); if (!b) return;
+    try { await api(`/candidates/${b.dataset.id}/decide`, { method: 'POST', body: { decision: b.dataset.d, demo: 1 } }); toast(b.dataset.d === 'ok' ? '載せるを選びました。公開設定で確かめてから公開されます' : '載せないを選びました'); load(); }
+    catch (err) { toast(err.message); }
+  });
+  document.getElementById('mine').addEventListener('change', load);
+  load();
+})();
+</script>
+</body>
+</html>

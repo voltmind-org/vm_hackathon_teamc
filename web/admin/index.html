@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../public/css/site.css">
+<script src="config.js"></script>
+<script src="../public/js/mock-data.js"></script>
+<script src="js/mock-admin.js"></script>
+<script src="../public/js/common.js"></script>
+<script src="js/layout.js"></script>
+<title>入力ハブ | タレント管理（社内）</title>
+<style>
+.mic{width:120px;height:120px;border-radius:50%;border:none;background:var(--ink);color:#fff;font:900 15px var(--jp);cursor:pointer}
+.mic.on{background:#D93A4A;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(217,58,74,.15)}}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.qs div{background:var(--soft);border-radius:16px;padding:12px 14px;font-weight:700;color:var(--ink)}
+.step{display:flex;gap:10px;align-items:baseline;margin:0 0 12px}.step b{font:900 22px var(--en);color:var(--blue)}
+.sc{border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:auto 1fr;gap:10px}
+</style>
+</head>
+<body>
+<div id="nav"></div>
+<main><section><div class="wrap">
+<span class="en" id="kind">VOICE INPUT</span>
+<h1>話すだけで、図鑑が育つ</h1>
+<p class="lead">「〇〇さんってこういうところが強い」を1〜2分話すだけ。AIが強みと根拠の発言に整理して、図鑑に載せる候補を作ります。</p>
+<p><span class="tag ok">強みだけを拾います。</span> <span class="note">図鑑に載るのは、話された本人が承認したものだけです。話し手は自動で記録され、自分については話せません。同じ話し手から同じ人へは月3件まで数えます。</span></p>
+<div class="card" style="margin:16px 0" id="modebox"></div>
+
+<div class="grid g2" style="align-items:start">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="card"><p class="step"><b>1</b><span class="mname" id="whoq">誰について話しますか</span></p>
+<div role="group" aria-labelledby="whoq" id="who" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<p class="note">選ばなくても大丈夫です。話の中からAIが見分けます。</p></div>
+
+<div class="card"><p class="step"><b>2</b><span class="mname">この4つを思い浮かべながら話す（最大2分）</span></p>
+<div class="qs"><div>Q1 どんな場面で？</div><div>Q2 その人は何をした？</div><div>Q3 どんな結果になった・何が助かった？</div><div>Q4 その人らしいところ（働き方）は？</div></div>
+<div style="display:flex;gap:20px;align-items:center;margin-top:18px;flex-wrap:wrap">
+<button class="mic" id="mic" aria-pressed="false">録音を始める</button>
+<div><p class="mname" id="mict" aria-live="polite">押して話しはじめる</p><p class="note" id="mics"></p>
+<button class="btn sm outline" id="demo">見本の音声で試す</button></div></div></div>
+
+<div class="card"><p class="step"><b>3</b><span class="mname">文字起こし（間違いはここで直せます）</span></p>
+<label class="sr" for="tx">文字起こし</label><textarea class="fld" id="tx" rows="6" placeholder="録音すると、ここに文字が出ます"></textarea>
+<p class="note" id="fixes"></p>
+<button class="btn" id="org" disabled>AIで整理する</button></div>
+</div>
+
+<div class="card" id="out" aria-live="polite"><span class="en">AI の整理結果</span>
+<p class="note">話し終わると、ここに強みの候補が組み上がります。根拠には元の発言だけを出します（AIは人の言葉を作りません）。</p></div>
+</div>
+</div></section></main>
+<div id="foot"></div>
+<script>
+(async () => {
+  const { api, esc, toast } = TB;
+  const $ = (id) => document.getElementById(id);
+  const A = await ADMIN.ready;
+  const me = A.me;
+  let mode = me.is_manager && TB.q('mode') !== 'peer' ? 'manager' : 'peer';
+  let target = null, result = null, rec = null, chunks = [], answering = null;
+  const others = A.members.filter((m) => m.id !== me.id);
+  const pool = mode === 'manager' ? others.filter((m) => me.reports.includes(m.id)) : others;
+  $('kind').textContent = mode === 'manager' ? 'VOICE INPUT ／ MANAGER' : 'VOICE INPUT ／ EVERYONE';
+  $('modebox').innerHTML = `<b>${mode === 'manager' ? '上長画面' : '誰でも画面'}</b>　<span class="note">ログイン中：${esc(me.display)}${me.is_manager ? '（上長）' : ''}。${mode === 'manager' ? '部下について話します。' : '一緒に働く仲間について話します（PMもこちら）。'}</span>
+${me.is_manager ? `<a href="?mode=${mode === 'manager' ? 'peer' : 'manager'}" style="margin-left:12px">${mode === 'manager' ? '誰でも画面を見る →' : '上長画面に戻る →'}</a>` : ''}`;
+  $('whoq').textContent = mode === 'manager' ? 'どの部下について話しますか' : '誰について話しますか';
+  const drawWho = () => {
+    $('who').innerHTML = pool.map((m) => `<button class="chip" data-id="${m.id}" aria-pressed="${target === m.id}">${esc(m.display)}</button>`).join('')
+      + `<button class="chip" data-id="" aria-pressed="${target === null}">AIにおまかせ</button>`;
+  };
+  $('who').addEventListener('click', (e) => { if (e.target.dataset.id === undefined) return; target = e.target.dataset.id || null; drawWho(); });
+  drawWho();
+  $('tx').addEventListener('input', () => { $('org').disabled = !$('tx').value.trim(); });
+
+  const setTranscript = (r, append) => {
+    $('tx').value = append ? `${$('tx').value}\n${r.transcript}` : r.transcript;
+    $('fixes').innerHTML = (r.fixes || []).length ? 'AIが直した表記：' + r.fixes.map((f) => `<s>${esc(f.from)}</s> → <b>${esc(f.to)}</b>`).join('　') : '';
+    $('org').disabled = !$('tx').value.trim();
+  };
+  const sendAudio = async (blob) => {
+    const fd = new FormData();
+    if (blob) fd.append('audio', blob, 'voice.webm'); else fd.append('demo', '1');
+    $('mict').textContent = '文字にしています…';
+    let r = await api('/voice', { method: 'POST', form: fd });
+    while (r.status === 'IN_PROGRESS' || r.status === 'QUEUED') { await new Promise((ok) => setTimeout(ok, 3000)); r = await api('/voice/' + r.id); }
+    if (r.status !== 'COMPLETED') throw new Error('文字起こしに失敗しました。もう一度録音してください');
+    return r;
+  };
+  const afterVoice = async (r) => {
+    if (answering) {
+      const extra = r.demo ? answering.demo : r.transcript;
+      setTranscript({ transcript: `（追加質問「${answering.q}」への回答）${extra}`, fixes: r.fixes }, true);
+      answering = null; await organize();
+    } else {
+      setTranscript(r, false); $('mict').textContent = '録音済み'; $('mics').textContent = '内容を確かめて「AIで整理する」を押してください';
+    }
+  };
+  $('demo').addEventListener('click', async () => { try { await afterVoice(await sendAudio(null)); } catch (e) { toast(e.message); } });
+  $('mic').addEventListener('click', async () => {
+    if (rec && rec.state === 'recording') { rec.stop(); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { toast('このブラウザでは録音できません。「見本の音声で試す」を使ってください'); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      rec = new MediaRecorder(stream); chunks = [];
+      rec.ondataavailable = (e) => chunks.push(e.data);
+      rec.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        $('mic').classList.remove('on'); $('mic').textContent = '録音を始める'; $('mic').setAttribute('aria-pressed', 'false');
+        try { await afterVoice(await sendAudio(new Blob(chunks, { type: rec.mimeType || 'audio/webm' }))); } catch (e) { toast(e.message); }
+      };
+      rec.start(); setTimeout(() => rec.state === 'recording' && rec.stop(), 120000);
+      $('mic').classList.add('on'); $('mic').textContent = '録音を止める'; $('mic').setAttribute('aria-pressed', 'true');
+      $('mict').textContent = answering ? `回答を録音中：${answering.q}` : '録音中・押して止める'; $('mics').textContent = '最大2分。4つの問いを順に話すと整理しやすくなります';
+    } catch (e) { toast('マイクを使えませんでした。「見本の音声で試す」を使ってください'); }
+  });
+
+  const DEMO_ANSWERS = ['次の案件でもひな形として使っています。', '入社時は議事録係でしたが、今は打ち合わせの進行も任せています。'];
+  async function organize() {
+    $('out').innerHTML = '<span class="en">AI の整理結果</span><p>整理しています…</p>';
+    try {
+      result = await api('/organize', { method: 'POST', body: { transcript: $('tx').value, target_id: target } });
+      const tgt = A.members.find((m) => m.id === result.target_id);
+      $('out').innerHTML = `<span class="en">AI の整理結果 ${result.engine === 'bedrock' ? '／ BEDROCK' : result.engine === 'rule' ? '／ ルール' : '／ MOCK'}</span>
+<h2>${tgt ? esc(tgt.display) : '<span class="err">誰の話か分かりませんでした</span>'}</h2>
+<p class="note">話し手：${esc(me.display)}${mode === 'manager' ? '（上長）' : ''}${!tgt ? '　左の「誰について」で選んでから、もう一度整理してください' : ''}</p>
+<h3 style="margin:16px 0 8px">強み</h3>
+<div style="display:flex;flex-direction:column;gap:10px">${result.strengths.map((s, i) => `<label class="sc"><input type="checkbox" checked data-i="${i}">
+<span><b style="color:var(--ink)">${esc(s.category)}</b> <span class="tag">#${esc(s.tag)}</span> <span class="note">確信度 ${s.confidence.toFixed(2)}</span><br>
+<span class="note">根拠：</span>「${esc(s.evidence)}」</span></label>`).join('') || '<p class="note">強みとして拾える具体的な行動と結果が見つかりませんでした。</p>'}</div>
+${result.questions.length ? `<h3 style="margin:16px 0 8px">AIからの追加質問（最大2問）</h3>${result.questions.map((q, i) => `<div class="sc" style="grid-template-columns:1fr auto;align-items:center"><span>${esc(q)}</span><button class="btn sm outline" data-q="${i}">声で答える</button></div>`).join('')}` : ''}
+<p style="margin-top:20px"><button class="btn" id="send"${!tgt || !result.strengths.length ? ' disabled' : ''}>候補として送る</button></p>
+<p class="note">話された本人${tgt ? `（${esc(tgt.display)}）` : ''}が「載せる」を選んで、はじめて図鑑に反映されます。</p>`;
+      $('out').querySelectorAll('[data-q]').forEach((b) => b.addEventListener('click', async () => {
+        const i = Number(b.dataset.q);
+        answering = { q: result.questions[i], demo: /伸び|入社/.test(result.questions[i]) ? DEMO_ANSWERS[1] : DEMO_ANSWERS[0] };
+        if (!me.aws) { try { await afterVoice(await sendAudio(null)); } catch (e) { toast(e.message); } return; }
+        $('mic').click();
+      }));
+      const send = $('send');
+      if (send) send.addEventListener('click', async () => {
+        const picked = [...$('out').querySelectorAll('input[type=checkbox]')].filter((c) => c.checked).map((c) => result.strengths[Number(c.dataset.i)]);
+        if (!picked.length) { toast('送る強みを1つ以上選んでください'); return; }
+        try {
+          const r = await api('/candidates', { method: 'POST', body: { target_id: tgt.id, strengths: picked, mode } });
+          const over = r.created.filter((c) => !c.counted).length;
+          toast(`${tgt.display}さんに候補を${r.created.length}件送りました${over ? `（うち${over}件は今月の上限を超えたため数に入れません）` : ''}`);
+          send.disabled = true;
+        } catch (e) { toast(e.message); }
+      });
+    } catch (e) { $('out').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  }
+  $('org').addEventListener('click', organize);
+})();
+</script>
+</body>
+</html>

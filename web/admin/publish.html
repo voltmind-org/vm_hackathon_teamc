@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../public/css/site.css">
+<script src="config.js"></script>
+<script src="../public/js/mock-data.js"></script>
+<script src="js/mock-admin.js"></script>
+<script src="../public/js/common.js"></script>
+<script src="js/layout.js"></script>
+<title>公開設定 | タレント管理（社内）</title>
+<style>mark{background:#FFE2A8;color:var(--ink);padding:0 3px;border-radius:4px}.fld-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}</style>
+</head>
+<body>
+<div id="nav"></div>
+<main><section><div class="wrap">
+<span class="en">PUBLISH</span><h1>公開設定（マスキング）</h1>
+<p class="lead">案件名・顧客名・氏名はAIが伏せます。プレビューを確かめて、承認したものだけが公開版タレント図鑑に出ます。</p>
+<p><label for="who" class="mname">メンバー</label> <select class="fld" id="who" style="width:auto"></select> <span id="st"></span></p>
+<div class="grid g2" style="align-items:start" id="box"></div>
+</div></section></main>
+<div id="foot"></div>
+<script>
+(async () => {
+  const { api, esc, toast, cat } = TB;
+  const A = await ADMIN.ready;
+  const who = document.getElementById('who');
+  const FIELDS = [['display', 'カード表示名'], ['initials', 'イニシャル（仮）'], ['join', '入社月'], ['role', '役割'], ['scores', '強みスコア（10分類）'], ['timeline', '成長タイムライン（強みスコアも必要）'], ['intro', '紹介文（マスキング後）'], ['voices', '同僚の声（マスキング後）']];
+  who.innerHTML = A.members.map((m) => `<option value="${m.id}">${esc(m.display)}${m.dirty ? '（新しい強みあり）' : ''}</option>`).join('');
+  who.value = TB.q('id') || 'A';
+  let fields = {};
+  const marked = (s) => esc(s).replace(/⟦(.*?)⟧/g, (_, x) => `<mark>${x || '（削除）'}</mark>`);
+  const load = async () => {
+    const d = await api('/publish/' + who.value);
+    fields = Object.assign({}, d.fields);
+    document.getElementById('st').innerHTML = `<span class="tag ${d.status === 'published' && !d.dirty ? 'ok' : 'warn'}">${d.dirty ? '未反映の変更あり' : d.status === 'published' ? '公開中' : '公開前'}</span> <span class="note">${d.published_at ? '最終公開 ' + esc(d.published_at) : ''}</span>`;
+    const m = d.member;
+    document.getElementById('box').innerHTML = `<div class="card"><span class="en">社内の原文 INTERNAL</span>
+<p class="note">本名（社内のみ）</p><p class="mname">${esc(m.real_name)}</p>
+<p class="note">紹介文</p><p>${esc(m.intro)}</p></div>
+<div class="card"><span class="en">公開用プレビュー PUBLIC</span>
+<div style="display:flex;gap:14px;align-items:center;margin:8px 0">${cat('NEKO_' + m.id, 'avatar sm')}<div><p class="mname" id="pv-name"></p><span class="note" id="pv-meta"></span></div></div>
+<p id="pv-intro"></p><div id="pv-voices"></div>
+<p class="note">MASKED ${d.preview.intro.count} ／ 顧客名・案件名・人名</p>
+<h3 style="margin:16px 0 4px">公開する項目</h3>
+${FIELDS.map(([k, l]) => `<label class="fld-row"><span>${l}</span><input type="checkbox" data-k="${k}"${fields[k] ? ' checked' : ''}></label>`).join('')}
+<p style="margin-top:16px"><button class="btn" id="go">公開を承認する</button></p></div>`;
+    const pv = () => {
+      document.getElementById('pv-name').textContent = fields.display ? m.display : `メンバー${m.id}`;
+      document.getElementById('pv-meta').textContent = [fields.initials && m.initials, fields.join && `${m.join} 入社`, fields.role && m.role].filter(Boolean).join(' ／ ');
+      document.getElementById('pv-intro').innerHTML = fields.intro ? marked(d.preview.intro.marked) : '<span class="note">（紹介文は出しません）</span>';
+      document.getElementById('pv-voices').innerHTML = fields.voices ? d.preview.voices.map((v) => `<p style="margin:4px 0;font-size:14px">「${esc(v.text)}」<span class="note">（${esc(v.from_role)}の同僚）</span></p>`).join('') : '';
+    };
+    pv();
+    document.getElementById('box').addEventListener('change', (e) => { if (e.target.dataset.k) { fields[e.target.dataset.k] = e.target.checked; pv(); } });
+    document.getElementById('go').addEventListener('click', async () => {
+      try { await api('/publish/' + who.value, { method: 'POST', body: { fields } }); toast('公開版タレント図鑑に反映しました'); load(); } catch (e) { toast(e.message); }
+    });
+  };
+  who.addEventListener('change', load);
+  load();
+})();
+</script>
+</body>
+</html>

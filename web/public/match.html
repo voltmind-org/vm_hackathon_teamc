@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/site.css">
+<script src="config.js"></script>
+<script src="js/mock-data.js"></script>
+<script src="js/mock.js"></script>
+<script src="js/common.js"></script>
+<script src="js/layout.js"></script>
+<title>あなたに近い先輩診断 | VOLTMIND タレント図鑑</title>
+</head>
+<body>
+<div id="nav"></div>
+<main>
+<section style="padding-bottom:24px"><div class="wrap">
+<span class="en">MATCH</span><h1>あなたに近い先輩診断</h1>
+<p class="lead">やりたいことと今の経験を入れると、近い先輩3人と、その先輩の入社後3か月・半年・1年の歩み方を示します。</p>
+</div></section>
+<section style="padding-top:0"><div class="wrap grid g2" style="align-items:start">
+<form class="card" id="f">
+<label class="lb" for="want">やりたいこと <span class="en">WANT</span></label>
+<textarea class="fld" id="want" rows="4" required>顧客と話しながら、企画や要件を形にする仕事がしたい。AIはまだ触ったことがない。</textarea>
+<span class="lb" id="exp-l">今の経験 <span class="en">NOW</span></span>
+<div role="group" aria-labelledby="exp-l" id="exps" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+<label class="lb" for="years">社会人経験</label>
+<select class="fld" id="years"><option>1〜3年</option><option>3〜5年</option><option>5年以上</option></select>
+<p style="margin-top:20px"><button class="btn" id="run">近い先輩を診断する</button></p>
+<p class="note">入力内容は保存しません。公開されているプロフィールだけと比べます。</p>
+</form>
+<div id="res" aria-live="polite"></div>
+</div></section>
+</main>
+<div id="foot"></div>
+<script>
+(() => {
+  const { api, esc, cat } = TB;
+  const ALL = ['営業・接客', '資料作成', 'Web制作', 'プログラミング', 'データ集計', 'デザイン'];
+  const picked = new Set(['営業・接客', '資料作成']);
+  const ex = document.getElementById('exps');
+  const drawEx = () => { ex.innerHTML = ALL.map((x) => `<button type="button" class="chip" aria-pressed="${picked.has(x)}" data-x="${x}">${x}</button>`).join(''); };
+  ex.addEventListener('click', (e) => { const x = e.target.dataset.x; if (!x) return; picked.has(x) ? picked.delete(x) : picked.add(x); drawEx(); });
+  drawEx();
+  document.getElementById('f').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = document.getElementById('res'), btn = document.getElementById('run');
+    btn.disabled = true; res.innerHTML = '<div class="card">診断しています…</div>';
+    try {
+      const r = await api('/match', { method: 'POST', body: { want: document.getElementById('want').value, exps: [...picked], years: document.getElementById('years').value } });
+      res.innerHTML = `<div class="card"><span class="en">RESULT</span><h2 style="margin-bottom:16px">あなたに近い先輩</h2>
+${r.people.map((p, i) => `<div style="display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)">
+${cat(p.code, 'avatar sm')}<div><b class="code">0${i + 1}</b> <b style="color:var(--ink)">${esc(p.name)}</b> <span class="note">${esc(p.join)} 入社 ／ ${esc(p.role)}</span><p style="margin:4px 0 0;font-size:14px">${esc(p.why)}</p>
+<a href="timeline.html?code=${p.code}" class="go">成長タイムラインを見る →</a></div><b style="font:900 30px var(--en);color:var(--blue)">${p.pct}<small style="font-size:14px">%</small></b></div>`).join('')}
+</div>
+<div class="card" style="margin-top:20px"><span class="en">ROADMAP</span><h3>入社後の歩み方（${esc(r.roadmap.name)}の場合）</h3>
+<ul class="miles" style="margin-top:12px">${r.roadmap.steps.map((s) => `<li><b class="code">M+${s.m}</b><span>${esc(s.text)}</span><span></span></li>`).join('') || '<li><span></span><span>まだ記録がありません</span><span></span></li>'}</ul>
+<p style="margin-top:16px"><a class="btn" href="index.html?who=${encodeURIComponent(r.roadmap.name)}#entry">この先輩と話す（カジュアル面談）</a> <a class="btn outline" href="members.html">ほかのメンバーを見る</a></p></div>`;
+    } catch (err) { res.innerHTML = `<div class="card err">${esc(err.message)}</div>`; }
+    btn.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>

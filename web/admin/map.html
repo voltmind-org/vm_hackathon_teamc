@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../public/css/site.css">
+<script src="config.js"></script>
+<script src="../public/js/mock-data.js"></script>
+<script src="js/mock-admin.js"></script>
+<script src="../public/js/common.js"></script>
+<script src="js/layout.js"></script>
+<title>強みマップ | タレント管理（社内）</title>
+<style>table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{color:var(--ink)}td.c{text-align:center;font:700 16px var(--en)}</style>
+</head>
+<body>
+<div id="nav"></div>
+<main><section><div class="wrap">
+<span class="en">STRENGTH MAP</span><h1>強みマップ</h1>
+<p class="lead">承認済みの強みから、会社全体で足りない強み・余っている強みを判断し、求人の方向性を出します。</p>
+<div class="grid" style="grid-template-columns:2fr 1fr;align-items:start" id="box"><p>読み込み中…</p></div>
+</div></section></main>
+<div id="foot"></div>
+<script>
+(async () => {
+  const { api, esc } = TB;
+  await ADMIN.ready;
+  try {
+    const d = await api('/map');
+    const tag = (s) => `<span class="tag ${s === '不足' ? 'ng' : s === '余剰' ? 'warn' : 'ok'}">${s}</span>`;
+    document.getElementById('box').innerHTML = `<div class="card" style="overflow-x:auto"><span class="en">DISTRIBUTION</span><h3>強みを持つ人数（${d.total}名中）チーム × 強み</h3>
+<table><thead><tr><th>強み</th>${d.depts.map((x) => `<th style="text-align:center">${esc(x)}</th>`).join('')}<th style="width:30%">全体</th><th></th></tr></thead><tbody>
+${d.rows.map((r) => `<tr><th>${esc(r.category)}</th>${d.depts.map((x) => `<td class="c" style="background:rgba(44,87,200,${Math.min(.5, (r.by_dept[x] || 0) * .12)})">${r.by_dept[x] || '·'}</td>`).join('')}
+<td><div class="sline"><span class="note" title="${esc(r.members.join('、'))}">${r.members.length ? esc(r.members.slice(0, 3).join('、')) + (r.members.length > 3 ? ' ほか' : '') : '—'}</span><b>${r.n}</b></div><div class="bar"><i style="width:${Math.round(r.n / d.total * 100)}%"></i></div></td><td>${tag(r.state)}</td></tr>`).join('')}
+</tbody></table><p class="note">強みスコア${d.threshold}pt以上を「強みを持つ」として数えています（2名以下＝不足、7名以上＝余剰）。人数はデモ用のダミーです。</p></div>
+<div class="card"><span class="en">AI PROPOSAL</span><h3 style="margin-bottom:12px">採用の方向性</h3>
+${d.proposals.map((p) => `<div style="padding:12px 0;border-top:1px solid var(--line)">${tag(p.kind)} <b style="color:var(--ink)">${esc(p.category)}</b><p style="margin:6px 0 0;font-size:14px">${esc(p.text)}</p></div>`).join('') || '<p>偏りはありません。</p>'}
+<p class="note">求人票に「今いない分野」として載せる候補です。</p></div>`;
+  } catch (e) { document.getElementById('box').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+})();
+</script>
+</body>
+</html>
