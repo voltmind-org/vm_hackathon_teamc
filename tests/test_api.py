@@ -102,3 +102,18 @@ def test_match_and_site(client):
     r = client.post("/api/match", json={"want": "顧客と話しながら要件を形にしたい", "exps": ["資料作成"]}).json()
     assert len(r["people"]) == 3 and r["roadmap"]["name"]
     assert client.get("/api/site").json()["members"] == 19
+
+
+def test_public_voice_demo_without_aws(client):
+    r = client.post("/api/voice", data={"field": "before"}).json()
+    assert r["status"] == "COMPLETED" and "営業事務" in r["transcript"]
+    # AWS を使わないときは、ジョブを問い合わせる口は開かない
+    assert client.get("/api/voice/vm-pub-abc").status_code == 404
+
+
+def test_ladder_matches_member_book_teams(client):
+    ladder = client.get("/api/ladder").json()
+    assert list(ladder) == ["営業チーム", "FDEチーム", "案件管理チーム", "広報・マーケティングチーム", "管理チーム（総務など）"]
+    for rungs in ladder.values():
+        assert [r["from"] for r in rungs] == [0, 3, 6, 12, 18]
+        assert all(r["title"] and r["skills"] for r in rungs)

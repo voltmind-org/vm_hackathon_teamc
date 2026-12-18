@@ -41,9 +41,11 @@ pytest -q
 
 | サービス | 操作 | 対象 |
 | --- | --- | --- |
-| S3 | `s3:GetObject` `s3:PutObject` | `vm-hackathon-teamc-talent-1218/raw/voice/*`、`transcripts/*`、`app-state/*` |
-| Transcribe | `transcribe:StartTranscriptionJob` `transcribe:GetTranscriptionJob` | `*` |
+| S3 | `s3:GetObject` `s3:PutObject` `s3:DeleteObject` | `vm-hackathon-teamc-talent-1218/raw/voice/*`、`transcripts/*`、`app-state/*` |
+| Transcribe | `transcribe:StartTranscriptionJob` `transcribe:GetTranscriptionJob` `transcribe:DeleteTranscriptionJob` | `*` |
 | Bedrock | `bedrock:InvokeModel` | `jp.anthropic.claude-sonnet-4-6`、`jp.anthropic.claude-haiku-4-5-20251001-v1:0`（推論プロファイルと、その先の各リージョンの基盤モデル）、`amazon.titan-embed-text-v2:0` |
+
+`s3:DeleteObject` と `transcribe:DeleteTranscriptionJob` は、公開ページ（近い先輩診断）の「声で入力する」で使います。文字にしたらすぐ音声と結果を消すためです。権限がなくても入力はできますが、音声が S3 に残ります。
 
 Transcribe が文字起こし結果を S3 の `transcripts/` に書けるよう、バケットポリシーで許可が要る場合があります。
 

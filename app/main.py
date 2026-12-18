@@ -84,6 +84,40 @@ def api_match(payload: dict = Body(...)):
     return logic.match(store.state, want, exps, str(payload.get("years", ""))[:20])
 
 
+# 近い先輩診断の音声入力。文字にしたら音声も文字起こしも消す（入力内容は保存しない）
+PUBLIC_VOICE_DEMO = {
+    "before": "営業事務を3年やっていました。お客さんからの問い合わせ対応と、見積もりや提案資料の作成が中心です。AIはまだ触ったことがありません。",
+    "want": "お客さんと話しながら、企画や要件を形にする仕事がしたいです。AIを使って提案できるようになりたいです。",
+}
+_PUB_PREFIX = "vm-pub"
+
+
+@app.post("/api/voice")
+async def public_voice(audio: UploadFile | None = File(None), field: str = Form("want"), demo: str = Form("0")):
+    if demo == "1" or not config.USE_AWS or audio is None:
+        return {"id": "demo", "status": "COMPLETED", "transcript": PUBLIC_VOICE_DEMO.get(field, PUBLIC_VOICE_DEMO["want"]), "demo": True}
+    data = await audio.read()
+    if len(data) > 5 * 1024 * 1024:
+        raise HTTPException(413, "録音が長すぎます（最大1分）")
+    from .aws import start_transcribe
+    ext = (audio.filename or "voice.webm").rsplit(".", 1)[-1].lower()
+    return {"id": start_transcribe(data, ext, prefix=_PUB_PREFIX), "status": "IN_PROGRESS"}
+
+
+@app.get("/api/voice/{job}")
+def public_voice_status(job: str):
+    if not config.USE_AWS or not job.startswith(_PUB_PREFIX + "-") or len(job) > 40:
+        raise HTTPException(404, "文字起こしのジョブがありません")
+    from .aws import delete_voice, get_transcribe
+    try:
+        status, text = get_transcribe(job)
+    except Exception as e:  # noqa: BLE001 - 存在しないジョブなど
+        raise HTTPException(404, "文字起こしのジョブがありません") from e
+    if status in ("COMPLETED", "FAILED"):
+        delete_voice(job)
+    return {"id": job, "status": status, "transcript": text[:1000]}
+
+
 # ================================================================= 社内側 API
 @app.get("/admin/config.js")
 def admin_config():
