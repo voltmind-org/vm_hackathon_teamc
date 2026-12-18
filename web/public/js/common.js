@@ -2,6 +2,8 @@
  * 画面のデータは必ず api() を通して取る。window.API_BASE が空なら MOCK（mock.js）、URL が入っていれば fetch。
  */
 (function () {
+  /* メンバーのイラスト画像の置き場所（公開側・社内側どちらから読んでも同じ場所を指す） */
+  const IMG_BASE = new URL('../img/members/', document.currentScript ? document.currentScript.src : location.href).href;
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   async function api(path, opts = {}) {
@@ -22,6 +24,10 @@
   /* キャラクターイラスト（ネコ）。メンバーごとに色と模様を変える。顔写真は使わない */
   const PAL = [['#3EEBC2', '#0C235E'], ['#00B4FF', '#0C235E'], ['#2C57C8', '#fff'], ['#8F8CF4', '#fff'], ['#8FC8F5', '#0C235E'], ['#B7B3FF', '#0C235E']];
   function cat(code, cls = 'avatar') {
+    const id = String(code || '').slice(-1);
+    if (/^[A-R]$/.test(id)) {
+      return `<img class="${cls}" src="${IMG_BASE}${id}.webp" alt="${esc(code)}のキャラクターイラスト" loading="lazy" width="360" height="360">`;
+    }
     const k = (code || 'X').charCodeAt(code.length - 1) || 0;
     const [bg, fg] = PAL[k % PAL.length];
     const fur = ['#FFE7C7', '#F4F4F4', '#D9B38C', '#9A9A9A', '#F7D27A', '#4A4A4A'][k % 6];
