@@ -10,6 +10,6 @@
 </div></header>`;
     const f = document.getElementById('foot');
     if (f) f.outerHTML = `<footer><div class="wrap grid g2"><div><p class="foot-ttl">応募の前に、<br>近い先輩に会いに行こう。</p><b>VOLTMIND</b><p>生成AI SI ／ 大阪・東京</p></div>
-<div><p>人物はすべてキャラクターで表し、案件名・顧客名・氏名は伏せています。強みのスコアは人事評価には使いません。</p><p>人物・数値はデモ用のダミーです。© VOLTMIND Inc.</p></div></div><span class="foot-ghost" aria-hidden="true">VOLTMIND</span></footer>`;
+<div><p>人物はすべてキャラクターで表し、案件名・顧客名・氏名は伏せています。</p><p>人物・数値はデモ用のダミーです。© VOLTMIND Inc.</p></div></div><span class="foot-ghost" aria-hidden="true">VOLTMIND</span></footer>`;
   });
 })();

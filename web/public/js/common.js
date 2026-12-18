@@ -26,7 +26,7 @@
   function cat(code, cls = 'avatar') {
     const id = String(code || '').slice(-1);
     if (/^[A-R]$/.test(id)) {
-      return `<img class="${cls}" src="${IMG_BASE}${id}.webp" alt="${esc(code)}のキャラクターイラスト" loading="lazy" width="360" height="360">`;
+      return `<img class="${cls}" src="${IMG_BASE}${id}.webp" alt="${esc(code)}のキャラクターイラスト" width="360" height="360">`;
     }
     const k = (code || 'X').charCodeAt(code.length - 1) || 0;
     const [bg, fg] = PAL[k % PAL.length];
@@ -48,6 +48,30 @@
 </svg>`;
   }
 
+
+  /* モック（公開側 P2〜P4）と同じ見せ方：5チーム・チームごとの主力5つ・Lv1〜5・掛け算の力 */
+  const TEAMS = ['営業チーム', 'FDEチーム', '案件管理チーム', '広報・マーケティングチーム', '管理チーム（総務など）'];
+  const TEAM_OF = { A: '営業チーム', B: '案件管理チーム', C: 'FDEチーム', D: 'FDEチーム', E: '広報・マーケティングチーム', F: '営業チーム', G: 'FDEチーム', H: 'FDEチーム', I: '広報・マーケティングチーム', J: 'FDEチーム', K: '案件管理チーム', L: '管理チーム（総務など）', M: 'FDEチーム', N: 'FDEチーム', O: 'FDEチーム', P: '営業チーム', Q: '案件管理チーム', R: 'FDEチーム' };
+  const SKILLS = { '営業チーム': ['顧客の本音を引き出す', '提案を組み立てる', '案件を前に進める', 'AIを提案に活かす', '伝わる資料をつくる'], 'FDEチーム': ['ヒアリングから要件を固める', 'AIで仕組みをつくる', '動くものにして届ける', '顧客と直接やりとりする', '仲間を助ける・教える'], '案件管理チーム': ['案件全体を見渡す', 'リスクを先回りする', '人と予算を整える', '決める場をつくる', '数字で説明する'], '広報・マーケティングチーム': ['伝わる言葉にする', '数字から打ち手を出す', '社内の事例を掘り起こす', 'SNS・記事で届ける', 'AIで制作を速める'], '管理チーム（総務など）': ['社内の困りごとを拾う', '制度・ルールを整える', '数字と契約を正確に回す', '採用・入社を支える', 'AIで事務を効率化する'] };
+  const EXTRA = { A: '要件定義力 Lv4・データ分析 Lv3', D: '発信・ライティング Lv2', E: 'データ分析 Lv3', G: 'フロント開発 Lv3', K: 'AI活用 Lv3', L: 'AI活用 Lv2', P: '要件定義力 Lv2', Q: 'AI活用 Lv3' };
+  const LV_NAMES = ['先輩の横で見る', '一部を任される', '小さな案件を1人で', '進行役として回す', '教える側に回る'];
+  const lv = (v) => Math.max(1, Math.min(5, Math.ceil((Number(v) || 0) / 20)));
+  /* メンバー1人をモックの見せ方に変える。強みスコア（10分類）の上位から、チームの主力5つの Lv を出す */
+  function view(m) {
+    const id = String(m.code || '').slice(-1);
+    const i = Math.max(0, 'ABCDEFGHIJKLMNOPQR'.indexOf(id));
+    const team = TEAM_OF[id] || 'FDEチーム';
+    const sk = SKILLS[team];
+    const top = (m.top || []).slice(0, 3).map((s, j) => ({ label: sk[(i + j) % 5], v: lv(s.v), cat: s.label })).sort((a, b) => b.v - a.v);
+    return { id, team, skills: sk, top, extra: EXTRA[id] || '' };
+  }
+  /* 主力5つの Lv を、10分類のスコア（入社時と表示中の月）から出す。上位5分類をチームの5つに順に当てる */
+  function mainLevels(m, scores, base) {
+    const v = view(m), i = Math.max(0, 'ABCDEFGHIJKLMNOPQR'.indexOf(v.id));
+    const order = Object.keys(m.scores || scores).sort((a, b) => (m.scores[b] - m.scores[a]));
+    return v.skills.map((_, k) => ({ label: v.skills[(i + k) % 5], cat: order[k], now: lv(scores[order[k]]), was: lv(base[order[k]]) })).sort((a, b) => b.now - a.now);
+  }
+
   function toast(msg) {
     const t = document.createElement('div');
     t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg;
@@ -64,6 +88,6 @@
 
   const q = (name) => new URLSearchParams(location.search).get(name);
 
-  window.TB = { api, esc, cat, toast, mockBadge, q };
+  window.TB = { api, esc, cat, toast, mockBadge, q, view, mainLevels, lv, TEAMS, SKILLS, LV_NAMES };
   document.addEventListener('DOMContentLoaded', mockBadge);
 })();

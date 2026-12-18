@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/york.css">
 <script src="config.js"></script>
 <script src="js/mock-data.js"></script>
 <script src="js/mock.js"></script>
@@ -14,14 +15,7 @@
 <body>
 <div id="nav"></div>
 <main>
-<section class="hero"><div class="wrap">
-<p class="en">RECRUIT 2027 ／ 生成AI SI ／ 大阪・東京</p>
-<h1>荒削りでも、<br>裁量は<em>大きく</em>、<br>成長も大きい。</h1>
-<p class="lead">AI未経験で入社して、半年で要件定義を任されたメンバーがいます。どんな人が、どんな強みを持ち、入社後どう伸びたのか。応募の前に、自分の目で確かめてください。</p>
-<div class="acts"><a class="btn" href="members.html">こんなメンバーが働いています</a><a class="btn outline" href="match.html">近い先輩を診断する</a></div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
+<section><div class="wrap">
 <div class="head"><span class="en">OVERVIEW</span><h2>数字で見るメンバー</h2></div>
 <div class="grid g4" id="nums" aria-live="polite"></div>
 <p class="note" id="numnote"></p>
@@ -78,7 +72,7 @@
     document.getElementById('numnote').textContent = site.note;
     const pick = [...members].sort(() => Math.random() - .5).slice(0, 10);
     const card = (m) => `<a class="mcard" href="timeline.html?code=${m.code}">${cat(m.code)}<p class="mname">${esc(m.name)}</p>
-<span class="note">${esc(m.join)} 入社 ／ ${esc(m.dept)}</span><span style="font-size:14px">${esc(m.intro)}</span></a>`;
+<span class="note">${esc(m.join)} 入社 ／ ${esc(TB.view(m).team)}</span><span style="font-size:14px">${esc(m.intro)}</span></a>`;
     document.getElementById('flow').innerHTML = pick.concat(pick).map(card).join('');
     const jobs = Object.keys(ladder);
     const COLORS = [['#9AF7E0,#3EEBC2', '#0C235E'], ['#5FD3FF,#00B4FF', '#0C235E'], ['#1E5BFF,#2C57C8', '#fff'], ['#2C57C8,#6E5BE8', '#fff'], ['#B7B3FF,#5B4FD8', '#fff']];
