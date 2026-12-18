@@ -44,7 +44,6 @@
 </div>
 <div class="card" style="margin-top:20px"><span class="en">MILESTONES</span><h3 style="margin-bottom:12px">入社してからの出来事（3か月ごと）</h3><ul class="miles" id="miles"></ul></div>
 <p class="note">スコアは振り返り・同僚の声から算出（話す量や熱量では増えないよう補正）。デモ用のダミーデータです。</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" id="talk2" href="index.html#entry">この先輩と話したい（カジュアル面談）</a><a class="btn outline" href="members.html">ほかのメンバーを見る</a></div>
 </div></section>
 </main>
 <div id="foot"></div>
@@ -60,7 +59,7 @@
     const V = TB.view(m); $('meta').textContent = `${V.team} ／ ${m.join} 入社`;
     $('name').textContent = m.name;
     $('intro').textContent = m.intro;
-    ['talk1', 'talk2'].forEach((id) => { $(id).href = `index.html?who=${encodeURIComponent(m.name)}#entry`; });
+    $('talk1').href = `index.html?who=${encodeURIComponent(m.name)}#entry`;
     $('voice').innerHTML = m.voices.length ? `<span class="en">VOICES</span>${m.voices.slice(-3).map((v) => `<p style="margin:8px 0">「${esc(v.text)}」<br><span class="note">${esc(v.from_role)}の同僚より</span></p>`).join('')}`
       : `<span class="en">主力（上位3つ）</span>${V.top.map((s) => `<p class="sline" style="margin:6px 0"><span>${esc(s.label)}</span><b>Lv${s.v}</b></p>`).join('')}`;
     if (!m.timeline) { $('tl').innerHTML = '<div class="wrap"><div class="card">成長タイムラインは公開されていません。</div></div>'; return; }
@@ -70,6 +69,7 @@
     $('seek').max = T; $('s0').textContent = `${m.join} JOIN`;
     $('lvh').textContent = `主力：${V.team}に求められる5つの力`;
     const draw = (t) => {
+      $('seek').style.setProperty('--p', `${(t / T) * 100}%`);
       const k = 1 - Math.pow(1 - t / T, 1.6);
       const now = {}, base = {};
       C.forEach(([c, a, b]) => { now[c] = Math.round(a + (b - a) * k); base[c] = a; });
