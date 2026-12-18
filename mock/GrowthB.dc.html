@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>GROWTH 案B 上っていく道と大きくなる丸</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hackathon/components/bundle.css">
+<link rel="stylesheet" href="theme/york.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Roboto:wght@300;400;700;900&display=swap">
+<style>
+body{margin:0}
+.gb-dot{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:50%;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.gb-dot:hover{transform:scale(1.08) rotate(-4deg)}
+.gb-road{stroke-dasharray:14 0}
+@media (prefers-reduced-motion: reduce){.gb-dot{transition:none}}
+</style>
+</helmet>
+<div style="width: 1440px; height: 1000px; box-sizing: border-box; position: relative; overflow: hidden; background: url(theme/confetti.svg) right top/720px auto, radial-gradient(55% 60% at 90% 10%, rgba(143,140,244,.55), transparent 70%), radial-gradient(50% 50% at 0% 100%, rgba(0,180,255,.45), transparent 70%), linear-gradient(135deg,#0C235E 0%,#173876 55%,#2C57C8 100%); font-family: 'Noto Sans JP', sans-serif; color: #fff">
+<div style="position: absolute; left: 120px; top: 88px; max-width: 640px">
+<p style="margin: 0; font: 400 76px/1 'Roboto', sans-serif; color: #8FC8F5">GROWTH</p>
+<h2 style="margin: 16px 0 0; font: 900 56px/1.25 'Noto Sans JP', sans-serif">小さく入って、<br>大きく育つ。</h2>
+<p style="margin: 18px 0 0; font: 700 20px/1.8 'Noto Sans JP', sans-serif; color: #C9D8FA">丸の大きさは、任される範囲の広さ。入社から1年半の代表的な歩み方です。</p>
+</div>
+<svg width="1440" height="1000" viewBox="0 0 1440 1000" style="position: absolute; inset: 0" aria-hidden="true">
+<defs><linearGradient id="gbRoad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3EEBC2"/><stop offset=".5" stop-color="#00B4FF"/><stop offset="1" stop-color="#8F8CF4"/></linearGradient></defs>
+<path d="M80 930 C 260 900, 300 760, 420 760 S 600 820, 700 660 S 860 420, 1000 470 S 1220 300, 1330 200" fill="none" stroke="url(#gbRoad)" stroke-width="40" stroke-linecap="round" opacity=".9"/>
+<path d="M80 930 C 260 900, 300 760, 420 760 S 600 820, 700 660 S 860 420, 1000 470 S 1220 300, 1330 200" fill="none" stroke="#0C235E" stroke-width="3" stroke-dasharray="2 18" stroke-linecap="round"/>
+</svg>
+<div class="gb-dot" style="left: 150px; top: 760px; width: 150px; height: 150px; background: radial-gradient(circle at 30% 25%, #B5FFEC, #3EEBC2 55%, #12937A); color: #0C235E">
+<span style="font: 900 44px/1 'Roboto', sans-serif">0M</span><b style="font: 900 15px/1.4 'Noto Sans JP', sans-serif">入社</b>
+</div>
+<div class="gb-dot" style="left: 360px; top: 600px; width: 190px; height: 190px; background: radial-gradient(circle at 30% 25%, #A8E6FF, #00B4FF 55%, #0A6FC2); color: #0C235E">
+<span style="font: 900 54px/1 'Roboto', sans-serif">3M</span><b style="font: 900 17px/1.4 'Noto Sans JP', sans-serif">1人で案件へ</b>
+</div>
+<div class="gb-dot" style="left: 590px; top: 480px; width: 230px; height: 230px; background: radial-gradient(circle at 30% 25%, #FFFFFF, #E4ECFF 60%, #B8C9F2); color: #0C235E">
+<span style="font: 900 64px/1 'Roboto', sans-serif">6M</span><b style="font: 900 19px/1.4 'Noto Sans JP', sans-serif">新しい強み</b>
+</div>
+<div class="gb-dot" style="left: 860px; top: 300px; width: 270px; height: 270px; background: radial-gradient(circle at 30% 25%, #6E8BFF, #2C57C8 55%, #182F8A); box-shadow: inset 0 0 0 4px rgba(143,200,245,.8), 0 0 60px rgba(44,87,200,.6)">
+<span style="font: 900 76px/1 'Roboto', sans-serif">12M</span><b style="font: 900 21px/1.4 'Noto Sans JP', sans-serif">進行役を任される</b>
+</div>
+<div class="gb-dot" style="left: 1120px; top: 40px; width: 300px; height: 300px; background: radial-gradient(circle at 30% 25%, #E2E0FF, #8F8CF4 50%, #5B4FD8); color: #0C235E; box-shadow: 0 0 80px rgba(143,140,244,.7)">
+<span style="font: 900 92px/1 'Roboto', sans-serif">18M</span><b style="font: 900 23px/1.4 'Noto Sans JP', sans-serif">教える側へ</b>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,41 +1,46 @@
 # タレント図鑑（VOLTMIND 社内ハッカソン チームC）
 
-メンバーの強みを見える化する社内サイト「タレント図鑑」のリポジトリです。
-今はチームCの会議で作った要件定義書とモックの写しを置いています（2026-12-18 時点）。
+応募前の求職者に「どんな人がいて、入社後どう成長できるか」を見せる、公開版タレント図鑑と、その裏側の社内タレント管理の仕組みです。
+メンバー：長富元気、川中礼央、山本千鶴（第三回 VOLTMIND 社内ハッカソン、2026-12-18）
 
-## 元の資料
+## 最新の資料
 
-- 会議（Claude Meetings）: https://claude.ai/meetings/Lrk9CSoEYgfzAwqJ6A2PQF
-- 要件定義書: https://claude.ai/artifact/MiMkp2agDyi6zMgGaBTnnT
-- モック: https://claude.ai/artifact/K3fSpDenwGqcUNotd6eVsE
+- 要件の要点：[`docs/requirements.md`](docs/requirements.md)
+  - 正は Claude プロジェクト「ハッカソン チームC」の「タレント図鑑 AWS構成案」
+- モック（Claude デザイン）：https://claude.ai/artifact/HKvrrrEuqwHYnguKdPqxa7
+- 公開先（AWS）：https://drg4nhvl0cfvo.cloudfront.net （公開画面 `/`、入力画面 `/admin/`）
 
-このリポジトリのファイルは上の資料の 2026-12-18 時点の写しです。最新は元の資料を見てください。
-
-## 中身
+## フォルダ
 
 | パス | 内容 |
 | --- | --- |
-| `docs/requirements.md` | 要件定義書を Markdown にしたもの |
-| `mock/*.dc.html` | モック 9 画面 |
-| `mock/canvas.json` | モックの画面構成（ページ・並び順） |
+| `docs/requirements.md` | 要件の要点（2026-12-18 14:50 時点） |
+| `mock/` | モックの写し（2026-12-18 14:50 時点）。`*.dc.html` が画面、`canvas.json` がページ構成 |
+| `mock/theme/york.css` | 採用サイト風テーマ（VOLTMIND の青・水色・ミント・紫） |
+| `archive/2026-12-18-am/` | 午前の要件定義書とモック（9画面）。参考用 |
 
-## モックの画面一覧
+## モックの画面
 
-| ファイル | 画面 |
-| --- | --- |
-| `mock/Landing.dc.html` | 入口（①／② の切替） |
-| `mock/Main.dc.html` | ①-1 会社イメージ |
-| `mock/Members.dc.html` | ①-2 メンバー図鑑 |
-| `mock/Detail.dc.html` | ①-3 成長タイムライン |
-| `mock/Ranking.dc.html` | ①-4 ランキング推移 |
-| `mock/Match.dc.html` | ①-5 面談支援 |
-| `mock/Gap.dc.html` | ②-1 強み・不足マップ |
-| `mock/Assign.dc.html` | ②-2 アサイン相性 |
-| `mock/PeerTag.dc.html` | ②-3 ピアタグ承認 |
+| ページ | ファイル | 画面 |
+| --- | --- | --- |
+| 公開側 | `Main.dc.html`（`MainVolt` / `MainMind` / `MainRun` / `MainRobot` はTOPの別案） | TOP |
+| 公開側 | `Members.dc.html` | メンバー図鑑 |
+| 公開側 | `Timeline.dc.html` | 成長タイムライン |
+| 公開側 | `Match.dc.html` | 近い先輩診断 |
+| 公開側 | `Ranking.dc.html` | ランキング推移（非表示に決定） |
+| 社内側 | `InHub.dc.html` / `InHubAll.dc.html` | 入力ハブ（上長画面／誰でも画面） |
+| 社内側 | `InApprove.dc.html` | AI 候補の承認（載せる／載せない） |
+| 社内側 | `InGap.dc.html` | 強みマップと採用提案 |
+| 社内側 | `InPublish.dc.html` | 公開設定・マスキング |
+| 採用サイト風テーマ案 | `YMain` / `YMembers` / `YTimeline` / `YMatch` | 公開側4画面にテーマを当てた複製。TOPのGROWTHはキャリアラダー |
+| 採用サイト風テーマ案 | `ContentsA〜C` / `GrowthA〜C` | CONTENTS・GROWTH の見せ方の案 |
 
-① は採用面談用ショーケース（社外向け・マスキング済み）、② は社内タレントマネジメント（社内限定）です。
+`.dc.html` は Claude のデザインキャンバス用の形式です。ブラウザで直接開いても完全には表示されません。見た目は上のモックのリンクで確認してください。
 
-## 注意
+## 守ること
 
-- `.dc.html` は Claude のデザイン形式のファイルで、`support.js` を読み込む前提です。`support.js` はこのリポジトリに含まれていないため、ブラウザで直接開いても正しく表示されません。見た目は上のモックのリンクで確認してください。
-- 画面に出てくる人名・案件名はすべてサンプルです。
+- 使うクラウドは AWS だけ（東京リージョン）。AI は Amazon Bedrock だけ
+- AWS には SSO で入る。アクセスキーは発行もコミットもしない
+- `.env`・認証情報・音声ファイルはコミットしない（`.gitignore` で除外済み）
+- データはすべてダミー。本番の個人情報・機密データは入れない
+- このリポジトリは Private のまま

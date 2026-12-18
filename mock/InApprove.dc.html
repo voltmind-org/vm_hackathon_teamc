@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>社内 AI候補の承認</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hackathon/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@300;600;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#2C57C8}a:hover{color:#0C235E}
+</style>
+</helmet>
+<div class="hk-body" style="zoom: .8">
+
+<header class="hk-nav">
+<div class="hk-nav-in">
+<a class="hk-brand" href="InHub.dc.html"><img src="ds/voltmind/assets/logos/voltmind-white.svg" alt="VOLTMIND"><span>タレント管理（社内）</span></a>
+<ul class="hk-menu">
+<li><a href="InHub.dc.html">入力ハブ</a></li>
+<li><a href="InApprove.dc.html" aria-current="page">AI候補の承認</a></li>
+<li><a href="InGap.dc.html">強みマップ</a></li>
+<li><a href="InPublish.dc.html">公開設定</a></li>
+</ul>
+</div>
+</header>
+
+<section class="hk-sec hk-wrap" style="padding-top: 56px">
+<div class="hk-sec-head"><span class="hk-sec-en">REVIEW</span><h1 class="hk-sec-ttl">AI候補の承認</h1><p class="hk-sec-lead">AIの抽出結果は「候補」です。話された本人が「載せる」を選んだものだけが、強みに反映されます。</p></div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 20px">
+<h2 class="hk-sub-h" style="margin: 0">あなたに届いた候補 <small>CANDIDATES</small></h2>
+<span class="hk-pill">載せる {{approved}} ／ 載せない {{rejected}} ／ 未処理 {{pending}}</span>
+<p style="flex: 1 1 100%; margin: 0; font-size: 17px; color: var(--hk-sub)">本番では、ログインした本人に自分の候補だけが出ます。（デモは全員分を並べています）同じ話し手から同じ人へは、月3件まで数えます。</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(560px, 100%), 1fr)); gap: 20px">
+<sc-for list="{{cands}}" as="c" hint-placeholder-count="4">
+<article class="hk-card" style="display: flex; flex-direction: column; gap: 14px; border: {{c.border}}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<span class="hk-cat"><i>{{c.id}}</i>{{c.cat}}</span>
+<b style="font: 900 20px var(--hk-jp); color: var(--hk-ink); margin-bottom: 8px">{{c.member}}</b>
+<span class="{{c.stCls}}" style="margin: 0 0 8px auto">{{c.status}}</span>
+</div>
+<blockquote style="margin: 0; padding: 14px 18px; border-radius: 12px; background: var(--hk-bg-soft); font-size: 18px; line-height: 1.8; color: var(--hk-text-2)">{{c.ev}}</blockquote>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font: 600 14px var(--hk-mono); letter-spacing: .08em; color: var(--hk-sub)">
+<span>話し手 {{c.by}}</span><span>確信度 {{c.conf}}</span>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="hk-btn hk-btn-sm hk-btn-success" onClick="{{c.ok}}">載せる</button>
+<button class="hk-btn hk-btn-sm hk-btn-outline" onClick="{{c.ng}}">載せない</button>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1150}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { st: {} }; }
+renderVals() {
+const C = [
+['C-01','企画・要件定義','ネコ社員A','要望がばらばらだった最初の2回で、論点を表にまとめて次回までに共有してくれた。','ネコ社員B','.91'],
+['C-02','バックエンド・インフラ','ネコ社員D','検証環境が落ちたとき、夜のうちに直してくれていた。いちばん助けられた。','ネコ社員G','.88'],
+['C-03','ファシリテーション・論点整理','ネコ社員A','打ち合わせが脱線しかけたとき、決めることを3つに絞って戻してくれた。','ネコ社員G','.84'],
+['C-04','PM・推進力','ネコ社員B','Bさんが進めてくれたから、今月も案件が回った。（同じ話し手から今月4件目 → 数に入れません）','ネコ社員E','.52']
+];
+const st = this.state.st;
+const set = (id, v) => this.setState({ st: Object.assign({}, st, { [id]: v }) });
+const label = { ok: '載せる', ng: '載せない' };
+const cls = { ok: 'hk-tag hk-tag-supporter', ng: 'hk-tag hk-tag-judge' };
+const cands = C.map(([id, cat, member, ev, by, conf]) => ({
+id, cat, member, ev, by, conf,
+status: st[id] ? label[st[id]] : '未処理',
+stCls: st[id] ? cls[st[id]] : 'hk-tag hk-tag-participant',
+border: st[id] === 'ok' ? '2px solid #12825A' : '1px solid #E3EAF5',
+ok: () => set(id, 'ok'), ng: () => set(id, 'ng')
+}));
+const vals = Object.values(st);
+return {
+cands,
+approved: vals.filter((v) => v === 'ok').length,
+rejected: vals.filter((v) => v === 'ng').length,
+pending: C.length - vals.length
+};
+}
+}
+</script>
+</body>
+</html>

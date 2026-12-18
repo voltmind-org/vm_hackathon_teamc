@@ -2,69 +2,153 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>トップ（社外向け）</title>
+<title>採用特設サイト TOP</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="ds/hackathon/components/bundle.css">
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@300;600;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap">
 <style>
-body{margin:0;font-family:'M PLUS 1p',system-ui,sans-serif;background:#0f1222;color:#f4f2ff}
-a{color:#ffd36b}a:hover{color:#fff}
+body{margin:0}
+a{color:#2C57C8}a:hover{color:#0C235E}
 </style>
 </helmet>
-<div style="min-height: 960px; background: #0f1222; color: #f4f2ff; font-family: 'M PLUS 1p', system-ui, sans-serif">
-<header style="max-width: 1200px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<div style="font-weight: 800; font-size: 22px; letter-spacing: 0.04em">VOLTMIND <span style="font-weight: 400; font-size: 15px; color: #c9c5e8">タレント図鑑</span></div>
-<nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px">
-<a href="Landing.dc.html">入口</a><a href="Members.dc.html">メンバー図鑑</a><a href="Detail.dc.html">成長タイムライン</a><a href="Ranking.dc.html">ランキング</a><a href="Match.dc.html">面談支援</a>
-</nav>
+<div class="hk-body" style="zoom: .8">
+
+<header class="hk-nav">
+<div class="hk-nav-in">
+<a class="hk-brand" href="Main.dc.html"><img src="ds/voltmind/assets/logos/voltmind-white.svg" alt="VOLTMIND"><span>RECRUIT</span></a>
+<ul class="hk-menu">
+<li><a href="#members">メンバー</a></li>
+<li><a href="#growth">入社後の成長</a></li>
+<li><a href="Match.dc.html">近い先輩診断</a></li>
+<li><a href="#entry">エントリー</a></li>
+</ul>
+</div>
 </header>
-<section style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 48px; display: flex; flex-direction: column; gap: 24px">
-<div style="font-size: 14px; color: #ffd36b; font-weight: 700">採用サイト</div>
-<h1 style="margin: 0; font-size: clamp(36px, 5vw, 64px); line-height: 1.2; font-weight: 800">荒削りでも、<br>一人ひとりの裁量が大きく、<br>成長も大きい。</h1>
-<p style="margin: 0; max-width: 640px; font-size: 18px; line-height: 1.8; color: #c9c5e8">完成された会社ではありません。だからこそ、入社した日から自分で決めて動ける。メンバーがどう伸びてきたかを、図鑑でのぞいてみてください。</p>
+
+<section class="hk-wrap hk-hero" style="padding-bottom: 72px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 56px">
+<span class="hk-pill hk-dark">RECRUIT 2027</span>
+<span class="hk-pill">生成AI SI ／ 大阪・東京</span>
+</div>
+<h1 class="hk-hero-ttl">
+<span class="hk-l">荒削りでも、</span>
+<span class="hk-l">裁量は<mark><span>大きく</span></mark>、</span>
+<span class="hk-l"><span class="hk-ai">GROWTH</span>も大きい。</span>
+</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px; margin-top: 48px">
+<p class="hk-sec-lead" style="margin: 0; font-weight: 700">AI未経験で入社して、半年で要件定義を任されたメンバーがいます。どんな人が、どんな強みを持ち、入社後どう伸びたのか。応募の前に、自分の目で確かめてください。</p>
 <div style="display: flex; flex-wrap: wrap; gap: 16px">
-<a href="Members.dc.html" style="padding: 14px 28px; background: #ffd36b; color: #1a1530; border-radius: 999px; font-weight: 800; text-decoration: none">メンバー図鑑を見る</a>
-<a href="Match.dc.html" style="padding: 14px 28px; border: 2px solid #ffd36b; color: #ffd36b; border-radius: 999px; font-weight: 700; text-decoration: none">あなたに似ている社員を探す</a>
-</div>
-</section>
-<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 64px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
-<div style="background: #1b1f38; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-size: 14px; color: #c9c5e8">メンバー数の推移（サンプル）</div>
-<div style="display: flex; align-items: flex-end; gap: 12px; height: 180px">
-<sc-for list="{{members}}" as="m" hint-placeholder-count="5">
-<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px">
-<div style="font-size: 13px; font-weight: 700">{{m.v}}</div>
-<div style="width: 100%; height: {{m.h}}; background: #8b7bff; border-radius: 8px 8px 0 0"></div>
-<div style="font-size: 12px; color: #c9c5e8">{{m.y}}</div>
-</div>
-</sc-for>
-</div>
-</div>
-<div style="background: #1b1f38; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
-<div style="font-size: 14px; color: #c9c5e8">メンバー平均スキル成長率（入社1年、サンプル）</div>
-<div style="display: flex; align-items: flex-end; gap: 12px; height: 180px">
-<sc-for list="{{growth}}" as="g" hint-placeholder-count="5">
-<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px">
-<div style="font-size: 13px; font-weight: 700">{{g.v}}</div>
-<div style="width: 100%; height: {{g.h}}; background: #ffd36b; border-radius: 8px 8px 0 0"></div>
-<div style="font-size: 12px; color: #c9c5e8">{{g.y}}</div>
-</div>
-</sc-for>
+<a class="hk-btn hk-btn-primary hk-btn-arrow" href="Members.dc.html">こんなメンバーが働いています</a>
+<a class="hk-btn hk-btn-outline" href="Match.dc.html">近い先輩を診断する</a>
 </div>
 </div>
 </section>
+
+<div class="hk-mqx" aria-hidden="true">
+<div class="hk-mqx-b hk-mqx-mint"><div class="hk-mqx-trk hk-r"><span>TALENT BOOK</span><span>GROWTH TIMELINE</span><span>MATCH</span><span>CASUAL TALK</span><span>TALENT BOOK</span><span>GROWTH TIMELINE</span><span>MATCH</span><span>CASUAL TALK</span></div></div>
+<div class="hk-mqx-b hk-mqx-blue"><div class="hk-mqx-trk"><span>MEET THE MAKERS.</span><span>MEET THE MAKERS.</span><span>MEET THE MAKERS.</span><span>MEET THE MAKERS.</span></div></div>
+</div>
+
+<section class="hk-sec hk-wrap">
+<div class="hk-sec-head"><span class="hk-sec-en">OVERVIEW</span><h2 class="hk-sec-ttl">数字で見るメンバー</h2></div>
+<div class="hk-ov">
+<ul class="hk-ov-g">
+<li class="hk-a"><span class="hk-ov-lb"><b>MEMBERS</b><span>01</span></span><span class="hk-ov-n"><b>18</b><span class="hk-ov-u">名</span></span></li>
+<li class="hk-b"><span class="hk-ov-lb"><b>STRENGTHS</b><span>02</span></span><span class="hk-ov-n"><b>10</b><span class="hk-ov-u">分類</span></span></li>
+<li class="hk-c"><span class="hk-ov-lb"><b>GROWTH</b><span>03</span></span><span class="hk-ov-n"><b>2.4</b><span class="hk-ov-u">倍</span></span></li>
+<li class="hk-d"><span class="hk-ov-lb"><b>NEW FIELD</b><span>04</span></span><span class="hk-ov-n"><b>8</b><span class="hk-ov-u">名</span></span><span class="hk-ov-ct">未経験の領域で担当に</span></li>
+</ul>
+</div>
+<p style="margin: 16px 0 0; font: 500 15px var(--hk-mono); color: var(--hk-muted)">01＝図鑑に載っているメンバー ／ 02＝強みのカテゴリ ／ 03＝入社1年後の強みスコア（平均）。数値はすべてモック用のダミーです</p>
+</section>
+
+<section id="members" class="hk-band">
+<div class="hk-wrap">
+<h2 class="hk-ct3 hk-sm"><span class="hk-ct3-en">MEMBERS</span><span class="hk-ct3-sub">こんなメンバーが働いています</span></h2>
+<div class="hk-tm-grid" style="margin-top: 48px">
+<sc-for list="{{members}}" as="m" hint-placeholder-count="3">
+<a class="hk-tm" href="Timeline.dc.html" style="text-decoration: none">
+<div class="hk-tm-head"><span class="hk-term">{{m.code}}<u></u></span><span class="{{m.sdCls}}">{{m.role}}</span></div>
+<img src="{{m.img}}" alt="{{m.alt}}" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 16px; background: #F5F8FE">
+<div>
+<p class="hk-tm-name">{{m.name}}</p>
+<span style="font: 500 15px var(--hk-mono); color: var(--hk-muted)">{{m.join}} 入社</span>
+</div>
+<p class="hk-tm-desc">{{m.story}}</p>
+<ul class="hk-chips">
+<sc-for list="{{m.tags}}" as="t" hint-placeholder-count="2"><li>{{t}}</li></sc-for>
+</ul>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="growth" class="hk-sec hk-wrap">
+<div class="hk-sec-head"><span class="hk-sec-en">GROWTH</span><h2 class="hk-sec-ttl">入社後の成長</h2><p class="hk-sec-lead">振り返りの声と同僚からの「助けられた」をもとに、メンバーごとの伸びを月ごとに記録しています。代表的な歩み方はこの5段階です。</p></div>
+<ol class="hk-sc">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<li class="hk-sc-i"><div class="hk-sc-hw"><div class="hk-sc-h"><span class="hk-sc-no">{{s.no}}</span><span class="hk-sc-t">{{s.t}}</span><em>{{s.en}}</em><strong>{{s.jp}}</strong></div></div><p class="hk-sc-b">{{s.body}}</p></li>
+</sc-for>
+</ol>
+</section>
+
+<section class="hk-sec hk-wrap" style="padding-top: 0">
+<div class="hk-sec-head"><span class="hk-sec-en">CONTENTS</span><h2 class="hk-sec-ttl">タレント図鑑でできること</h2></div>
+<nav class="hk-acts" aria-label="タレント図鑑">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="4">
+<a href="{{l.href}}"><small>{{l.no}}</small><span class="hk-t">{{l.t}}</span><span class="hk-arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></span></a>
+</sc-for>
+</nav>
+</section>
+
+<footer id="entry" class="hk-foot">
+<div class="hk-wrap hk-foot-g">
+<div>
+<p class="hk-foot-ttl">応募の前に、<br>近い先輩に会いに行こう。</p>
+<img class="hk-foot-logo" src="ds/voltmind/assets/logos/voltmind-white.svg" alt="VOLTMIND">
+</div>
+<div>
+<p class="hk-foot-lb">ENTRY</p>
+<ul>
+<li><a href="#entry"><i>01</i><span><b>エントリー</b><small>ENTRY</small></span><em><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></em></a></li>
+<li><a href="#entry"><i>02</i><span><b>カジュアル面談</b><small>CASUAL TALK</small></span><em><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></em></a></li>
+<li><a href="Members.dc.html"><i>03</i><span><b>タレント図鑑</b><small>TALENT BOOK</small></span><em><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></em></a></li>
+<li><a href="Match.dc.html"><i>04</i><span><b>近い先輩診断</b><small>MATCH</small></span><em><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg></em></a></li>
+</ul>
+</div>
+</div>
+<div class="hk-wrap"><p class="hk-foot-c">© VOLTMIND Inc.</p></div>
+<span class="hk-foot-ghost" aria-hidden="true">VOLTMIND</span>
+</footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
 class Component extends DCLogic {
 renderVals() {
-const mk = (a, max, suf) => a.map(([y, v]) => ({ y, v: v + suf, h: Math.round(v / max * 140) + 'px' }));
 return {
-members: mk([['2022',12],['2023',21],['2024',34],['2025',52],['2026',78]], 78, '人'),
-growth: mk([['2022',120],['2023',135],['2024',150],['2025',162],['2026',180]], 180, '%')
+members: [
+{ code: 'NEKO_A', img: '/_blob/49092dd3cbc93496bd53ee65d64174cd', alt: 'ネコ社員Aのキャラクターイラスト', name: 'ネコ社員A', join: '2025.04', role: 'ビジネス', sdCls: 'hk-sd hk-sd-biz', story: 'AIは未経験で入社。半年で要件定義を任され、今は提案資料の論点整理を担当。', tags: ['企画・要件定義', 'ファシリテーション'] },
+{ code: 'NEKO_D', img: '/_blob/40a144d8090f6b6beab9b7519d067a85', alt: 'ネコ社員Dのキャラクターイラスト', name: 'ネコ社員D', join: '2024.10', role: 'エンジニア', sdCls: 'hk-sd hk-sd-eng', story: '発言は少なめでも、相互タグで「詰まったときに必ず助けてくれる」の声が最多。', tags: ['バックエンド・インフラ', 'AI活用'] },
+{ code: 'NEKO_G', img: '/_blob/b66ab4d631ee527e3df19631010801bd', alt: 'ネコ社員Gのキャラクターイラスト', name: 'ネコ社員G', join: '2025.09', role: 'デザイナー', sdCls: 'hk-sd hk-sd-eng', story: 'Web制作から転向。社内のデザインシステムを作り、資料の見た目をそろえた。', tags: ['デザイン', 'フロント開発'] }
+],
+steps: [
+{ no: '01', t: 'M+0', en: 'JOIN', jp: '得意を1つ持って入る', body: '前職の経験を、最初の案件でそのまま活かします。' },
+{ no: '02', t: 'M+3', en: 'SOLO', jp: '案件に1人で立つ', body: '先輩の横で動いた案件を、次は担当として回します。' },
+{ no: '03', t: 'M+6', en: 'DISCOVER', jp: '新しい強みが見える', body: '振り返りと相互タグで、自分では気づかない強みが見えます。' },
+{ no: '04', t: 'M+12', en: 'LEAD', jp: '進行役を任される', body: '打ち合わせの進行や要件定義を、中心になって回します。' },
+{ no: '05', t: 'M+18', en: 'TEACH', jp: '教える側に回る', body: '提案の骨子づくりや、社内勉強会の登壇を担います。' }
+],
+links: [
+{ no: '01 / BOOK', t: 'メンバー図鑑', href: 'Members.dc.html' },
+{ no: '02 / TIMELINE', t: '成長タイムライン', href: 'Timeline.dc.html' },
+{ no: '03 / MATCH', t: 'あなたに近い先輩診断', href: 'Match.dc.html' },
+{ no: '04 / TALK', t: 'この先輩と話したい（カジュアル面談）', href: '#entry' }
+]
 };
 }
 }

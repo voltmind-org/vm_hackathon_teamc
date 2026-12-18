@@ -1,0 +1,266 @@
+/* =========================================================================
+   採用サイト風テーマ（タレント図鑑モック用）
+   参考サイトの「雰囲気」だけを取り入れたもの：クリーム地、赤・オレンジ・黄緑のはっきりした色、
+   太い日本語＋細い英字、円・カプセル・大きな角丸の枠、ピル型ボタン、黒いフッター、紙吹雪。
+   ハッカソンDS（hk-）の変数とクラスを上書きする。この1枚を外せば元の見た目に戻る。
+   ========================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+:root{
+  --y-cream:#EEF2FA; --y-cream-2:#D5DEEE; --y-paper:#FFFFFF;
+  --y-red:#2C57C8; --y-orange:#00B4FF; --y-lime:#3EEBC2; --y-ink:#0C235E;
+  --y-pink:#8F8CF4; --y-sky:#8FC8F5;
+
+  --hk-paper:var(--y-cream);
+  --hk-ink:var(--y-ink); --hk-navy:var(--y-ink); --hk-navy-2:#333;
+  --hk-blue:var(--y-red); --hk-blue-deep:var(--y-red); --hk-blue-lt:#B8C9F2;
+  --hk-electric:var(--y-orange); --hk-cyan:var(--y-orange); --hk-sky:var(--y-sky);
+  --hk-volt:var(--y-lime); --hk-mint:var(--y-lime); --hk-term:var(--y-lime);
+  --hk-text:#2B3550; --hk-text-2:#2B3550; --hk-sub:#4B5878; --hk-muted:#6B7285; --hk-faint:#9AA3B5;
+  --hk-label-inv:#C9D8FA;
+  --hk-bg-band:var(--y-paper); --hk-bg-soft:#F5F8FE; --hk-bg-hover:#EEF3FD;
+  --hk-border:var(--y-cream-2); --hk-border-light:var(--y-cream-2);
+  --hk-line:rgba(12,35,94,.18);
+
+  --hk-grad:linear-gradient(90deg,var(--y-red),var(--y-red));
+  --hk-grad-dark:linear-gradient(90deg,var(--y-lime),var(--y-lime));
+  --hk-grad-btn:linear-gradient(90deg,var(--y-ink),var(--y-ink));
+  --hk-grad-hl:linear-gradient(90deg,var(--y-red),var(--y-red));
+  --hk-grad-electric:linear-gradient(90deg,var(--y-orange),var(--y-orange));
+  --hk-grad-fv:linear-gradient(90deg,var(--y-red),var(--y-red));
+  --hk-grad-bar:linear-gradient(90deg,var(--y-lime),var(--y-lime));
+  --hk-grad-prize:linear-gradient(90deg,var(--y-red),var(--y-red));
+  --hk-grad-amt:linear-gradient(90deg,var(--y-red),var(--y-red));
+  --hk-grad-progress:linear-gradient(90deg,var(--y-orange),var(--y-orange));
+  --hk-band-dark:var(--y-red);
+  --hk-band-navy:var(--y-ink);
+  --hk-grad-footer:var(--y-ink);
+  --hk-grad-header:var(--y-cream);
+  --hk-grad-silver:linear-gradient(90deg,var(--y-ink),var(--y-ink));
+  --hk-grad-marquee:linear-gradient(90deg,var(--y-red),var(--y-red));
+  --hk-grad-prize-card:linear-gradient(90deg,var(--y-ink),var(--y-ink));
+
+  --hk-jp:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;
+  --hk-en:'Roboto','Noto Sans JP',sans-serif;
+
+  --hk-r:32px; --hk-rs:20px; --hk-rl:48px; --hk-r-team:32px; --hk-r-chip:999px; --hk-r-person:999px;
+  --hk-shadow:none; --hk-shadow-sm:none; --hk-shadow-btn:none; --hk-shadow-btn-hover:none;
+  --hk-shadow-prize:none; --hk-shadow-fv:none; --hk-shadow-schedule:none; --hk-shadow-header:none;
+}
+
+/* ---- 土台：クリーム地、太めの本文 ---- */
+.hk-body{background:var(--y-cream);color:var(--y-ink);font-weight:700}
+.hk-body ::selection{background:var(--y-orange)}
+
+/* ---- ヘッダー：クリーム地に黒文字、赤い線のピル ---- */
+.hk-nav{background:var(--y-cream);border-bottom:0;border-image:none;box-shadow:none}
+.hk-brand img{filter:brightness(0)}
+.hk-brand span{background:none;-webkit-text-fill-color:var(--y-ink);color:var(--y-ink);border-left-color:rgba(12,35,94,.2);font-family:var(--hk-en);font-weight:400;letter-spacing:.14em}
+.hk-menu a{color:var(--y-ink)}
+.hk-menu a:hover,.hk-menu a[aria-current="page"]{color:var(--y-red)}
+.hk-menu li+li a::before{border-left-color:rgba(12,35,94,.15)}
+.hk-menu a::after{background:var(--y-red);height:3px;border-radius:3px}
+.hk-menu a[href*="entry"]{margin:auto 0 auto 12px;height:auto;padding:12px 26px;border:2px solid var(--y-red);border-radius:999px;color:var(--y-red);background:#fff}
+.hk-menu a[href*="entry"]::before,.hk-menu a[href*="entry"]::after{display:none}
+
+/* ---- 見出し：細い英字（オレンジ）＋太い日本語（黒）---- */
+.hk-sec-en,.hk-ph-en,.hk-ct3-en,.hk-ct3.hk-sm .hk-ct3-en{background:none!important;-webkit-text-fill-color:currentColor!important;color:#0A8FD6;font-family:var(--hk-en)!important;font-weight:400!important;letter-spacing:.02em!important;line-height:1!important}
+.hk-sec-en{font-size:clamp(44px,5.2vw,76px)}
+.hk-ph-en,.hk-ct3-en{font-size:clamp(56px,8vw,120px)}
+.hk-sec-ttl,.hk-ph h1,.hk-ct3-sub{font-weight:900;color:var(--y-ink);font-size:clamp(26px,2.6vw,38px)}
+.hk-sec-ttl::before,.hk-ct3-sub::before,.hk-ph h1::before{width:14px;height:14px;border-radius:50%;background:var(--y-lime);transform:none}
+.hk-ct3.hk-inv .hk-ct3-en{color:#fff}
+.hk-ct3.hk-inv .hk-ct3-sub::before{background:var(--y-lime)}
+.hk-sub-h small,.hk-pill{background:#fff;color:var(--y-red);border:2px solid var(--y-red);font-family:var(--hk-en);font-weight:700}
+.hk-pill.hk-dark{background:var(--y-ink);color:#fff;border-color:var(--y-ink)}
+.hk-dark .hk-sec-en{background:none;color:var(--y-sky)}
+
+/* ---- ヒーロー：太い黒文字、赤いピルで強調、紙吹雪 ---- */
+.hk-hero,.hk-ph{background:var(--y-cream) url(confetti.svg) right top/720px auto repeat-y}
+.hk-hero-ttl{color:var(--y-ink);letter-spacing:-.02em}
+.hk-hero-ttl mark{background:var(--y-red);border-radius:999px;transform:none;padding:0 .28em;margin:0 .06em}
+.hk-hero-ttl mark>span{transform:none}
+.hk-hero-ttl .hk-ai,.hk-hero-ttl .hk-cl{background:none;-webkit-text-fill-color:#0A8FD6;color:#0A8FD6;font-weight:900}
+
+/* ---- 面：白い大きな角丸パネルで区切る ---- */
+.hk-band{background:#fff;border-radius:80px 80px 0 0}
+.hk-band-navy{background:var(--y-ink);border-radius:80px}
+.hk-sec{position:relative}
+
+/* ---- カード：角丸を大きく、影なし、白地 ---- */
+.hk-card,.hk-tm,.hk-steps li,.hk-person{background:#fff;border:0;box-shadow:none}
+.hk-tm{border-radius:40px;padding:28px}
+.hk-tm-grid{padding-top:32px}
+.hk-tm.hk-mine{border:3px solid var(--y-red)}
+/* キャラクター画像：黒背景を抜いた画像の後ろに、オレンジ・黄緑の面を少しゆがんだ曲線の形で敷く */
+img.y-ava{border:0!important;box-shadow:none!important;background:var(--y-orange)!important;border-radius:62% 38% 55% 45% / 48% 58% 42% 52%!important;object-fit:contain!important;object-position:center bottom}
+.hk-tm-grid>*:nth-child(3n+2) img.y-ava{background:var(--y-lime)!important;border-radius:42% 58% 38% 62% / 60% 40% 60% 40%!important}
+.hk-tm-grid>*:nth-child(3n) img.y-ava{background:#8F8CF4!important;border-radius:55% 45% 62% 38% / 42% 55% 45% 58%!important}
+.hk-tm-grid>*:nth-child(4n) img.y-ava{background:var(--y-lime)!important;border-radius:48% 52% 40% 60% / 56% 44% 56% 44%!important}
+.hk-tm-row>small,.hk-card-label{color:var(--y-red);font-family:var(--hk-en)}
+.hk-term{border-radius:999px;background:var(--y-ink);border-color:var(--y-cream);color:var(--y-lime);text-shadow:none;box-shadow:none}
+.hk-term u{background:var(--y-lime);box-shadow:none}
+.hk-sd-eng,.hk-tag-participant{background:#D9FBF1;color:#0B6B55}
+.hk-sd-biz,.hk-tag-both{background:#E4E3FD;color:#4B3FB8}
+.hk-tag-supporter{background:#D9FBF1;color:#0B6B55}
+.hk-tag-judge{background:#DCE6FF;color:#1F48B5}
+.hk-cat{border-radius:999px;border-color:var(--y-ink)}
+.hk-cat i{color:var(--y-red)}
+.hk-nm{border-radius:999px;background:var(--y-ink)}
+
+/* ---- ボタン：黒いピル／白地に赤い線のピル ---- */
+.hk-btn{border-radius:999px;font-weight:900}
+.hk-btn-primary{background:var(--y-ink);color:#fff;box-shadow:none}
+.hk-btn-primary:hover{transform:none;box-shadow:none;background:var(--y-red)}
+.hk-btn-outline{background:#fff;color:var(--y-red);border:2px solid var(--y-red)}
+.hk-btn-outline:hover{background:#EEF3FD;border-color:var(--y-red)}
+.hk-btn-success{background:var(--y-lime);color:var(--y-ink)}
+.hk-btn-danger{background:var(--y-red)}
+.hk-btn-arrow::after{background-color:var(--y-orange)}
+.hk-chips>*{background:var(--y-cream);color:var(--y-ink)}
+
+/* ---- 数字のプレート：太い線とピルのラベル ---- */
+.hk-ov-g{border-color:var(--y-ink)}
+.hk-ov-g>li{border-color:var(--y-ink)}
+.hk-ov-g>li.hk-a::after{background:var(--y-lime);border-radius:999px}
+.hk-ov-lb{transform:none;border-radius:999px;background:var(--y-red);box-shadow:none}
+.hk-ov-lb>*{transform:none}
+.hk-ov-lb span{color:#C9D8FA}
+.hk-ov-n b{background:none;-webkit-text-fill-color:var(--y-red);color:var(--y-red)}
+.hk-ov-ct{border-color:var(--y-ink);background:#fff}
+
+/* ---- 流れる帯 ---- */
+.hk-mqx-blue{background:var(--y-red);box-shadow:none}
+.hk-mqx-mint{background:var(--y-lime)}
+.hk-mqx-trk span::after{background:var(--y-orange)}
+.hk-mqx-mint .hk-mqx-trk span::after{background:var(--y-red)}
+
+/* ---- 成長5段階：矢羽根をやめてカプセルの列に ---- */
+.hk-sc{gap:14px}
+.hk-sc-i{margin-left:0!important}
+.hk-sc-hw{filter:none}
+.hk-sc-h,.hk-sc-i:first-child .hk-sc-h,.hk-sc-i:last-child .hk-sc-h{clip-path:none!important;border-radius:999px;padding:28px 32px!important;min-height:150px}
+.hk-sc-i:nth-child(1) .hk-sc-h{background:var(--y-red);color:#fff}
+.hk-sc-i:nth-child(2) .hk-sc-h{background:var(--y-orange);color:var(--y-ink)}
+.hk-sc-i:nth-child(3) .hk-sc-h{background:var(--y-lime);color:var(--y-ink)}
+.hk-sc-i:nth-child(4) .hk-sc-h{background:var(--y-ink);color:#fff}
+.hk-sc-i:nth-child(5) .hk-sc-h{background:#fff;color:var(--y-ink);box-shadow:inset 0 0 0 3px var(--y-red)}
+.hk-sc-no{color:rgba(255,255,255,.2)}
+.hk-sc-i:nth-child(2) .hk-sc-no,.hk-sc-i:nth-child(3) .hk-sc-no,.hk-sc-i:nth-child(5) .hk-sc-no{color:rgba(12,35,94,.1)}
+.hk-sc-b{color:var(--y-ink)}
+
+/* ---- 番号つきの大きなリンク行 ---- */
+.hk-acts{border-top-color:var(--y-ink)}
+.hk-acts a{border-bottom-color:var(--y-cream-2)}
+.hk-acts a::before{background:var(--y-red)}
+.hk-acts a:hover .hk-arrow{background:var(--y-lime);border-color:var(--y-lime)}
+
+/* ---- 結果カード ---- */
+.hk-pz{background:var(--y-red)}
+.hk-prize{border-radius:48px;box-shadow:none}
+.hk-prize.hk-first{border-radius:200px 200px 48px 48px}
+.hk-prize-rank::before{background:var(--y-lime)}
+.hk-first .hk-prize-no{-webkit-text-stroke-color:rgba(44,87,200,.18)}
+
+/* ---- バー ---- */
+.hk-bar,.hk-pbar{background:var(--y-cream);border-radius:999px}
+.hk-bar i,.hk-pbar i{border-radius:999px;background:var(--y-red)!important}
+.hk-jr.hk-j2 .hk-bar i{background:var(--y-orange)!important}
+.hk-jr.hk-j3 .hk-bar i{background:var(--y-ink)!important}
+.hk-jr.hk-j4 .hk-bar i{background:var(--y-lime)!important}
+.hk-pbar::after{display:none}
+.hk-jt h4,.hk-jt b{color:var(--y-ink)}
+.hk-prog-pc b{background:none;-webkit-text-fill-color:var(--y-red);color:var(--y-red)}
+
+/* ---- 日時テロップ（月の表示）：傾きをやめてピルに ---- */
+.hk-ft-acc{display:none}
+.hk-ft-slab{transform:none;border-radius:999px}
+.hk-ft-in{transform:none!important}
+.hk-ft-slab.hk-a{background:var(--y-ink)}
+.hk-ft-slab.hk-b{background:var(--y-red)}
+
+/* ---- 端末風・エディタ風の部品：角丸を大きく ---- */
+.hk-log,.hk-editor{border-radius:32px;box-shadow:none}
+.hk-log{background:var(--y-ink)}
+.hk-log-sb{background:#111}
+.hk-log-out{background:#111}
+.hk-log-nl{border-radius:999px}
+.hk-log-nl .hk-k{background:var(--y-lime)}
+.hk-dot{background:var(--y-lime);box-shadow:none}
+.hk-editor .hk-k{color:var(--y-orange)}
+.hk-toast{background:var(--y-ink)}
+
+/* ---- 採用提案などの紺の面 ---- */
+.hk-wl li>strong:first-child{color:var(--y-lime)}
+
+/* ---- 名札・人の行 ---- */
+.hk-person{border-radius:999px;border:2px solid var(--y-cream-2)}
+.hk-mg-h{border-bottom-color:var(--y-ink)}
+
+/* ---- フッター：黒 ---- */
+.hk-foot{background:var(--y-ink);border-radius:80px 80px 0 0}
+.hk-foot li a:hover em{background:var(--y-lime);border-color:var(--y-lime)}
+.hk-foot-ghost{color:rgba(255,255,255,.06)}
+
+/* ---- 色の面＋外枠に少し曲線を入れたパネル（OVERVIEWなど） ---- */
+.y-panel{position:relative;isolation:isolate;max-width:1360px;margin:24px auto 72px;padding:72px 88px 80px!important;box-sizing:border-box;background:#D9F7EF;border-radius:96px 48px 120px 64px / 64px 110px 56px 120px}
+.y-panel::before{content:"";position:absolute;right:-18px;top:-22px;width:120px;height:120px;border-radius:58% 42% 50% 50% / 46% 56% 44% 54%;background:var(--y-pink);opacity:.55;z-index:-1}
+.y-panel::after{content:"";position:absolute;left:-26px;bottom:-30px;width:150px;height:110px;border-radius:50% 50% 46% 54% / 60% 48% 52% 40%;background:var(--y-orange);opacity:.35;z-index:-1}
+.y-panel .hk-ov-ct{background:#fff}
+
+/* ---- CONTENTS：曲線のカプセルカード（案B）。背景だけが伸びて揺れる ---- */
+.y-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px}
+.y-card{--bg:var(--y-orange);--fg:var(--y-ink);position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) 72px;align-items:center;gap:32px;height:260px;padding:0 44px 0 60px;color:var(--fg);text-decoration:none;box-sizing:border-box}
+.y-card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);box-shadow:var(--ring,none);border-radius:150px 110px 140px 120px / 120px 150px 110px 140px;transform-origin:30% 60%;transition:transform .55s cubic-bezier(.34,1.56,.64,1),border-radius .6s ease}
+.y-card:hover::before,.y-card:focus-visible::before{transform:scale(1.04,1.1) rotate(-1.2deg);border-radius:110px 160px 120px 150px / 150px 110px 150px 110px;animation:y-blob 2.6s ease-in-out .55s infinite}
+@keyframes y-blob{0%,100%{border-radius:110px 160px 120px 150px / 150px 110px 150px 110px}50%{border-radius:160px 120px 150px 110px / 110px 150px 120px 160px}}
+.y-card:nth-child(even)::before{border-radius:120px 150px 110px 140px / 140px 110px 150px 120px;transform-origin:70% 40%}
+.y-card:nth-child(even):hover::before{transform:scale(1.04,1.1) rotate(1.2deg)}
+.y-card-no{font:300 96px/1 var(--hk-en)}
+.y-card-txt{display:flex;flex-direction:column;gap:8px;min-width:0}
+.y-card-txt small{font:700 20px/1 var(--hk-en);letter-spacing:.16em}
+.y-card-txt b{font:900 40px/1.25 var(--hk-jp)}
+.y-card-txt span{font:700 20px/1.6 var(--hk-jp)}
+.y-card img{align-self:end;width:170px;height:200px;object-fit:contain;object-position:center bottom;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.y-card:hover img{transform:translateY(-8px) rotate(-3deg)}
+.y-card-go{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--y-ink);color:#fff;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.y-card:hover .y-card-go{transform:translateX(8px) scale(1.08)}
+@media (max-width:1100px){.y-cards{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion: reduce){.y-card::before,.y-card img,.y-card-go{transition:none}.y-card:hover::before,.y-card:focus-visible::before{animation:none}}
+
+/* ---- MEMBERS：ランダムな10人が横に流れる ---- */
+.y-marquee{margin-top:48px;padding:12px 0 24px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.y-track{display:flex;gap:56px;width:max-content;animation:y-flow 70s linear infinite}
+.y-marquee:hover .y-track{animation-play-state:paused}
+@keyframes y-flow{to{transform:translateX(-50%)}}
+.y-mcard{flex:none;display:flex;flex-direction:column;gap:6px;width:340px;text-decoration:none;color:var(--y-ink);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.y-mcard:hover{transform:translateY(-8px)}
+.y-mcard b{margin-top:16px;font:900 34px/1.2 var(--hk-en)}
+.y-mcard span{font:700 19px/1.5 var(--hk-jp);color:var(--hk-muted)}
+.y-mcard p{margin:6px 0 0;font:700 20px/1.7 var(--hk-jp);color:var(--hk-text)}
+.y-track>*:nth-child(3n+2) img.y-ava{background:var(--y-lime)!important;border-radius:42% 58% 38% 62% / 60% 40% 60% 40%!important}
+.y-track>*:nth-child(3n) img.y-ava{background:var(--y-pink)!important;border-radius:55% 45% 62% 38% / 42% 55% 45% 58%!important}
+@media (prefers-reduced-motion: reduce){.y-track{animation:none}.y-marquee{overflow-x:auto}.y-mcard{transition:none}}
+
+/* ---- GROWTH：キャリアラダー（右へ行くほど段が上がる） ---- */
+.y-ladder-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 40px}
+.y-tab{font:900 18px/1 var(--hk-jp);padding:14px 26px;min-height:48px;border-radius:999px;border:2px solid var(--y-red);background:#fff;color:var(--y-red);cursor:pointer}
+.y-tab[aria-pressed="true"]{background:linear-gradient(120deg,#1E5BFF,#2C57C8 50%,#6E5BE8);border-color:transparent;color:#fff}
+.y-tab:disabled{border-color:var(--y-cream-2);color:var(--hk-muted);cursor:default}
+.y-ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;align-items:end;min-height:720px}
+.y-rung{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.y-rung-card{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:12px;padding:28px 24px;color:var(--fg);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.y-rung-card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);border-radius:56px 36px 52px 40px / 44px 56px 40px 52px;box-shadow:0 18px 40px rgba(44,87,200,.18);transition:transform .55s cubic-bezier(.34,1.56,.64,1),border-radius .6s}
+.y-rung:hover .y-rung-card{transform:translateY(-14px)}
+.y-rung:hover .y-rung-card::before{transform:scale(1.04,1.06) rotate(-1deg);border-radius:40px 60px 36px 56px / 56px 40px 60px 44px}
+.y-rung-post{display:block;height:calc(var(--lift) + 24px);margin:0 auto;width:14px;border-radius:0 0 999px 999px;background:linear-gradient(180deg,rgba(44,87,200,.45),rgba(62,235,194,.45))}
+.y-rung-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.y-rung-lv{font:900 34px/1 var(--hk-en);letter-spacing:-.01em}
+.y-rung-m{font:700 15px/1.3 var(--hk-jp);opacity:.9;text-align:right}
+.y-rung-title{font:900 24px/1.35 var(--hk-jp)}
+.y-rung-do{margin:0;font:700 16px/1.7 var(--hk-jp)}
+.y-rung-skills{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.y-rung-skills li{font:700 13px/26px var(--hk-jp);padding:0 12px;border-radius:999px;background:rgba(255,255,255,.85);color:#0C235E}
+.y-rung-who{font:700 14px/1.4 var(--hk-en);letter-spacing:.06em;opacity:.95}
+@media (max-width:1100px){.y-ladder{grid-template-columns:minmax(0,1fr);min-height:0}.y-rung-post{display:none}}
+@media (prefers-reduced-motion: reduce){.y-rung-card,.y-rung-card::before{transition:none}}
